@@ -136,7 +136,7 @@ p{margin:0 0 1.2em;text-align:justify}
 /* ---- flashcard ---- */
 .tools{display:grid;grid-template-columns:.75fr 1.6fr;gap:clamp(28px,4vw,56px);align-items:center}
 .cards{display:flex;gap:10px;height:clamp(440px,42vw,560px)}
-.card{position:relative;flex:0 0 46px;overflow:hidden;border-radius:6px;cursor:pointer;transition:flex .7s cubic-bezier(.2,.7,.2,1),filter .4s;background:#2a1a12;outline:none}
+.card{position:relative;flex:0 0 46px;overflow:hidden;border-radius:6px;cursor:pointer;transition:flex-grow .55s  min-width: 0; cubic-bezier(.2,.7,.2,1),filter .4s;background:#2a1a12;outline:none}
 .card.on {
   flex-grow: 1;
 }
