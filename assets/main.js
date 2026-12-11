@@ -28,7 +28,14 @@
       <div class="tab"><b>${name}</b></div>
       <div class="face"><h4>${name}</h4><p>${desc}</p></div>`;
     const open = () => { if (!c.classList.contains('on') && window.__clickFor) window.__clickFor(i); cards.querySelectorAll('.card').forEach(x => x.classList.toggle('on', x === c)); };
-    c.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) open(); });
+    // Chờ chuột dừng lại một chút mới mở, để thẻ không nhảy liên tục khi lướt chuột ngang qua
+    let hoverTimer;
+    c.addEventListener('mouseenter', () => {
+      if (!matchMedia('(hover:hover)').matches) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(open, 180);
+    });
+    c.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
     c.addEventListener('click', open);
     c.addEventListener('focus', open);
     cards.appendChild(c);
