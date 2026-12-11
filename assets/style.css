@@ -82,7 +82,7 @@ p{margin:0 0 1.2em;text-align:justify}
 .map-stage .pv.r1{fill:#b5272c}
 .map-stage .pv.r2{fill:#d9666a}
 .map-stage .isl{fill:var(--dark);stroke:#fff;stroke-width:.6;vector-effect:non-scaling-stroke}
-.map-stage .pv{fill:var(--dark);stroke:#fff;stroke-width:1.1;vector-effect:non-scaling-stroke;transition:fill .4s}
+.map-stage .pv{fill:var(--dark);stroke:#fff;stroke-width:var(--sw,1.1);vector-effect:non-scaling-stroke;transition:fill .4s}
 .map-stage .pv.hn{fill:#b5272c}
 .map-stage .pv.hy{fill:#fff}
 .map-markers{position:absolute;inset:0;pointer-events:none}
@@ -240,3 +240,11 @@ p{margin:0 0 1.2em;text-align:justify}
 @media (prefers-reduced-motion:reduce){.js [data-scrub]{opacity:1}}
 .mk-sea .lbl3::before{display:none}
 .mk-sea .lbl3{transform:translateY(26px)}
+
+/* nhãn bản đồ cận cảnh (theo thiết kế) */
+.mk .star{font-size:clamp(22px,2.4vw,34px)}
+.mk .lbl{font-family:var(--body);font-size:clamp(11px,1vw,14px);margin-top:4px}
+.mk-ts .pin{width:16px;height:16px;border:0;background:#b5272c}
+.mk-ts .tag{bottom:30px;font-size:clamp(20px,2.2vw,32px);padding:4px 16px;border-radius:8px;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.mk-ts .tag::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#b5272c;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateX(-50%) rotate(45deg)}
+.mk-hy .lbl2{display:block;font-family:var(--ui);font-weight:700;color:#b5272c;font-size:clamp(20px,2.2vw,32px);line-height:1.1;text-align:center}

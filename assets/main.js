@@ -18,6 +18,7 @@
     ['Rọ cua', 'card-ro-cua', 'Dáng trụ tròn, hơi bầu gọn, nan đan dày và chắc để chịu lực và chống va đập tốt. Cửa hom dẫn vào khoang giúp giữ cua bên trong hiệu quả.']
   ];
   const cards = $('#cards');
+  const hov = { x: -1, y: -1, lock: 0 };
   TOOLS.forEach(([name, img, desc], i) => {
     const c = document.createElement('div');
     c.className = 'card' + (i === 0 ? ' on' : '');
@@ -28,14 +29,15 @@
       <div class="tab"><b>${name}</b></div>
       <div class="face"><h4>${name}</h4><p>${desc}</p></div>`;
     const open = () => { if (!c.classList.contains('on') && window.__clickFor) window.__clickFor(i); cards.querySelectorAll('.card').forEach(x => x.classList.toggle('on', x === c)); };
-    // Chờ chuột dừng lại một chút mới mở, để thẻ không nhảy liên tục khi lướt chuột ngang qua
-    let hoverTimer;
-    c.addEventListener('mouseenter', () => {
-      if (!matchMedia('(hover:hover)').matches) return;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(open, 180);
+    c.addEventListener('mousemove', ev => {
+      if (!matchMedia('(hover:hover)').matches || c.classList.contains('on')) return;
+      // chỉ đổi thẻ khi chuột thật sự di chuyển, và không đổi trong lúc thẻ đang co giãn
+      const moved = Math.abs(ev.clientX - hov.x) + Math.abs(ev.clientY - hov.y) > 2;
+      hov.x = ev.clientX; hov.y = ev.clientY;
+      if (!moved || performance.now() < hov.lock) return;
+      hov.lock = performance.now() + 600;
+      open();
     });
-    c.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
     c.addEventListener('click', open);
     c.addEventListener('focus', open);
     cards.appendChild(c);
@@ -127,7 +129,7 @@
   /* ---------- 5. Bản đồ cuộn – zoom (tối dần rồi sáng lại) ---------- */
   const sec = $('#ban-do'), sticky = $('.map-sticky'), box = $('#mapBox'), stage = $('#mapStage'), card = $('#mapCard'),
         markers = [...document.querySelectorAll('.mk')];
-  const FOCUS = { x: 262, y: 194 }, FULLC = { x: 440, y: 500 }, FULLW = 860, FULLH = 990;
+  const FOCUS = { x: 269, y: 198 }, FULLC = { x: 440, y: 500 }, FULLW = 860, FULLH = 990;
   const RED = [126, 29, 30], DARK = [20, 5, 6];
   let svgEl = null;
   fetch('assets/vn-map.svg').then(r => r.text()).then(s => { stage.innerHTML = s; svgEl = stage.querySelector('svg'); svgEl.removeAttribute('width'); svgEl.removeAttribute('height'); frame(); });
@@ -140,11 +142,11 @@
     const w0 = mobile ? vw * .72 : Math.min(430, vw * .3), h0 = Math.min(w0 * 1.12, vh * .8);
     const start = { x: (vw - w0) / 2, y: (vh - h0) / 2, w: w0, h: h0 };
     const bw = mobile ? vw * .88 : Math.min(560, vw * .42);
-    const bh = mobile ? vh * .36 : bw * .9;
+    const bh = mobile ? Math.min(vh * .42, bw * 1.05) : Math.min(bw * 1.05, vh * .82);
     const fin = mobile ? { x: vw * .06, y: vh * .06, w: bw, h: bh } : { x: vw * .07, y: (vh - bh) / 2, w: bw, h: bh };
     const b = { x: lerp(start.x, fin.x, t1), y: lerp(start.y, fin.y, t1), w: lerp(start.w, fin.w, t1), h: lerp(start.h, fin.h, t1) };
     const s0 = Math.min(w0 * .94 / FULLW, h0 * .96 / FULLH);
-    const s1 = fin.w / 150;
+    const s1 = fin.w / 100;
     let S = Math.exp(lerp(Math.log(s0), Math.log(s1), t1));
     S *= lerp(1, .35, tOut);
     const c = { x: lerp(FULLC.x, FOCUS.x, t1), y: lerp(FULLC.y, FOCUS.y, t1) };
@@ -160,6 +162,7 @@
       borderRadius: '22px', borderColor: 'rgba(255,255,255,.85)', opacity: 1 - m.tOut,
       boxShadow: `0 0 ${60 * m.dim}px rgba(255,242,143,${.18 * m.dim})` });
     const tx = m.b.w / 2 - m.c.x * m.S, ty = m.b.h / 2 - m.c.y * m.S;
+    if (svgEl) svgEl.style.setProperty('--sw', (1.1 + 2.4 * m.t1).toFixed(2));
     if (svgEl) svgEl.setAttribute('viewBox', `${(-tx / m.S).toFixed(2)} ${(-ty / m.S).toFixed(2)} ${(m.b.w / m.S).toFixed(2)} ${(m.b.h / m.S).toFixed(2)}`);
     markers.forEach(mk => {
       const x = tx + (+mk.dataset.x) * m.S, y = ty + (+mk.dataset.y) * m.S;
