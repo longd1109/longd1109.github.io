@@ -7,12 +7,14 @@
   <meta name="description" content="Chương 1 của dự án Đan Đó: làng nghề đan đó Thủ Sỹ, Hưng Yên – hơn 200 năm lịch sử.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/DTPhudu-Bold.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero.jpg">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="progress" id="progress"></div>
+<button class="sound" id="soundBtn" type="button" aria-pressed="true" title="Bật/tắt âm thanh"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 
 <!-- mẫu hình cái đó vẽ khung lưới (trang trí) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -49,10 +51,6 @@
   <!-- ============ BẢN ĐỒ TƯƠNG TÁC ============ -->
   <section class="map-scroll" id="ban-do" aria-label="Bản đồ: vị trí làng Thủ Sỹ, Hưng Yên">
     <div class="map-sticky">
-      <div class="map-intro" id="mapIntro">
-        <p class="eyebrow">Hành trình về làng nghề</p>
-        <p class="map-intro-big">Thủ Sỹ nằm ở đâu<br>trên dải đất hình chữ S?</p>
-      </div>
       <div class="map-box" id="mapBox">
         <div class="map-stage" id="mapStage"></div>
         <div class="map-markers" id="mapMarkers">
@@ -75,12 +73,12 @@
   <section class="wrap rows">
     <svg class="wire wire-side-r" aria-hidden="true"><use href="#wire-do"/></svg>
     <div class="row">
-      <p class="reveal">Từ trung tâm Hà Nội xuôi về phía đông nam chừng sáu mươi cây số, đi qua những cánh đồng lúa trải dài của châu thổ sông Hồng, ta đặt chân đến Thủ Sỹ, tỉnh Hưng Yên. Thoạt nhìn, ngôi làng mang vẻ ngoài trầm mặc, không có sự phô trương của phố thị mà vẫn là những con đường làng rải sỏi hoặc bê tông nhỏ hẹp, những mái ngói rêu phong nép mình dưới rặng cây xanh rì.</p>
-      <figure class="photo reveal d1"><img src="assets/img/field.jpg" alt="Người thợ chở những chùm đó qua cánh đồng" loading="lazy"></figure>
+      <p data-scrub="left">Từ trung tâm Hà Nội xuôi về phía đông nam chừng sáu mươi cây số, đi qua những cánh đồng lúa trải dài của châu thổ sông Hồng, ta đặt chân đến Thủ Sỹ, tỉnh Hưng Yên. Thoạt nhìn, ngôi làng mang vẻ ngoài trầm mặc, không có sự phô trương của phố thị mà vẫn là những con đường làng rải sỏi hoặc bê tông nhỏ hẹp, những mái ngói rêu phong nép mình dưới rặng cây xanh rì.</p>
+      <figure class="photo" data-scrub="right"><img src="assets/img/field.jpg" alt="Người thợ chở những chùm đó qua cánh đồng" loading="lazy"></figure>
     </div>
     <div class="row flip">
-      <p class="reveal">Thế nhưng, chỉ cần bước sâu vào các con ngõ và nhìn kỹ vào những khoảng không trong hiên nhà, bạn sẽ bắt gặp một khung cảnh khó lẫn với bất kỳ vùng quê nào khác. Trước nhiều khoảng sân, từng chùm đó đan bằng nứa được buộc túm đầu, treo lủng lẳng thành từng chùm lớn. Dưới ánh nắng, những nan nứa vàng óng xòe rộng ra, trông từ xa hệt như những bông hoa tre khổng lồ đang nở rộ giữa không gian làng quê. Đó là dấu hiệu âm thầm nhưng rõ nét nhất cho biết: tại mảnh đất này, nghề đan đó đã bén rễ sâu bền suốt hơn hai trăm năm.</p>
-      <figure class="photo reveal d1"><img src="assets/img/hanging.jpg" alt="Những chùm đó treo dưới hiên nhà" loading="lazy"></figure>
+      <p data-scrub="right">Thế nhưng, chỉ cần bước sâu vào các con ngõ và nhìn kỹ vào những khoảng không trong hiên nhà, bạn sẽ bắt gặp một khung cảnh khó lẫn với bất kỳ vùng quê nào khác. Trước nhiều khoảng sân, từng chùm đó đan bằng nứa được buộc túm đầu, treo lủng lẳng thành từng chùm lớn. Dưới ánh nắng, những nan nứa vàng óng xòe rộng ra, trông từ xa hệt như những bông hoa tre khổng lồ đang nở rộ giữa không gian làng quê. Đó là dấu hiệu âm thầm nhưng rõ nét nhất cho biết: tại mảnh đất này, nghề đan đó đã bén rễ sâu bền suốt hơn hai trăm năm.</p>
+      <figure class="photo" data-scrub="left"><img src="assets/img/hanging.jpg" alt="Những chùm đó treo dưới hiên nhà" loading="lazy"></figure>
     </div>
   </section>
 
@@ -88,7 +86,7 @@
   <section class="wrap">
     <svg class="wire wire-side-l" aria-hidden="true"><use href="#wire-do"/></svg>
     <!-- Khi có video: điền link YouTube embed vào data-video, ví dụ data-video="https://www.youtube.com/embed/XXXX" -->
-    <div class="video reveal" id="video" data-video="">
+    <div class="video" data-scrub="fade" id="video" data-video="">
       <img src="assets/img/hero.jpg" alt="Các nghệ nhân đan đó giữa sân làng Thủ Sỹ" loading="lazy">
       <div class="video-shade"></div>
       <h3 class="video-title">Vẻ đẹp nghề thủ công<br>đan đó làng Thủ Sỹ</h3>
@@ -99,26 +97,26 @@
 
   <!-- ============ DẤU ẤN LÀNG NGHỀ ============ -->
   <section class="wrap">
-    <div class="title-pair reveal">
+    <div class="title-pair" data-scrub="blur">
       <h2 class="glow xl">Thủ Sỹ</h2>
       <span class="badge big">Dấu ấn một làng nghề<br>đan đó truyền thống</span>
     </div>
     <div class="row">
-      <p class="reveal">Thủ Sỹ nằm ở vùng trung tâm tỉnh Hưng Yên, cách Hà Nội khoảng 60 km. Trong các tài liệu lưu trữ và báo chí giai đoạn trước, địa danh này được ghi là xã Thủ Sỹ, huyện Tiên Lữ. Sau những đợt sáp nhập và điều chỉnh địa giới hành chính, nay làng thuộc địa phận xã Tân Hưng. Dẫu tên gọi trên giấy tờ có sự thay đổi, người dân trong vùng, khách thập phương và cả các trang viết về văn hóa dân gian vẫn quen gọi nơi đây bằng cái tên mộc mạc: làng Thủ Sỹ. Nhịp sống ở Thủ Sỹ trôi qua chậm rãi, khoan thai và ít bị xáo trộn.</p>
-      <figure class="photo reveal d1"><img src="assets/img/weaver.jpg" alt="Cụ bà ngồi đan đó" loading="lazy"></figure>
+      <p data-scrub="blur">Thủ Sỹ nằm ở vùng trung tâm tỉnh Hưng Yên, cách Hà Nội khoảng 60 km. Trong các tài liệu lưu trữ và báo chí giai đoạn trước, địa danh này được ghi là xã Thủ Sỹ, huyện Tiên Lữ. Sau những đợt sáp nhập và điều chỉnh địa giới hành chính, nay làng thuộc địa phận xã Tân Hưng. Dẫu tên gọi trên giấy tờ có sự thay đổi, người dân trong vùng, khách thập phương và cả các trang viết về văn hóa dân gian vẫn quen gọi nơi đây bằng cái tên mộc mạc: làng Thủ Sỹ. Nhịp sống ở Thủ Sỹ trôi qua chậm rãi, khoan thai và ít bị xáo trộn.</p>
+      <figure class="photo" data-scrub="blur"><img src="assets/img/weaver.jpg" alt="Cụ bà ngồi đan đó" loading="lazy"></figure>
     </div>
   </section>
 
   <!-- ============ HAI THÔN ============ -->
   <section class="wrap">
     <svg class="wire wire-side-l2" aria-hidden="true"><use href="#wire-do"/></svg>
-    <h2 class="glow center reveal">Hai thôn giữ nghề:<br>Tất Viên và Nội Lăng</h2>
-    <p class="lead-p reveal d1">Nói đến nghề đan đó ở Thủ Sỹ là nhắc đến hai thôn trọng điểm: Tất Viên và Nội Lăng. Đây là hai cái nôi lưu giữ kỹ thuật đan lát tinh xảo nhất của cả vùng. Nghề đan ăn sâu vào máu thịt, trở thành niềm tự hào của người dân nơi đây đến mức được đúc kết thành câu ca dao truyền miệng qua nhiều đời:</p>
+    <h2 class="glow center" data-scrub="up">Hai thôn giữ nghề:<br>Tất Viên và Nội Lăng</h2>
+    <p class="lead-p" data-scrub="up">Nói đến nghề đan đó ở Thủ Sỹ là nhắc đến hai thôn trọng điểm: Tất Viên và Nội Lăng. Đây là hai cái nôi lưu giữ kỹ thuật đan lát tinh xảo nhất của cả vùng. Nghề đan ăn sâu vào máu thịt, trở thành niềm tự hào của người dân nơi đây đến mức được đúc kết thành câu ca dao truyền miệng qua nhiều đời:</p>
     <div class="row portrait">
-      <figure class="photo square reveal"><img src="assets/img/cu-bac.jpg" alt="Cụ Lương Sơn Bạc giữa những chiếc đó" loading="lazy"></figure>
-      <div>
-        <blockquote class="badge ca-dao reveal d1">“Làng Tất có nghiệp có nghề<br>Có nghiệp đan đó có nghề làm hom.”</blockquote>
-        <p class="reveal d2">Câu ca dao ngắn gọn nhưng đã gói trọn cả linh hồn của nghề: “đan đó” tạo nên hình hài, còn “làm hom” chính là bí quyết kỹ thuật quyết định chiếc đó có bắt được nhiều tôm cá hay không. Tại thôn Tất Viên, có những gia đình đã dành trọn cả đời người để giữ lấy cái nghiệp ấy, tiêu biểu là gia đình cụ Lương Sơn Bạc – người nghệ nhân cao tuổi sẽ dẫn dắt chúng ta đi sâu vào những lớp ký ức và kỹ thuật của nghề.</p>
+      <figure class="photo square" data-scrub="left"><img src="assets/img/cu-bac.jpg" alt="Cụ Lương Sơn Bạc giữa những chiếc đó" loading="lazy"></figure>
+      <div data-scrub="right">
+        <blockquote class="badge ca-dao">“Làng Tất có nghiệp có nghề<br>Có nghiệp đan đó có nghề làm hom.”</blockquote>
+        <p>Câu ca dao ngắn gọn nhưng đã gói trọn cả linh hồn của nghề: “đan đó” tạo nên hình hài, còn “làm hom” chính là bí quyết kỹ thuật quyết định chiếc đó có bắt được nhiều tôm cá hay không. Tại thôn Tất Viên, có những gia đình đã dành trọn cả đời người để giữ lấy cái nghiệp ấy, tiêu biểu là gia đình cụ Lương Sơn Bạc – người nghệ nhân cao tuổi sẽ dẫn dắt chúng ta đi sâu vào những lớp ký ức và kỹ thuật của nghề.</p>
       </div>
     </div>
   </section>
@@ -128,19 +126,19 @@
     <h2 class="glow center reveal">Từ dụng cụ đánh bắt cá tôm đến<br>sản phẩm mang dấu ấn làng quê</h2>
   </section>
   <section class="what">
-    <div class="what-bg" data-parallax="0.12" style="background-image:url(assets/img/do-closeup.jpg)"></div>
+    <div class="what-bg" data-parallax="0.12" data-scrub="fade" style="background-image:url(assets/img/do-closeup.jpg)"></div>
     <div class="what-text">
-      <span class="badge reveal">Chiếc đó là gì?</span>
-      <p class="reveal d1">Về mặt cấu tạo, chiếc đó là một loại ngư cụ truyền thống được đan hoàn toàn thủ công từ tre và nứa, chuyên dùng để đánh bắt thủy sản nước ngọt như cá, tôm, cua, lươn, trạch. Chiếc đó có hình dáng thuôn dài tựa như một trái bầu dục hoặc bắp chuối lớn: phần miệng mở tròn và hơi thắt lại, phần thân phình rộng ở giữa rồi thuôn nhỏ dần về phía đuôi.</p>
-      <p class="reveal d2">Điểm độc đáo trong kỹ thuật chế tác của người Thủ Sỹ nằm ở cách tạo hình: theo ghi nhận từ các nghệ nhân, chiếc đó được đan từ phần giữa thân lan dần ra hai đầu mà hoàn toàn không cần dùng đến bất kỳ khung cốt định hình nào. Kỹ thuật “đan không cốt” này đòi hỏi người thợ phải có sự cảm nhận không gian cực kỳ chuẩn xác bằng tay và mắt, khác hẳn với cách đan chiếc rọ (thường được đan từ phần đáy lên trên).</p>
+      <span class="badge" data-scrub="up">Chiếc đó là gì?</span>
+      <p data-scrub="up">Về mặt cấu tạo, chiếc đó là một loại ngư cụ truyền thống được đan hoàn toàn thủ công từ tre và nứa, chuyên dùng để đánh bắt thủy sản nước ngọt như cá, tôm, cua, lươn, trạch. Chiếc đó có hình dáng thuôn dài tựa như một trái bầu dục hoặc bắp chuối lớn: phần miệng mở tròn và hơi thắt lại, phần thân phình rộng ở giữa rồi thuôn nhỏ dần về phía đuôi.</p>
+      <p data-scrub="up">Điểm độc đáo trong kỹ thuật chế tác của người Thủ Sỹ nằm ở cách tạo hình: theo ghi nhận từ các nghệ nhân, chiếc đó được đan từ phần giữa thân lan dần ra hai đầu mà hoàn toàn không cần dùng đến bất kỳ khung cốt định hình nào. Kỹ thuật “đan không cốt” này đòi hỏi người thợ phải có sự cảm nhận không gian cực kỳ chuẩn xác bằng tay và mắt, khác hẳn với cách đan chiếc rọ (thường được đan từ phần đáy lên trên).</p>
     </div>
   </section>
 
   <section class="wrap">
     <svg class="wire wire-side-l3" aria-hidden="true"><use href="#wire-do"/></svg>
-    <div class="center reveal"><span class="badge">Chiếc đó dùng để làm gì?</span></div>
-    <p class="reveal d1">Vào mùa nước lên hay những khi ruộng đồng sâm sấp nước, người nông dân mang đó ra đặt ở các cửa mương, rãnh nước chảy hoặc ven bờ ruộng. Nhờ cấu tạo chiếc hom tre đặt ngược chiều ở miệng, cá tôm khi bơi xuôi theo dòng nước chui vào bên trong sẽ không thể tìm được đường quay trở ra.</p>
-    <p class="reveal d2">Trong kho tàng ngư cụ dân gian vùng đồng bằng Bắc Bộ, chiếc đó không đứng đơn độc mà thuộc một “hệ sinh thái” các vật dụng đan lát bằng mây tre, bao gồm: rọ, đơm, lờ, nơm, dậm… Mỗi loại dụng cụ lại có một hình dáng, kích thước và cách đánh bắt khác nhau, thích ứng linh hoạt với từng địa hình ao sâu, ruộng cạn hay dòng chảy xiết.</p>
+    <div class="center" data-scrub="left"><span class="badge">Chiếc đó dùng để làm gì?</span></div>
+    <p data-scrub="left">Vào mùa nước lên hay những khi ruộng đồng sâm sấp nước, người nông dân mang đó ra đặt ở các cửa mương, rãnh nước chảy hoặc ven bờ ruộng. Nhờ cấu tạo chiếc hom tre đặt ngược chiều ở miệng, cá tôm khi bơi xuôi theo dòng nước chui vào bên trong sẽ không thể tìm được đường quay trở ra.</p>
+    <p data-scrub="left">Trong kho tàng ngư cụ dân gian vùng đồng bằng Bắc Bộ, chiếc đó không đứng đơn độc mà thuộc một “hệ sinh thái” các vật dụng đan lát bằng mây tre, bao gồm: rọ, đơm, lờ, nơm, dậm… Mỗi loại dụng cụ lại có một hình dáng, kích thước và cách đánh bắt khác nhau, thích ứng linh hoạt với từng địa hình ao sâu, ruộng cạn hay dòng chảy xiết.</p>
   </section>
 
   <!-- ============ FLASHCARD NGƯ CỤ ============ -->
@@ -195,24 +193,24 @@
   <!-- ============ ĐỜI SỐNG CỦA LÀNG ============ -->
   <section class="wrap">
     <svg class="wire wire-side-r2" aria-hidden="true"><use href="#wire-do"/></svg>
-    <h2 class="glow center reveal">Một nghề gắn với đời sống của làng</h2>
-    <p class="reveal">Trong cấu trúc kinh tế nông thôn xưa, đan đó vốn là một nghề phụ tận dụng những khoảng thời gian nông nhàn – lúc lúa đã cấy xong hoặc khi mùa gặt vừa khép lại. Thế nhưng, sức sống của nghề bền bỉ đến mức nó đã trở thành nguồn thu nhập chính nuôi sống biết bao gia đình.</p>
-    <p class="reveal d1">Khi công việc đồng áng tạm gác lại, không khí lao động lại rộn ràng trong từng nếp nhà. Cả gia đình từ già đến trẻ cùng quây quần bên đống nan nứa, tạo thành một dây chuyền sản xuất khép kín: người đàn ông khỏe mạnh đảm nhận việc cưa tre, pha nứa, chẻ nan; phụ nữ và người lớn tuổi khéo léo đan thân và gài hom; ngay cả trẻ nhỏ sau giờ tan học cũng phụ giúp việc chuốt nan, phơi đó.</p>
+    <h2 class="glow center" data-scrub="blur">Một nghề gắn với đời sống của làng</h2>
+    <p data-scrub="blur">Trong cấu trúc kinh tế nông thôn xưa, đan đó vốn là một nghề phụ tận dụng những khoảng thời gian nông nhàn – lúc lúa đã cấy xong hoặc khi mùa gặt vừa khép lại. Thế nhưng, sức sống của nghề bền bỉ đến mức nó đã trở thành nguồn thu nhập chính nuôi sống biết bao gia đình.</p>
+    <p data-scrub="blur">Khi công việc đồng áng tạm gác lại, không khí lao động lại rộn ràng trong từng nếp nhà. Cả gia đình từ già đến trẻ cùng quây quần bên đống nan nứa, tạo thành một dây chuyền sản xuất khép kín: người đàn ông khỏe mạnh đảm nhận việc cưa tre, pha nứa, chẻ nan; phụ nữ và người lớn tuổi khéo léo đan thân và gài hom; ngay cả trẻ nhỏ sau giờ tan học cũng phụ giúp việc chuốt nan, phơi đó.</p>
     <div class="row flip-img">
-      <figure class="photo reveal"><img src="assets/img/hands.jpg" alt="Đôi bàn tay đan nan đó" loading="lazy"></figure>
-      <p class="reveal d1">Có một thời hoàng kim, gần như cả làng Thủ Sỹ sống bằng nghề đan đó. Những chiếc đó hoàn thiện được buộc thành từng chùm lớn, chất đầy trên những chiếc xe đạp thồ, theo chân người dân đi khắp các vùng đồng chiêm trũng của Hải Dương, Thái Bình, Hà Nam, Nam Định… Nghề đan đó vì thế không chỉ là kế sinh nhai, mà đã gắn chặt với từng bữa cơm, từng đồng tiền lo cho con cái ăn học và định hình nên nếp sinh hoạt cộng đồng của người dân nơi đây.</p>
+      <figure class="photo" data-scrub="blur"><img src="assets/img/hands.jpg" alt="Đôi bàn tay đan nan đó" loading="lazy"></figure>
+      <p data-scrub="blur">Có một thời hoàng kim, gần như cả làng Thủ Sỹ sống bằng nghề đan đó. Những chiếc đó hoàn thiện được buộc thành từng chùm lớn, chất đầy trên những chiếc xe đạp thồ, theo chân người dân đi khắp các vùng đồng chiêm trũng của Hải Dương, Thái Bình, Hà Nam, Nam Định… Nghề đan đó vì thế không chỉ là kế sinh nhai, mà đã gắn chặt với từng bữa cơm, từng đồng tiền lo cho con cái ăn học và định hình nên nếp sinh hoạt cộng đồng của người dân nơi đây.</p>
     </div>
   </section>
 
   <!-- ============ MÁI NHÀ CÒN GIỮ LỬA ============ -->
   <section class="wrap tight">
-    <h2 class="glow center reveal">Mái nhà còn giữ lửa</h2>
+    <h2 class="glow center" data-scrub="blur">Mái nhà còn giữ lửa</h2>
   </section>
   <section class="fire">
-    <div class="fire-img reveal"><img src="assets/img/courtyard.jpg" alt="Sân nhà gia đình cụ Lương Sơn Bạc phơi kín đó" loading="lazy"></div>
+    <div class="fire-img" data-scrub="blur"><img src="assets/img/courtyard.jpg" alt="Sân nhà gia đình cụ Lương Sơn Bạc phơi kín đó" loading="lazy"></div>
     <div class="fire-text">
-      <p class="reveal">Rời khỏi không gian rộng lớn của đồng ruộng và những con ngõ chung của làng, hãy thu hẹp tầm mắt lại và bước qua một cánh cổng nhỏ tại thôn Tất Viên. Phía sau cánh cổng ấy là nếp nhà của gia đình cụ Lương Sơn Bạc – một trong những gia đình hiếm hoi tại Thủ Sỹ còn giữ trọn vẹn ngọn lửa nghề đan đó qua suốt ba thế hệ.</p>
-      <p class="reveal d1">Có những thời điểm, khoảng sân gạch nhà cụ Bạc gần như không còn chỗ trống bởi những chùm đó, rọ, nơm treo kín từ hiên nhà ra tới tận cổng ngõ. Với cụ Bạc, nghề đan lát không phải là một câu chuyện hoài niệm về quá khứ vàng son, cũng không phải là thứ di sản chỉ để trưng bày. Đó là hơi thở, là thói quen, là cuộc sống diễn ra đều đặn mỗi ngày từ sáng sớm đến chiều muộn.</p>
+      <p data-scrub="blur">Rời khỏi không gian rộng lớn của đồng ruộng và những con ngõ chung của làng, hãy thu hẹp tầm mắt lại và bước qua một cánh cổng nhỏ tại thôn Tất Viên. Phía sau cánh cổng ấy là nếp nhà của gia đình cụ Lương Sơn Bạc – một trong những gia đình hiếm hoi tại Thủ Sỹ còn giữ trọn vẹn ngọn lửa nghề đan đó qua suốt ba thế hệ.</p>
+      <p data-scrub="blur">Có những thời điểm, khoảng sân gạch nhà cụ Bạc gần như không còn chỗ trống bởi những chùm đó, rọ, nơm treo kín từ hiên nhà ra tới tận cổng ngõ. Với cụ Bạc, nghề đan lát không phải là một câu chuyện hoài niệm về quá khứ vàng son, cũng không phải là thứ di sản chỉ để trưng bày. Đó là hơi thở, là thói quen, là cuộc sống diễn ra đều đặn mỗi ngày từ sáng sớm đến chiều muộn.</p>
     </div>
     <div class="fire-deco" style="background-image:url(assets/img/do-closeup.jpg)"></div>
   </section>

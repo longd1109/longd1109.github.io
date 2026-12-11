@@ -27,7 +27,7 @@
     c.innerHTML = `<img src="assets/img/${img}.jpg" alt="${name}" loading="lazy">
       <div class="tab"><b>${name}</b></div>
       <div class="face"><h4>${name}</h4><p>${desc}</p></div>`;
-    const open = () => { cards.querySelectorAll('.card').forEach(x => x.classList.toggle('on', x === c)); };
+    const open = () => { if (!c.classList.contains('on') && window.__clickFor) window.__clickFor(i); cards.querySelectorAll('.card').forEach(x => x.classList.toggle('on', x === c)); };
     c.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) open(); });
     c.addEventListener('click', open);
     c.addEventListener('focus', open);
@@ -77,6 +77,7 @@
   }
   function show(i, instant) {
     cur = (i + TL.length) % TL.length;
+    if (!instant && window.__toneFor) window.__toneFor(cur);
     const t = TL[cur];
     [...thumbs.children].forEach((b, k) => { b.classList.toggle('on', k === cur); b.setAttribute('aria-selected', k === cur); });
     [...line.querySelectorAll('.tl-dot')].forEach((d, k) => d.classList.toggle('on', k === cur));
@@ -116,41 +117,42 @@
   }), { threshold: .15, rootMargin: '0px 0px -5% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  /* ---------- 5. Bản đồ cuộn – zoom ---------- */
-  const sec = $('#ban-do'), box = $('#mapBox'), stage = $('#mapStage'), card = $('#mapCard'),
-        intro = $('#mapIntro'), markers = [...document.querySelectorAll('.mk')];
-  const MW = 923, MH = 990, FOCUS = { x: 262, y: 194 }, FULLC = { x: 470, y: 500 };
+  /* ---------- 5. Bản đồ cuộn – zoom (tối dần rồi sáng lại) ---------- */
+  const sec = $('#ban-do'), sticky = $('.map-sticky'), box = $('#mapBox'), stage = $('#mapStage'), card = $('#mapCard'),
+        markers = [...document.querySelectorAll('.mk')];
+  const FOCUS = { x: 262, y: 194 }, FULLC = { x: 440, y: 500 }, FULLW = 860, FULLH = 990;
+  const RED = [126, 29, 30], DARK = [20, 5, 6];
   let svgEl = null;
   fetch('assets/vn-map.svg').then(r => r.text()).then(s => { stage.innerHTML = s; svgEl = stage.querySelector('svg'); svgEl.removeAttribute('width'); svgEl.removeAttribute('height'); frame(); });
 
   function mapState(p) {
     const vw = innerWidth, vh = innerHeight, mobile = vw <= 860;
-    const t1 = ease(clamp((p - .1) / .38));          // zoom vào
-    const tOut = ease(clamp((p - .8) / .2));          // zoom ra + mờ
-    // khung bản đồ: toàn màn hình -> ô bên trái (như thiết kế)
-    const full = { x: 0, y: 0, w: vw, h: vh };
+    const t1 = ease(clamp((p - .06) / .4));           // zoom vào
+    const tOut = ease(clamp((p - .8) / .2));          // zoom ra + mờ + sáng lại
+    // khung bo góc: giữa màn hình (cả nước, như trang 3 Figma) -> ô bên trái (cận cảnh)
+    const w0 = mobile ? vw * .72 : Math.min(430, vw * .3), h0 = Math.min(w0 * 1.12, vh * .8);
+    const start = { x: (vw - w0) / 2, y: (vh - h0) / 2, w: w0, h: h0 };
     const bw = mobile ? vw * .88 : Math.min(560, vw * .42);
     const bh = mobile ? vh * .36 : bw * .9;
     const fin = mobile ? { x: vw * .06, y: vh * .06, w: bw, h: bh } : { x: vw * .07, y: (vh - bh) / 2, w: bw, h: bh };
-    const b = { x: lerp(full.x, fin.x, t1), y: lerp(full.y, fin.y, t1), w: lerp(full.w, fin.w, t1), h: lerp(full.h, fin.h, t1) };
-    // tỉ lệ: cả nước -> cận cảnh Hưng Yên (nhân theo log để mượt)
-    const s0 = Math.min(vw * (mobile ? .95 : .62) / MW, vh * .92 / MH);
+    const b = { x: lerp(start.x, fin.x, t1), y: lerp(start.y, fin.y, t1), w: lerp(start.w, fin.w, t1), h: lerp(start.h, fin.h, t1) };
+    const s0 = Math.min(w0 * .94 / FULLW, h0 * .96 / FULLH);
     const s1 = fin.w / 150;
     let S = Math.exp(lerp(Math.log(s0), Math.log(s1), t1));
     S *= lerp(1, .35, tOut);
     const c = { x: lerp(FULLC.x, FOCUS.x, t1), y: lerp(FULLC.y, FOCUS.y, t1) };
-    // ở toàn cảnh, đặt bản đồ lệch phải để chừa chỗ cho tiêu đề
-    const offX = mobile ? 0 : lerp(vw * .14, 0, t1);
-    return { b, S, c, offX, t1, tOut, p };
+    const dim = clamp(t1 * 1.4) * (1 - tOut);
+    return { b, S, c, t1, tOut, dim };
   }
   function frame() {
     const r = sec.getBoundingClientRect();
     const p = clamp(-r.top / (r.height - innerHeight));
     const m = mapState(p);
+    sticky.style.background = `rgb(${RED.map((v, i) => Math.round(lerp(v, DARK[i], m.dim))).join(',')})`;
     Object.assign(box.style, { left: m.b.x + 'px', top: m.b.y + 'px', width: m.b.w + 'px', height: m.b.h + 'px',
-      borderRadius: (22 * m.t1) + 'px', borderColor: `rgba(255,255,255,${.85 * m.t1})`,
-      background: `rgba(126,29,30,${m.t1})`, opacity: 1 - m.tOut });
-    const tx = m.b.w / 2 + m.offX - m.c.x * m.S, ty = m.b.h / 2 - m.c.y * m.S;
+      borderRadius: '22px', borderColor: 'rgba(255,255,255,.85)', opacity: 1 - m.tOut,
+      boxShadow: `0 0 ${60 * m.dim}px rgba(255,242,143,${.18 * m.dim})` });
+    const tx = m.b.w / 2 - m.c.x * m.S, ty = m.b.h / 2 - m.c.y * m.S;
     if (svgEl) svgEl.setAttribute('viewBox', `${(-tx / m.S).toFixed(2)} ${(-ty / m.S).toFixed(2)} ${(m.b.w / m.S).toFixed(2)} ${(m.b.h / m.S).toFixed(2)}`);
     markers.forEach(mk => {
       const x = tx + (+mk.dataset.x) * m.S, y = ty + (+mk.dataset.y) * m.S;
@@ -158,15 +160,55 @@
       const sea = mk.classList.contains('mk-sea');
       mk.style.opacity = sea ? clamp(1 - m.t1 * 3) : clamp((m.t1 - .55) / .3) * (1 - m.tOut);
     });
-    intro.style.opacity = clamp(1 - m.t1 * 3);
     const cIn = clamp((p - .46) / .08), cOut = clamp((p - .72) / .07);
     const co = cIn * (1 - cOut);
     card.style.opacity = co;
     card.style.pointerEvents = co > .5 ? 'auto' : 'none';
-    card.style.translate = `${(1 - cIn) * 40 - cOut * 0}px ${cOut * -30}px`;
+    card.style.translate = `${(1 - cIn) * 40}px ${cOut * -30}px`;
   }
 
-  /* ---------- 6. Parallax + thanh tiến độ ---------- */
+  /* ---------- 6. Hiệu ứng theo cuộn cho từng phần ---------- */
+  const scrubs = [...document.querySelectorAll('[data-scrub]')];
+  function scrub() {
+    const vh = innerHeight;
+    scrubs.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const t = reduce ? 1 : clamp((vh * .98 - r.top) / (vh * .5));
+      const e = ease(t), k = el.dataset.scrub, pr = el.hasAttribute('data-parallax');
+      let tf = '', op = e, fl = 'none';
+      if (k === 'left') tf = `translate3d(${-(1 - e) * 180}px,0,0)`;
+      else if (k === 'right') tf = `translate3d(${(1 - e) * 180}px,0,0)`;
+      else if (k === 'up') tf = `translate3d(0,${(1 - e) * 70}px,0)`;
+      else if (k === 'fade') { if (!pr) tf = `scale(${1.06 - .06 * e})`; }
+      else if (k === 'blur') { fl = `blur(${((1 - e) * 16).toFixed(1)}px)`; op = .15 + .85 * e; tf = `scale(${1.04 - .04 * e})`; }
+      el.style.opacity = op;
+      el.style.filter = fl;
+      if (!pr) el.style.transform = tf;
+    });
+  }
+  document.documentElement.classList.add('js');
+
+  /* ---------- 7. Âm thanh (WebAudio, không cần file) ---------- */
+  let actx = null, soundOn = true;
+  const soundBtn = $('#soundBtn');
+  soundBtn.onclick = () => { soundOn = !soundOn; soundBtn.setAttribute('aria-pressed', soundOn); if (soundOn) tone(660, .06, 'triangle', .12); };
+  const unlock = () => { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); };
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, unlock, { passive: true }));
+  function tone(freq, dur, type = 'sine', vol = .15, when = 0) {
+    if (!soundOn || !actx || actx.state !== 'running') return;
+    const t0 = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .005); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + dur + .02);
+  }
+  // tiếng "tách" như gõ vào nan tre, mỗi thẻ một cao độ hơi khác
+  window.__clickFor = i => { tone(1800 + i * 90, .035, 'square', .05); tone(900 + i * 45, .08, 'triangle', .09); };
+  // mốc thời gian: trầm -> cao dần (thang ngũ cung)
+  const PENTA = [196, 233.1, 261.6, 311.1, 349.2];
+  window.__toneFor = i => { tone(PENTA[i], .9, 'sine', .16); tone(PENTA[i] * 2, .5, 'triangle', .05, .02); };
+
+  /* ---------- 8. Parallax + thanh tiến độ ---------- */
   const para = [...document.querySelectorAll('[data-parallax]')];
   const bar = $('#progress');
   let ticking = false;
@@ -181,6 +223,7 @@
         el.style.transform = `translate3d(0,${(r.top) * -(+el.dataset.parallax)}px,0)`;
       });
       frame();
+      scrub();
       ticking = false;
     });
   }
