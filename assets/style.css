@@ -4,12 +4,21 @@
 @font-face{font-family:"DT Phudu";src:url(fonts/DTPhudu-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"DT Phudu";src:url(fonts/DTPhudu-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"DT Phudu";src:url(fonts/DTPhudu-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(fonts/SVN-Nexa-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(fonts/SVN-Nexa-LightItalic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(fonts/SVN-Nexa-Book.woff2) format("woff2");font-weight:350;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(fonts/SVN-Nexa-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(fonts/SVN-Nexa-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(fonts/SVN-Nexa-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(fonts/SVN-Nexa-BoldItalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(fonts/SVN-Nexa-XBold.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/BricolageGrotesque-VF.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 :root{
   --red:#7e1d1e; --red-deep:#5e1213; --red-line:#c9423a;
   --cream:#faffe8; --gold:#fff28f; --gold-deep:#d9a640;
   --dark:#3a3431; --text:#faffe8;
   --head:"DT Phudu",system-ui,sans-serif;
-  --body:"Raleway",system-ui,sans-serif; --ui:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"SVN-Nexa",system-ui,sans-serif; --ui:"Bricolage Grotesque",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
