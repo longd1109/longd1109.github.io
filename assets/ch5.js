@@ -34,9 +34,9 @@
   let off = 0;
   (function run() { off -= .6; dashes.forEach(d => d.style.strokeDashoffset = off); requestAnimationFrame(run); })();
 
-  /* ---------- 2. Video điểm đến 1 (khi có link thì tự gắn) ---------- */
+  /* ---------- 2. Video điểm đến 1: rời khỏi màn hình thì tạm dừng ---------- */
   const v = $('#d1Video');
-  if (v.dataset.video) v.innerHTML = `<iframe src="${v.dataset.video}" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video điểm đến 1"></iframe>`;
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) v.pause(); }).observe(v);
 
   /* ---------- 3. Bộ ảnh có nút trước / sau ---------- */
   const tr = $('#carTr'), items = $$('.it', tr);

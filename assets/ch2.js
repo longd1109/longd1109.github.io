@@ -3,8 +3,7 @@
   const { $, $$, clamp } = DD;
 
   /* ---------- 1. Video phóng sự + các mốc nội dung sáng theo thời gian ---------- */
-  const vbox = $('#vbox'), segs = $$('.seg');
-  let player = null, pending = 0, poll = 0;
+  const vbox = $('#vbox'), segs = $$('.seg'), player = $('#vMain');
   function markSeg(t) {
     segs.forEach((s, i) => {
       const a = +s.dataset.a, b = +s.dataset.b, on = t >= a && t < b;
@@ -13,26 +12,17 @@
       s.querySelector('.bar').style.width = (clamp((t - a) / (b - a)) * 100) + '%';
     });
   }
-  function startVideo(at = 0) {
-    vbox.classList.add('playing');
-    if (player && player.seekTo) { player.seekTo(at, true); player.playVideo(); return; }
-    pending = at;
-    if (player) return;
-    player = 'loading';
-    loadYT().then(YT => {
-      player = new YT.Player('ytMain', {
-        videoId: vbox.dataset.yt,
-        playerVars: { autoplay: 1, start: Math.floor(pending), rel: 0, playsinline: 1, modestbranding: 1 },
-        events: {
-          onReady: e => { player = e.target; if (pending) player.seekTo(pending, true); player.playVideo(); },
-        }
-      });
-      clearInterval(poll);
-      poll = setInterval(() => { if (player && player.getCurrentTime) markSeg(player.getCurrentTime()); }, 250);
-    });
+  player.addEventListener('timeupdate', () => markSeg(player.currentTime));
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !player.paused) player.pause(); }).observe(vbox);
+  player.addEventListener('seeked', () => markSeg(player.currentTime));
+  function startVideo(at) {
+    vbox.classList.add('playing'); vbox.removeAttribute('role'); vbox.removeAttribute('tabindex');
+    if (player.preload === 'none') player.preload = 'auto';
+    const go = () => { if (at != null) player.currentTime = at; player.play().catch(() => {}); };
+    if (player.readyState >= 1) go(); else { player.addEventListener('loadedmetadata', go, { once: true }); player.load(); }
   }
-  vbox.addEventListener('click', () => startVideo(0));
-  vbox.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startVideo(0); } });
+  vbox.querySelector('.cover').addEventListener('click', () => startVideo(0));
+  vbox.addEventListener('keydown', e => { if (e.target !== vbox) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startVideo(0); } });
   segs.forEach(s => s.addEventListener('click', () => { markSeg(+s.dataset.a); startVideo(+s.dataset.a); }));
 
   /* ---------- 2. Sợi chỉ nối các mốc, dài dần khi cuộn ---------- */
@@ -133,33 +123,16 @@
   const wave = $('#wave'), btn = $('#listenBtn'), note = $('#listenNote');
   const HS = [10, 22, 14, 30, 18, 40, 26, 48, 34, 44, 28, 38, 20, 30, 12, 24, 10];
   HS.forEach((h, i) => { const b = document.createElement('i'); b.style.setProperty('--h', h); b.style.setProperty('--i', i); wave.appendChild(b); });
-  let audio = null, ytA = null, playing = false, stopT = 0;
-  const setPlaying = on => { playing = on; wave.classList.toggle('play', on); btn.classList.toggle('playing', on); btn.textContent = on ? 'Đang phát lời cụ Bạc… (bấm để dừng)' : 'Nghe lời cụ Bạc dặn dò'; };
-  function playYT() {
-    const a = +btn.dataset.a, b = +btn.dataset.b;
-    if (ytA && ytA.seekTo) { ytA.seekTo(a, true); ytA.unMute(); ytA.playVideo(); setPlaying(true); }
-    else loadYT().then(YT => {
-      ytA = new YT.Player('ytAudio', {
-        width: 1, height: 1, videoId: btn.dataset.yt,
-        playerVars: { autoplay: 1, start: a, end: b, playsinline: 1, controls: 0 },
-        events: {
-          onReady: e => { ytA = e.target; ytA.seekTo(a, true); ytA.playVideo(); setPlaying(true); },
-          onStateChange: e => { if (e.data === 0 || e.data === 2) setPlaying(false); }
-        }
-      });
-    });
-    clearTimeout(stopT); stopT = setTimeout(() => { if (ytA && ytA.pauseVideo) ytA.pauseVideo(); setPlaying(false); }, (b - a) * 1000 + 2500);
-    note.textContent = 'Âm thanh trích từ phóng sự “Một đời giữ nghề”.';
-  }
+  let audio = null;
+  const setPlaying = on => { wave.classList.toggle('play', on); btn.classList.toggle('playing', on); btn.textContent = on ? 'Đang phát lời cụ Bạc… (bấm để dừng)' : 'Nghe lời cụ Bạc dặn dò'; };
   btn.addEventListener('click', () => {
-    if (player && player.pauseVideo) player.pauseVideo();
-    if (playing) { if (audio) audio.pause(); if (ytA && ytA.pauseVideo) ytA.pauseVideo(); setPlaying(false); return; }
-    if (audio) { audio.currentTime = 0; audio.play(); setPlaying(true); return; }
-    const src = btn.dataset.audio;
-    fetch(src, { method: 'HEAD' }).then(r => {
-      if (!r.ok) throw 0;
-      audio = new Audio(src); audio.onended = () => setPlaying(false); audio.onpause = () => setPlaying(false);
-      audio.play(); setPlaying(true);
-    }).catch(playYT);
+    if (!audio) {
+      audio = new Audio(btn.dataset.audio);
+      audio.onplay = () => setPlaying(true);
+      audio.onended = audio.onpause = () => setPlaying(false);
+    }
+    if (!audio.paused) { audio.pause(); return; }
+    player.pause();
+    audio.currentTime = 0; audio.play().catch(() => { note.textContent = 'Chưa phát được âm thanh, bạn thử bấm lại nhé.'; });
   });
 })();

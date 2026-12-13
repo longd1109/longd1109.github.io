@@ -69,26 +69,30 @@
 
   /* ---------- 2. Video shorts: dừng 3 giây rồi tự phát ---------- */
   $$('.short').forEach(box => {
-    const id = box.dataset.yt;
     box.innerHTML = `<div class="wait"><div><div class="ring"></div><span class="cnt">3</span>Video sẽ tự phát</div></div>`;
-    let t = 0, n = 3, frame = null, visible = false;
-    const cmd = f => frame && frame.contentWindow && frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: f, args: [] }), '*');
+    let t = 0, n = 3, vid = null;
+    const hideWait = () => { const w = $('.wait', box); if (w) w.style.display = 'none'; };
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) {
-        if (frame) { cmd('playVideo'); return; }
+      if (e.isIntersecting) {
+        if (vid) { vid.play().catch(() => {}); return; }
         n = 3; $('.cnt', box).textContent = n;
         clearInterval(t);
         t = setInterval(() => {
           n--; if (n > 0) { $('.cnt', box).textContent = n; Snd.tick(n); return; }
           clearInterval(t);
-          frame = document.createElement('iframe');
-          frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
-          frame.allow = 'autoplay; encrypted-media; picture-in-picture'; frame.allowFullscreen = true; frame.title = 'Video công đoạn';
-          box.appendChild(frame);
-          setTimeout(() => { const w = $('.wait', box); w && w.remove(); }, 900);
+          vid = document.createElement('video');
+          vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
+          vid.setAttribute('playsinline', ''); vid.setAttribute('muted', '');
+          vid.src = box.dataset.src;
+          box.appendChild(vid);
+          const m = document.createElement('button');
+          m.type = 'button'; m.className = 'mute'; m.textContent = '🔇'; m.setAttribute('aria-label', 'Bật tiếng');
+          m.addEventListener('click', () => { vid.muted = !vid.muted; m.textContent = vid.muted ? '🔇' : '🔊'; m.setAttribute('aria-label', vid.muted ? 'Bật tiếng' : 'Tắt tiếng'); });
+          box.appendChild(m);
+          vid.addEventListener('playing', hideWait, { once: true });
+          vid.play().catch(() => {});
         }, 1000);
-      } else { clearInterval(t); cmd('pauseVideo'); }
+      } else { clearInterval(t); if (vid) vid.pause(); }
     }, { threshold: .55 });
     io.observe(box);
   });
