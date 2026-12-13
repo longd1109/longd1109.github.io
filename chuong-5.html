@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chương 5 · Nghề xưa – Chạm nhịp sống mới | Đan Đó Thủ Sỹ</title>
+  <meta name="description" content="Chương 5: Nghề xưa chạm nhịp sống mới – chiếc đó Thủ Sỹ trong bảo tàng, sân khấu và không gian đô thị hiện đại.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/DTPhudu-Bold.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/c5-hero.jpg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="sound" id="soundBtn" type="button" aria-pressed="true" title="Bật/tắt âm thanh"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wire-do" viewBox="0 0 200 520"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M100 6 C170 80 186 260 150 420 C138 470 118 506 100 514 C82 506 62 470 50 420 C14 260 30 80 100 6Z"/><path d="M100 6 C140 90 150 260 128 420 C122 470 110 506 100 514"/><path d="M100 6 C60 90 50 260 72 420 C78 470 90 506 100 514"/><path d="M100 6 V514"/><path d="M100 6 C118 90 122 260 114 420 M100 6 C82 90 78 260 86 420"/><path d="M58 90 Q100 110 142 90 M40 150 Q100 176 160 150 M32 210 Q100 240 168 210 M30 270 Q100 302 170 270 M34 330 Q100 362 166 330 M42 390 Q100 418 158 390 M58 446 Q100 468 142 446 M76 488 Q100 500 124 488"/></g></symbol>
+</svg>
+
+<main id="top">
+  <header class="c-hero h5-hero">
+    <div class="bg" data-parallax="0.15" style="background-image:url(assets/img/c5-hero.jpg)"></div>
+    <div class="shade"></div>
+    <img class="bamboo" src="assets/img/bamboo.webp" alt="" style="left:-5vw;top:4vh;opacity:.1">
+    <div class="in-t">
+      <p class="chap hero-in">Chương 5</p>
+      <h1 class="glow hero-in d1">Nghề<br>xưa</h1>
+      <p class="sub hero-in d2">Chạm nhịp sống mới</p>
+    </div>
+  </header>
+
+  <!-- Bản đồ con đường: bấm điểm đến để tới phần tương ứng -->
+  <section class="road" id="road" aria-label="Ba điểm đến">
+    <svg viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+      <path class="lane" id="lane1" vector-effect="non-scaling-stroke" d="M-60 640 C 220 760, 420 500, 640 470 S 1000 250, 1500 200"/>
+      <path class="lane" id="lane2" vector-effect="non-scaling-stroke" d="M600 485 C 720 610, 930 690, 1500 600"/>
+      <path class="dash" vector-effect="non-scaling-stroke" d="M-60 640 C 220 760, 420 500, 640 470 S 1000 250, 1500 200"/>
+      <path class="dash" vector-effect="non-scaling-stroke" d="M600 485 C 720 610, 930 690, 1500 600"/>
+    </svg>
+    <button class="pinpt" type="button" data-go="diem-den-1" data-lane="lane1" data-x="0.74"><span class="lb">ĐIỂM ĐẾN 1</span><span class="ci"><img src="assets/img/c5-d1.jpg" alt=""></span></button>
+    <button class="pinpt" type="button" data-go="diem-den-2" data-lane="lane1" data-x="0.2"><span class="lb">ĐIỂM ĐẾN 2</span><span class="ci"><img src="assets/img/c5-d2.jpg" alt=""></span></button>
+    <button class="pinpt" type="button" data-go="diem-den-3" data-lane="lane2" data-x="0.6"><span class="lb">ĐIỂM ĐẾN 3</span><span class="ci"><img src="assets/img/c5-d3.jpg" alt=""></span></button>
+  </section>
+
+  <!-- Điểm đến 1 -->
+  <section class="wrap dest" id="diem-den-1">
+    <svg class="wire wire-side-r" aria-hidden="true"><use href="#wire-do"/></svg>
+    <h2 class="glow center" data-scrub="blur" style="margin-bottom:.2em">Điểm đến 1</h2>
+    <div class="center-row reveal" style="margin-bottom:5vh"><span class="ticket">Đan đó trong đời sống truyền thống tại làng quê</span></div>
+    <p data-words>Tại làng nghề Thủ Sỹ, nghề đan đó không đơn thuần là một hoạt động sản xuất thủ công mà còn là một phần ký ức và nếp sống của người dân làng quê. Qua đôi bàn tay khéo léo của những người thợ, từng nan tre được lựa chọn, vót và đan kết thành những chiếc đó phục vụ cho hoạt động đánh bắt thủy sản.</p>
+    <p data-words>Ngày nay, khi những chiếc đó không còn giữ vai trò phổ biến như trước trong đời sống sản xuất, làng nghề vẫn thu hút sự quan tâm của những người muốn tìm hiểu văn hóa truyền thống. Du khách có thể trực tiếp quan sát nghệ nhân thực hiện các công đoạn đan đó, thử sức với công việc thủ công và lắng nghe những câu chuyện gắn liền với nghề.</p>
+    <p data-words>Đây cũng là điểm khởi đầu cho hành trình khám phá sức sống của nghề đan đó: từ một vật dụng quen thuộc nơi làng quê đến một sản phẩm mang giá trị văn hóa, trải nghiệm và nghệ thuật trong đời sống hôm nay.</p>
+    <!-- Video chưa dựng xong: để trống, thêm sau bằng data-video -->
+    <div class="vid-empty reveal" id="d1Video" data-video=""><span>Video đang được hoàn thiện</span></div>
+  </section>
+
+  <!-- Điểm đến 2 -->
+  <section class="wrap dest" id="diem-den-2">
+    <svg class="wire wire-side-l" aria-hidden="true"><use href="#wire-do"/></svg>
+    <h2 class="glow center" data-scrub="blur" style="margin-bottom:.2em">Điểm đến 2</h2>
+    <div class="center-row reveal" style="margin-bottom:5vh"><span class="ticket">Khi chiếc đó trở thành nguồn cảm hứng cho nghệ thuật đương đại</span></div>
+    <div class="two-col">
+      <div class="imgs">
+        <img class="from-l" src="assets/img/c5-a1.jpg" alt="Chiếc đó trưng bày trong bảo tàng" loading="lazy">
+        <img class="from-l" src="assets/img/c5-d2.jpg" alt="Học sinh xem tác phẩm xe đạp chở đó" loading="lazy">
+      </div>
+      <div>
+        <p data-words>Không còn giới hạn trong những ao hồ hay cánh đồng làng quê, chiếc đó đang có cơ hội xuất hiện trong những không gian văn hóa và nghệ thuật đương đại. Với hình dáng đặc trưng, kết cấu đan thủ công và chất liệu tre mộc mạc, sản phẩm vốn gắn liền với hoạt động đánh bắt thủy sản có thể trở thành một yếu tố tạo hình độc đáo trong không gian trưng bày.</p>
+        <p data-words>Khi được đặt trong bảo tàng, triển lãm nghệ thuật hoặc các không gian sáng tạo, chiếc đó không chỉ được nhìn nhận qua công dụng ban đầu mà còn qua giá trị thẩm mỹ, tính thủ công và dấu ấn văn hóa mà nó mang theo. Sự xuất hiện này mở ra một cách tiếp cận mới đối với nghề truyền thống, giúp những vật dụng quen thuộc của đời sống nông thôn được nhìn nhận dưới một góc độ khác.</p>
+        <p data-words>Từ một công cụ lao động bình dị, chiếc đó có thể trở thành chất liệu kể chuyện về văn hóa làng quê, về bàn tay người thợ và về sự giao thoa giữa truyền thống với đời sống đương đại.</p>
+      </div>
+    </div>
+    <div class="two-col rev">
+      <div class="imgs">
+        <img class="from-r" src="assets/img/c5-a3.jpg" alt="Nghệ sĩ biểu diễn cùng những chiếc đó" loading="lazy">
+        <img class="from-r" src="assets/img/c5-a4.jpg" alt="Sân khấu biểu diễn với đèn đó" loading="lazy">
+      </div>
+      <div>
+        <p data-words>Không chỉ hiện diện trong các không gian trưng bày hay nghệ thuật sắp đặt, hình ảnh chiếc đó còn có thể trở thành nguồn cảm hứng sáng tạo cho các chương trình biểu diễn âm nhạc và văn hóa nghệ thuật. Với hình dáng đặc trưng, kết cấu đan tre độc đáo và sự gắn bó với đời sống làng quê Việt Nam, chiếc đó mang đến chất liệu tạo hình giàu bản sắc cho ngôn ngữ sân khấu đương đại.</p>
+        <p data-words>Thông qua việc đưa hình ảnh, hình khối và tinh thần của những vật dụng truyền thống vào thiết kế sân khấu, đạo cụ hoặc ý tưởng dàn dựng, chiếc đó được tái hiện trong một bối cảnh hoàn toàn mới. Những giá trị văn hóa vốn gắn với đời sống lao động của người dân nay có cơ hội tiếp cận công chúng thông qua âm nhạc, ánh sáng và các hình thức trình diễn sáng tạo.</p>
+        <p data-words>Sự kết hợp này cho thấy nghề đan đó không chỉ lưu giữ những giá trị của quá khứ mà còn có khả năng truyền cảm hứng cho các hoạt động sáng tạo đương đại, góp phần đưa hình ảnh văn hóa làng quê đến gần hơn với công chúng, đặc biệt là thế hệ trẻ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Điểm đến 3 -->
+  <section class="wrap dest" id="diem-den-3">
+    <h2 class="glow center" data-scrub="blur" style="margin-bottom:.2em">Điểm đến 3</h2>
+    <div class="center-row reveal" style="margin-bottom:5vh"><span class="ticket">Đan đó thâm nhập đời sống đô thị hiện đại</span></div>
+    <p data-words>Rời khỏi không gian làng quê, chiếc đó tiếp tục hiện diện trong đời sống đô thị thông qua những không gian sáng tạo mang cảm hứng từ văn hóa truyền thống. Tại một số quán cà phê theo phong cách đồng quê Việt Nam xưa, chiếc đó được sử dụng như một vật dụng trang trí, góp phần tái hiện không gian làng quê mộc mạc giữa lòng thành phố.</p>
+    <p data-words>Với hình dáng đặc trưng, chất liệu tre tự nhiên và kỹ thuật đan thủ công, những chiếc đó không chỉ tạo điểm nhấn thẩm mỹ mà còn gợi nhắc về nếp sống, sinh hoạt và văn hóa lao động của người Việt xưa. Việc đưa sản phẩm thủ công truyền thống vào không gian kinh doanh hiện đại cũng mở ra một cách tiếp cận gần gũi hơn với công chúng, khi những giá trị văn hóa không còn bó hẹp trong làng nghề hay bảo tàng mà trở thành một phần của trải nghiệm thường nhật.</p>
+    <p data-words>Qua đó, chiếc đó không chỉ được lưu giữ như một vật dụng của quá khứ mà còn tiếp tục phát huy giá trị thẩm mỹ, trở thành cầu nối đưa hình ảnh làng quê và nghề thủ công truyền thống đến gần hơn với đời sống đô thị hôm nay.</p>
+  </section>
+  <div class="carousel reveal" id="car">
+    <div class="vp"><div class="tr" id="carTr">
+      <div class="it"><img src="assets/img/c5-c1.jpg" alt="" loading="lazy" style="object-position:center 35%"><p>Đèn đan tre hình chiếc đó trong quán cà phê phong cách làng quê xưa</p></div>
+      <div class="it"><img src="assets/img/c5-c2.jpg" alt="" loading="lazy"><p>Chiếc đó điểm xuyết giữa cành đào, lối trang trí mộc mạc mà ấm áp</p></div>
+      <div class="it"><img src="assets/img/c5-c3.jpg" alt="" loading="lazy" style="object-position:center 30%"><p>Không gian quán mang hơi thở làng quê giữa lòng thành phố</p></div>
+      <div class="it"><img src="assets/img/c5-d3.jpg" alt="" loading="lazy"><p>Kệ gỗ, đèn tre và những chiếc đó gợi nhớ nếp nhà Bắc Bộ</p></div>
+    </div></div>
+    <div class="nav">
+      <button class="oct" id="carPrev" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="oct" id="carNext" type="button" aria-label="Ảnh tiếp"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+
+  <section class="bigq">
+    <div class="bg" data-parallax="0.12" style="background-image:url(assets/img/c5-quote.jpg)"></div>
+    <blockquote data-words>Một chiếc đó có thể được đan bằng những nan tre, nhưng để một nghề không bị đứt đoạn, cần có những bàn tay tiếp tục đan nên câu chuyện của nó.</blockquote>
+  </section>
+
+  <!-- Thư ngỏ -->
+  <section class="wrap narrow" id="thu-ngo">
+    <img class="bamboo" src="assets/img/bamboo.webp" alt="" style="left:-22vw;top:40%;opacity:.1">
+    <img class="bamboo" src="assets/img/bamboo.webp" alt="" style="right:-22vw;top:40%;opacity:.1;transform:scaleX(-1)">
+    <h2 class="glow center" data-scrub="blur">Thư ngỏ</h2>
+    <p data-words>Một chiếc đó được tạo nên từ những nan tre đan kết bằng đôi bàn tay khéo léo của người thợ. Nhưng để một nghề truyền thống tiếp tục tồn tại, ngoài những người ngày ngày miệt mài gìn giữ, còn cần sự quan tâm, thấu hiểu và tiếp nối từ cộng đồng.</p>
+    <p data-words>Sau hành trình khám phá nghề đan đó Thủ Sỹ, bạn có điều gì muốn nhắn gửi đến những người đang gìn giữ nghề và cộng đồng? Hãy để lại đôi dòng của bạn. Biết đâu, chính những lời nhắn nhỏ bé của bạn hôm nay sẽ trở thành một phần trong câu chuyện tiếp nối của nghề đan đó ngày mai.</p>
+    <form class="letter reveal" id="letter" action="https://formsubmit.co/chiicaa2511@gmail.com" method="POST">
+      <label class="sr" for="msg" style="position:absolute;left:-9999px">Lời nhắn</label>
+      <textarea id="msg" name="message" required maxlength="3000" placeholder="Viết đôi dòng gửi những người giữ nghề…"></textarea>
+      <div class="row2">
+        <input name="name" placeholder="Tên của bạn (không bắt buộc)" maxlength="80" aria-label="Tên của bạn">
+        <input name="email" type="email" placeholder="Email để nhận hồi âm (không bắt buộc)" maxlength="120" aria-label="Email của bạn">
+      </div>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="send" id="sendBtn" type="submit">GỬI THƯ</button>
+      <p class="sent-msg" id="sentMsg" role="status"></p>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <a class="foot-btn" href="chuong-4.html"><span class="hex"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Chương trước đó</a>
+    <a class="foot-btn" href="index.html#chuong"><span class="hex"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>Về trang chủ</a>
+  </footer>
+</main>
+
+<script src="assets/common.js"></script>
+<script src="assets/ch5.js"></script>
+</body>
+</html>
