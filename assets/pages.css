@@ -170,7 +170,7 @@ body.locked{overflow:hidden}
 .answer .q{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,70px);text-align:center;position:relative}
 .answer .q::before{content:"";position:absolute;inset:0 auto 0 -30%;width:30%;background:linear-gradient(90deg,transparent,#1c0505)}
 .answer blockquote{margin:0;font-family:var(--body);font-style:italic;font-weight:400;font-size:clamp(18px,2vw,28px);line-height:1.45}
-.answer .qm{font-family:Georgia,serif;font-size:60px;line-height:.5;color:var(--cream);display:flex;align-items:center;gap:14px}
+.answer .qm{font-family:var(--head);font-size:60px;line-height:.5;color:var(--cream);display:flex;align-items:center;gap:14px}
 .answer .qm::before,.answer .qm::after{content:"";flex:1;height:1px;background:rgba(250,255,232,.35)}
 .answer cite{display:block;margin-top:16px;font-style:normal;font-family:var(--ui);font-size:15px;opacity:.85}
 .listen{display:flex;flex-direction:column;align-items:center;gap:16px;padding:8vh 0 0}
@@ -214,8 +214,8 @@ body.locked{overflow:hidden}
 .step figure{margin:0}
 .step figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .step figcaption{font-family:var(--ui);font-size:14px;text-align:center;margin-top:8px;line-height:1.4}
-.short{position:relative;aspect-ratio:9/16;background:#2b0b0b;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4);position:sticky;top:10vh}
-.short iframe,.short video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.short{aspect-ratio:9/16;height:min(80vh,780px);width:auto;max-width:100%;justify-self:center;background:#2b0b0b;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4);position:sticky;top:10vh;z-index:3}
+.short iframe,.short video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
 .short .mute{position:absolute;right:10px;bottom:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(250,255,232,.6);background:rgba(0,0,0,.45);color:var(--cream);font-size:16px;cursor:pointer;display:grid;place-items:center}
 .short .wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--ui);font-size:13px;letter-spacing:.15em;color:var(--cream);background:radial-gradient(circle at 50% 45%,#5a1414,#250707)}
 .short .ring{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(250,255,232,.25);border-top-color:var(--gold);animation:spin 1s linear infinite}
@@ -355,7 +355,7 @@ body.locked{overflow:hidden}
 .bigq .bg{position:absolute;inset:0;background-size:cover;background-position:center 30%}
 .bigq::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(126,29,30,0) 40%,rgba(126,29,30,.85) 80%,var(--red))}
 .bigq blockquote{position:relative;z-index:2;margin:0 auto 6vh;width:min(900px,86vw);text-align:center;font-family:var(--body);font-style:italic;font-weight:400;font-size:clamp(18px,2vw,28px);line-height:1.45;padding:0 50px}
-.bigq blockquote::before,.bigq blockquote::after{font-family:Georgia,serif;font-style:normal;font-size:80px;line-height:1;position:absolute;color:var(--cream)}
+.bigq blockquote::before,.bigq blockquote::after{font-family:var(--head);font-style:normal;font-size:80px;line-height:1;position:absolute;color:var(--cream)}
 .bigq blockquote::before{content:"\201C";left:0;top:-30px}
 .bigq blockquote::after{content:"\201D";right:0;bottom:-50px}
 .letter{width:min(700px,88vw);margin:5vh auto 0;position:relative}
@@ -387,7 +387,7 @@ body.locked{overflow:hidden}
   .stat:nth-child(3){border:0}
   .answer{grid-template-columns:1fr}.answer .pic{min-height:50vh}.answer .q::before{display:none}
   .step,.step.rev{grid-template-columns:1fr}.step.rev .s-text{order:0}
-  .short{width:min(340px,80vw);margin:0 auto;position:relative;top:0}
+  .short{width:min(340px,80vw);height:auto;margin:0 auto;position:relative;top:0}
   .pair,.two-col{grid-template-columns:1fr}.two-col.rev .imgs{order:0}
   .person{height:50%}.p1{left:44%}.p2{left:66%}.p3{left:20%}.p4{left:-6%}
   .person .nm{display:none}

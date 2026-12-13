@@ -74,7 +74,7 @@
     const hideWait = () => { const w = $('.wait', box); if (w) w.style.display = 'none'; };
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
-        if (vid) { vid.play().catch(() => {}); return; }
+        if (vid) { vid.play().catch(() => { vid.controls = true; }); return; }
         n = 3; $('.cnt', box).textContent = n;
         clearInterval(t);
         t = setInterval(() => {
@@ -90,10 +90,11 @@
           m.addEventListener('click', () => { vid.muted = !vid.muted; m.textContent = vid.muted ? '🔇' : '🔊'; m.setAttribute('aria-label', vid.muted ? 'Bật tiếng' : 'Tắt tiếng'); });
           box.appendChild(m);
           vid.addEventListener('playing', hideWait, { once: true });
-          vid.play().catch(() => {});
+          vid.addEventListener('loadeddata', hideWait, { once: true });
+          vid.play().catch(() => { vid.controls = true; hideWait(); });
         }, 1000);
       } else { clearInterval(t); if (vid) vid.pause(); }
-    }, { threshold: .55 });
+    }, { threshold: .4 });
     io.observe(box);
   });
 
