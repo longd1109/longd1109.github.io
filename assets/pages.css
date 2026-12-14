@@ -7,7 +7,7 @@
 .pb{padding-bottom:10vh}
 
 /* chữ hiện dần trái → phải */
-[data-words] .w{opacity:0;filter:blur(4px);transition:opacity .35s ease,filter .35s ease}
+[data-words] .w{opacity:0;transition:opacity .3s ease}
 [data-words].in .w{opacity:1;filter:none}
 /* vào từ hai bên */
 .from-l,.from-r{opacity:0;transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
@@ -615,3 +615,29 @@ body.locked{overflow:hidden}
 .sc-bg img,.sc-bg img.prev,.sc-bg img.on{transition:none;will-change:opacity,transform}
 .sc-bg .dark{transition:none}
 .sc-step{width:min(480px,84vw);padding:clamp(18px,1.9vw,30px) clamp(20px,2vw,32px);background:#fbfde8;color:#4a1a12;font-family:var(--ui);font-weight:400;font-size:clamp(15px,1.2vw,19px);line-height:1.75;text-align:justify;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+/* ===== Chương 5 theo thiết kế ===== */
+@media (min-width:861px){
+  .h5-hero{align-items:flex-end}
+  .h5-hero .bg{left:0;background-size:150% auto;background-position:100% 50%}
+  .h5-hero .shade{background:linear-gradient(90deg,rgba(126,29,30,.92) 0%,rgba(126,29,30,.55) 30%,rgba(126,29,30,.08) 52%,rgba(126,29,30,0) 70%),linear-gradient(180deg,rgba(126,29,30,0) 70%,rgba(126,29,30,.6) 100%)}
+  .h5-hero .in-t{width:auto;margin:0 0 6vh;padding:0 5vw 0 16vw}
+  .h5-hero h1{font-size:clamp(64px,10.4vw,170px)}
+}
+.h5-hero .chap{font-size:clamp(26px,3.2vw,52px)}
+.h5-hero .sub{font-size:clamp(20px,2.9vw,48px)}
+.road{height:clamp(440px,56vw,860px);margin-top:0}
+.road .lane{stroke-width:clamp(64px,7.4vw,120px)}
+.road .dash{stroke-width:clamp(6px,.7vw,11px);stroke-dasharray:60 70}
+.pinpt .lb{font-size:clamp(16px,1.75vw,30px);margin-bottom:.6em}
+.pinpt .ci{width:clamp(110px,13.5vw,220px)}
+.pinpt::after{border-width:22px;border-top-width:36px;margin-top:-10px}
+.road .wire,.dest .wire{opacity:.5}
+.motif{position:absolute;pointer-events:none;z-index:0}
+.motif.bb{width:clamp(140px,15vw,250px);height:auto;opacity:.13;filter:brightness(0) invert(1);mix-blend-mode:soft-light}
+.dest,#thu-ngo{position:relative}
+.dest>*:not(.motif):not(.wire),#thu-ngo>*:not(.bamboo){position:relative;z-index:1}
+/* chữ thân bài chương 5 theo Figma: Nexa, cỡ lớn hơn */
+.dest p,#thu-ngo>p{font-family:var(--ui);font-weight:400;font-size:clamp(16px,1.3vw,21px);line-height:1.6}
+.dest .ticket{font-size:clamp(16px,1.45vw,24px)}
+.bigq .bg{background-position:center top}
+@media (max-width:860px){.road{height:600px;margin-top:4vh}.road .lane{stroke-width:44px}.road .dash{stroke-width:5px;stroke-dasharray:30 40}.pinpt .ci{width:96px;border-width:6px}.pinpt .lb{font-size:13px}.pinpt::after{border-width:12px;border-top-width:20px;margin-top:-6px}.motif.bb{display:none}}

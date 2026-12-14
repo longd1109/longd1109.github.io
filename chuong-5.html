@@ -33,33 +33,40 @@
 
   <!-- Bản đồ con đường: bấm điểm đến để tới phần tương ứng -->
   <section class="road" id="road" aria-label="Ba điểm đến">
-    <svg class="wire wire-side-l" aria-hidden="true"><use href="#wire-do"/></svg>
-    <svg class="wire wire-side-r" aria-hidden="true"><use href="#wire-do"/></svg>
+    <svg class="wire do-big" aria-hidden="true" style="left:4vw;top:-4%;rotate:-62deg"><use href="#wire-do"/></svg>
+    <svg class="wire do-big" aria-hidden="true" style="right:3vw;top:30%;rotate:64deg;animation-delay:-4s"><use href="#wire-do"/></svg>
+    <svg class="wire do-big" aria-hidden="true" style="left:30vw;bottom:-14%;rotate:-120deg;animation-delay:-2s"><use href="#wire-do"/></svg>
     <svg viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
-      <path class="lane" id="lane1" vector-effect="non-scaling-stroke" d="M-60 640 C 220 760, 420 500, 640 470 S 1000 250, 1500 200"/>
-      <path class="lane" id="lane2" vector-effect="non-scaling-stroke" d="M600 485 C 720 610, 930 690, 1500 600"/>
-      <path class="dash" vector-effect="non-scaling-stroke" d="M-60 640 C 220 760, 420 500, 640 470 S 1000 250, 1500 200"/>
-      <path class="dash" vector-effect="non-scaling-stroke" d="M600 485 C 720 610, 930 690, 1500 600"/>
+      <path class="lane" id="lane1" vector-effect="non-scaling-stroke" d="M-60 560 C 160 620, 330 480, 560 360 S 950 330, 1500 230"/>
+      <path class="lane" id="lane2" vector-effect="non-scaling-stroke" d="M560 360 C 640 540, 720 700, 920 690 S 1300 540, 1500 520"/>
+      <path class="dash" vector-effect="non-scaling-stroke" d="M-60 560 C 160 620, 330 480, 560 360 S 950 330, 1500 230"/>
+      <path class="dash" vector-effect="non-scaling-stroke" d="M560 360 C 640 540, 720 700, 920 690 S 1300 540, 1500 520"/>
     </svg>
-    <button class="pinpt" type="button" data-go="diem-den-1" data-lane="lane1" data-x="0.74"><span class="lb">ĐIỂM ĐẾN 1</span><span class="ci"><img src="assets/img/c5-d1.jpg" alt=""></span></button>
+    <button class="pinpt" type="button" data-go="diem-den-1" data-lane="lane1" data-x="0.72"><span class="lb">ĐIỂM ĐẾN 1</span><span class="ci"><img src="assets/img/c5-d1.jpg" alt=""></span></button>
     <button class="pinpt" type="button" data-go="diem-den-2" data-lane="lane1" data-x="0.2"><span class="lb">ĐIỂM ĐẾN 2</span><span class="ci"><img src="assets/img/c5-d2.jpg" alt=""></span></button>
-    <button class="pinpt" type="button" data-go="diem-den-3" data-lane="lane2" data-x="0.6"><span class="lb">ĐIỂM ĐẾN 3</span><span class="ci"><img src="assets/img/c5-d3.jpg" alt=""></span></button>
+    <button class="pinpt" type="button" data-go="diem-den-3" data-lane="lane2" data-x="0.63"><span class="lb">ĐIỂM ĐẾN 3</span><span class="ci"><img src="assets/img/c5-d3.jpg" alt=""></span></button>
   </section>
 
   <!-- Điểm đến 1 -->
   <section class="wrap dest" id="diem-den-1">
-    <svg class="wire wire-side-r" aria-hidden="true"><use href="#wire-do"/></svg>
+    <img class="motif bb" src="assets/img/bamboo.webp" alt="" style="left:calc(50% - 50vw - 2vw);top:2vh">
+    <img class="motif bb" src="assets/img/bamboo.webp" alt="" style="right:calc(50% - 50vw - 2vw);top:30%;transform:scaleX(-1)">
+    <svg class="wire do-big" aria-hidden="true" style="right:calc(50% - 50vw + 2vw);top:-8vh;rotate:58deg"><use href="#wire-do"/></svg>
+    <svg class="wire do-big" aria-hidden="true" style="left:calc(50% - 50vw - 40px);top:38%;rotate:-55deg;animation-delay:-3s"><use href="#wire-do"/></svg>
     <h2 class="timg glow center" data-scrub="blur" style="margin-bottom:.2em" aria-label="Điểm đến 1"><img src="assets/img/t/c5-diemden1.webp" alt="Điểm đến 1" width="838" height="225" style="--w:4.17em" decoding="async"></h2>
     <div class="center-row reveal" style="margin-bottom:5vh"><span class="ticket">Đan đó trong đời sống truyền thống tại làng quê</span></div>
     <p data-words>Tại làng nghề Thủ Sỹ, nghề đan đó không đơn thuần là một hoạt động sản xuất thủ công mà còn là một phần ký ức và nếp sống của người dân làng quê. Qua đôi bàn tay khéo léo của những người thợ, từng nan tre được lựa chọn, vót và đan kết thành những chiếc đó phục vụ cho hoạt động đánh bắt thủy sản.</p>
     <p data-words>Ngày nay, khi những chiếc đó không còn giữ vai trò phổ biến như trước trong đời sống sản xuất, làng nghề vẫn thu hút sự quan tâm của những người muốn tìm hiểu văn hóa truyền thống. Du khách có thể trực tiếp quan sát nghệ nhân thực hiện các công đoạn đan đó, thử sức với công việc thủ công và lắng nghe những câu chuyện gắn liền với nghề.</p>
     <p data-words>Đây cũng là điểm khởi đầu cho hành trình khám phá sức sống của nghề đan đó: từ một vật dụng quen thuộc nơi làng quê đến một sản phẩm mang giá trị văn hóa, trải nghiệm và nghệ thuật trong đời sống hôm nay.</p>
-    <video class="d1-video reveal" id="d1Video" src="assets/video/c5-diemden1.mp4" poster="assets/video/c5-diemden1.jpg" preload="none" playsinline controls></video>
+    <video class="d1-video reveal" id="d1Video" src="assets/video/c5-diemden1.mp4" poster="assets/video/c5-diemden1.jpg?v=2" preload="none" playsinline controls></video>
   </section>
 
   <!-- Điểm đến 2 -->
   <section class="wrap dest" id="diem-den-2">
-    <svg class="wire wire-side-l" aria-hidden="true"><use href="#wire-do"/></svg>
+    <svg class="wire do-big" aria-hidden="true" style="left:calc(50% - 50vw - 50px);top:-6vh;rotate:-50deg"><use href="#wire-do"/></svg>
+    <img class="motif bb" src="assets/img/bamboo.webp" alt="" style="right:calc(50% - 50vw - 2vw);top:4vh;transform:scaleX(-1)">
+    <img class="motif bb" src="assets/img/bamboo.webp" alt="" style="left:calc(50% - 50vw - 2vw);top:48%">
+    <svg class="wire do-big" aria-hidden="true" style="right:calc(50% - 50vw - 50px);top:55%;rotate:60deg;animation-delay:-4s"><use href="#wire-do"/></svg>
     <h2 class="timg glow center" data-scrub="blur" style="margin-bottom:.2em" aria-label="Điểm đến 2"><img src="assets/img/t/c5-diemden2.webp" alt="Điểm đến 2" width="870" height="225" style="--w:4.33em" decoding="async"></h2>
     <div class="center-row reveal" style="margin-bottom:5vh"><span class="ticket">Khi chiếc đó trở thành nguồn cảm hứng cho nghệ thuật đương đại</span></div>
     <div class="two-col">
@@ -108,7 +115,7 @@
   </div>
 
   <section class="bigq">
-    <div class="bg" style="background-image:url(assets/img/c5-quote.jpg)"></div>
+    <div class="bg" style="background-image:url(assets/img/c5-quote.jpg?v=2)"></div>
     <blockquote data-words>Một chiếc đó có thể được đan bằng những nan tre, nhưng để một nghề không bị đứt đoạn, cần có những bàn tay tiếp tục đan nên câu chuyện của nó.</blockquote>
   </section>
 

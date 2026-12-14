@@ -23,13 +23,13 @@
       });
     };
     walk(el);
-    $$('.w', el).forEach((w, i) => w.style.transitionDelay = Math.min(i * 6, 450) + 'ms');
+    $$('.w', el).forEach((w, i) => w.style.transitionDelay = Math.min(i * 3, 220) + 'ms');
   });
 
   /* ---------- Hiện dần khi cuộn ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); e.target.dispatchEvent(new Event('inview')); }
-  }), { threshold: .05, rootMargin: '0px 0px -2% 0px' });
+  }), { threshold: 0, rootMargin: '0px 0px 6% 0px' });
   $$('.reveal,[data-words],.from-l,.from-r,.img-first,[data-count],.pop').forEach(el => io.observe(el));
 
   /* ---------- Đếm số ---------- */
