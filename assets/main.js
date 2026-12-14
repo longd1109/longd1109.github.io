@@ -10,7 +10,7 @@
   const TOOLS = [
     ['Cái đó', 'card-do', 'Dáng thon dài như chiếc thoi, hơi phình ở giữa và thu nhỏ về hai đầu, nan đan đều và chắc. Thường đặt ở nơi nước chảy, bờ ruộng hoặc miệng mương để dẫn thủy sản chui qua hom vào bên trong và khó thoát ra.'],
     ['Cái nơm', 'card-nom', 'Dáng chóp cụt hoặc hình chuông úp với phần đáy mở rộng và đầu thu nhỏ. Thường dùng ở vùng nước nông để úp bắt cá tôm khi lội đồng, ao cạn.'],
-    ['Cái nờ 2 hom', 'card-no', 'Dáng trụ dài hoặc hơi phình nhẹ, thiết kế hai cửa hom dẫn vào khoang chứa nhằm tăng khả năng giữ thủy sản bên trong và hạn chế chui ngược ra ngoài.'],
+    ['CÁI LỜ 2 HOM', 'card-no', 'Dáng trụ dài hoặc hơi phình nhẹ, thiết kế hai cửa hom dẫn vào khoang chứa nhằm tăng khả năng giữ thủy sản bên trong và hạn chế chui ngược ra ngoài.'],
     ['Cái chúm', 'card-chum', 'Dáng trụ thuôn hoặc hơi phình thân nhẹ, miệng thu gọn, thường được bó gọn theo từng cụm. Dùng để chứa, giữ hoặc dẫn dụ các loại thủy sản nhỏ vào thân trong quá trình đánh bắt.'],
     ['Rọ tôm', 'card-ro-tom', 'Dáng thon dài, kết cấu nan dọc và khe hở vừa phải để thoát nước, dẫn tôm chui qua hom vào khoang chứa. Phù hợp đặt ở vùng nước lặng, bờ cỏ hay ao đầm.'],
     ['Rọ rô', 'card-ro-ro', 'Dáng thuôn dài, phần nan đan dọc rõ nét và miệng hom to ra phù hợp với dáng bơi lội của cá rô. Thường dùng để bẫy/giữ cá khi mực nước thay đổi hoặc dòng nước di chuyển.'],
@@ -123,7 +123,7 @@
   /* ---------- 4. Hiện dần khi cuộn ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15, rootMargin: '0px 0px -5% 0px' });
+  }), { threshold: .05, rootMargin: '0px 0px -2% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   /* ---------- 5. Bản đồ cuộn – zoom (tối dần rồi sáng lại) ---------- */
@@ -193,7 +193,7 @@
       else if (k === 'fade') { if (!pr) tf = `scale(${1.06 - .06 * e})`; }
       else if (k === 'blur') { fl = `blur(${((1 - e) * 16).toFixed(1)}px)`; op = .15 + .85 * e; tf = `scale(${1.04 - .04 * e})`; }
       el.style.opacity = op;
-      el.style.filter = fl === 'none' ? '' : (el.classList.contains('glow') ? fl + ' url(#dd-rough)' : fl);
+      el.style.filter = fl === 'none' ? '' : (el.classList.contains('glow') && !el.classList.contains('timg') ? fl + ' url(#dd-rough)' : fl);
       if (!pr) el.style.transform = tf;
     });
   }

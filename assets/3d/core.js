@@ -115,7 +115,7 @@ export function run(M) {
 
   const stage = $('#stage');
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: embed, powerPreference: 'high-performance' }); }
   catch (e) { $('#loading p').textContent = 'Trình duyệt này không bật được WebGL nên không hiển thị được mô hình 3D.'; throw e; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.setSize(stage.clientWidth, stage.clientHeight);
@@ -129,6 +129,7 @@ export function run(M) {
   const BG = '#efe6d2';
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(BG);
+  if (embed) { scene.background = null; renderer.setClearColor(0x000000, 0); document.documentElement.classList.add('embed'); }
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 
@@ -185,10 +186,11 @@ export function run(M) {
   const autoEl = $('#autoRotate'), speedEl = $('#speed'), speedOut = $('#speedOut');
   autoEl.checked = state.auto;
   autoEl.addEventListener('change', () => { state.auto = autoEl.checked; });
+  addEventListener('message', e => { if (e.origin === location.origin && e.data && typeof e.data.autoRotate === 'boolean') { state.auto = autoEl.checked = e.data.autoRotate; } });
   speedEl.addEventListener('input', () => { state.rpm = +speedEl.value; speedOut.textContent = `${state.rpm} vòng/phút`; });
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => flyTo(b.dataset.view)));
   function setBg(hex) {
-    scene.background.set(hex); document.body.style.background = hex;
+    if (scene.background) scene.background.set(hex); if (!embed) document.body.style.background = hex;
     document.querySelectorAll('.sw').forEach(s => s.setAttribute('aria-pressed', String(s.dataset.color === hex)));
     const c = new THREE.Color(hex), lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
     ground.material.opacity = lum < 0.05 ? 0.55 : 0.34;

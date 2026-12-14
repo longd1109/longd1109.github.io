@@ -23,26 +23,29 @@
       });
     };
     walk(el);
-    $$('.w', el).forEach((w, i) => w.style.transitionDelay = Math.min(i * 18, 1400) + 'ms');
+    $$('.w', el).forEach((w, i) => w.style.transitionDelay = Math.min(i * 6, 450) + 'ms');
   });
 
   /* ---------- Hiện dần khi cuộn ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); e.target.dispatchEvent(new Event('inview')); }
-  }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  }), { threshold: .05, rootMargin: '0px 0px -2% 0px' });
   $$('.reveal,[data-words],.from-l,.from-r,.img-first,[data-count],.pop').forEach(el => io.observe(el));
 
   /* ---------- Đếm số ---------- */
   $$('[data-count]').forEach(el => {
-    el.addEventListener('inview', () => {
+    el.addEventListener('inview', () => setTimeout(() => {
+      const st = el.closest('.stat'), lag = st ? [...st.parentElement.children].indexOf(st) * 300 : 0;
+      setTimeout(() => {
       const to = +el.dataset.count, dur = 1600, t0 = performance.now();
       const step = now => {
         const t = clamp((now - t0) / dur);
         el.textContent = Math.round(to * ease(t));
-        if (t < 1) requestAnimationFrame(step); else Snd.tick(2);
+        if (t < 1) requestAnimationFrame(step);
       };
       reduce ? (el.textContent = to) : requestAnimationFrame(step);
-    }, { once: true });
+      }, lag);
+    }, 0), { once: true });
   });
 
   /* ---------- Hiệu ứng theo cuộn (scrub) ---------- */
@@ -60,7 +63,7 @@
       else if (k === 'up') tf = `translate3d(0,${(1 - e) * 70}px,0)`;
       else if (k === 'fade') tf = `scale(${1.06 - .06 * e})`;
       else if (k === 'blur') { fl = `blur(${((1 - e) * 16).toFixed(1)}px)`; op = .15 + .85 * e; tf = `scale(${1.04 - .04 * e})`; }
-      el.style.opacity = op; el.style.filter = fl === 'none' ? '' : (el.classList.contains('glow') ? fl + ' url(#dd-rough)' : fl); el.style.transform = tf;
+      el.style.opacity = op; el.style.filter = fl === 'none' ? '' : (el.classList.contains('glow') && !el.classList.contains('timg') ? fl + ' url(#dd-rough)' : fl); el.style.transform = tf;
     });
   }
 

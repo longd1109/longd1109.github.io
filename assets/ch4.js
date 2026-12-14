@@ -12,9 +12,9 @@
     const n = reduce ? 4 : Math.min(4, Math.floor(p * 5.2));
     if (n !== shown) {
       people.forEach((el, i) => el.classList.toggle('on', i < n));
-      if (n > shown && n > 0) Snd.note(n);
+
       shown = n;
-      stepTxt.textContent = n === 0 ? 'Cuộn để gặp từng người thợ' : n < 4 ? `${NAMES[n - 1]} · ${n} / 4` : 'Những bàn tay giữ nghề làng Thủ Sỹ';
+      stepTxt.textContent = n === 0 ? 'Cuộn để gặp từng người thợ' : n < 4 ? `${n} / 4` : 'Những bàn tay giữ nghề làng Thủ Sỹ';
     }
   }
 
@@ -31,32 +31,31 @@
     track.style.transform = `translate3d(${vw / 2 - (f.offsetLeft + f.offsetWidth / 2)}px,0,0)`;
     figs.forEach((el, k) => { el.style.opacity = k === i ? 1 : .45; el.style.transform = k === i ? 'scale(1)' : 'scale(.92)'; el.style.transition = 'opacity .6s, transform .8s'; });
     cnt.innerHTML = `${String(i + 1).padStart(2, '0')} <small>/ ${String(figs.length).padStart(2, '0')}</small>`;
-    Snd.tick(i);
+
   }
   addEventListener('resize', () => { hsIdx = -1; hsFrame(); });
   $$('img', track).forEach(im => im.addEventListener('load', () => { hsIdx = -1; hsFrame(); }));
 
-  /* ---------- 3. Sự gắn kết: nền mờ dần, tối dần khi chữ hiện ---------- */
-  const bond = $('#bond'), bg = $('#bondBg'), dim = $('#bondDim'), ps = $$('#bondText p');
+  /* ---------- 3. Sự gắn kết: nền mờ + tối dần, bà cụ vẫn rõ, một dòng chữ hiện lên ---------- */
+  const bond = $('#bond'), bg = $('#bondBg'), dim = $('#bondDim'), line = $('#bondLine');
   function bondFrame() {
     const p = prog(bond);
-    const k = reduce ? 1 : clamp(p / .5);
-    bg.style.filter = `blur(${(k * 12).toFixed(1)}px) brightness(${1 - k * .35})`;
-    bg.style.transform = `scale(${1.05 + k * .08})`;
-    dim.style.opacity = (k * .62).toFixed(3);
-    ps.forEach((el, i) => el.classList.toggle('on', p > .12 + i * .22 || reduce));
+    const k = reduce ? 1 : clamp((p - .08) / .42);
+    bg.style.filter = `blur(${(k * 14).toFixed(1)}px)`;
+    dim.style.opacity = (k * .68).toFixed(3);
+    line.classList.toggle('on', k > .55);
   }
 
-  /* ---------- 4. Giữa tiếp nối và đổi thay: ảnh đổi qua màn tối ---------- */
+  /* ---------- 4. Giữa tiếp nối và đổi thay: ảnh chuyển mờ đen nhẹ, chữ cuộn dọc ---------- */
   const imgs = $$('.sc-bg img'), steps = $$('.sc-step'), dark = $('#scDark');
   let cur = 0;
   function scFrame() {
     let a = 0;
-    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .65) a = i; });
+    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .6) a = i; });
     if (a === cur) return;
+    imgs.forEach((im, i) => { im.classList.toggle('prev', i === cur); im.classList.toggle('on', i === a); });
     cur = a;
-    dark.classList.add('flash'); Snd.whoosh();
-    setTimeout(() => { imgs.forEach((im, i) => im.classList.toggle('on', i === a)); dark.classList.remove('flash'); }, 260);
+    dark.classList.remove('dip'); void dark.offsetWidth; dark.classList.add('dip');
   }
 
   __scrollHooks.push(castFrame, hsFrame, bondFrame, scFrame);

@@ -15,6 +15,7 @@ html,body{height:100%;margin:0}
 body{background:#efe6d2;color:var(--ink);font-family:"SVN-Nexa",system-ui,sans-serif;font-size:14px;line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased}
 #stage{position:fixed;inset:0}
 #stage canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+html.embed,html.embed body{background:transparent!important}html.embed .panel,html.embed .vignette,html.embed .hint{display:none!important}
 .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(60,10,8,.22) 100%)}
 .panel{position:fixed;top:14px;left:14px;width:280px;max-width:calc(100vw - 28px);max-height:calc(100% - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(60,10,8,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .panel summary{list-style:none;cursor:pointer;padding:12px 16px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}

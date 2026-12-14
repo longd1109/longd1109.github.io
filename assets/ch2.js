@@ -7,7 +7,7 @@
   function markSeg(t) {
     segs.forEach((s, i) => {
       const a = +s.dataset.a, b = +s.dataset.b, on = t >= a && t < b;
-      if (on && !s.classList.contains('on')) Snd.note(i);
+      // (bỏ âm thanh khi cuộn)
       s.classList.toggle('on', on);
       s.querySelector('.bar').style.width = (clamp((t - a) / (b - a)) * 100) + '%';
     });
@@ -113,7 +113,7 @@
     dots.classList.toggle('show', show);
     let a = 0;
     sts.forEach((s, k) => { if (s.getBoundingClientRect().top <= innerHeight * .4) a = k; });
-    if (a !== lastActive && show) { lastActive = a; Snd.note(a); }
+    if (a !== lastActive && show) { lastActive = a; }
     ds.forEach((d, k) => d.classList.toggle('on', k === a));
   });
   // ảnh đứng (dọc) ngồi giữa khung

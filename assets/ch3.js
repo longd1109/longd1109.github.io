@@ -5,7 +5,7 @@
   /* ---------- 1. Cuộn phim (cinema reel) 9 ảnh ---------- */
   const REEL = [
     ['c3-r1.jpg', 'Những bông hoa nan', 'Nhìn thẳng từ trên cao, những chiếc đó được xếp chụm đầu thành từng cụm tròn như những bông hoa nan nở kín mặt sân.'],
-    ['c3-r2.jpg', 'Mái ngói, sân nghề', 'Khoảng sân nhỏ trở thành nơi nhiều thế hệ cùng quây quần bên những nan tre và sản phẩm đan đó. Mỗi người một công việc, một nhịp tay, nhưng tất cả cùng góp phần duy trì nhịp lao động đã gắn bó với ngôi nhà qua năm tháng.'],
+    ['do-courtyard2.jpg', 'Mái ngói, sân nghề', 'Khoảng sân nhỏ trở thành nơi nhiều thế hệ cùng quây quần bên những nan tre và sản phẩm đan đó. Mỗi người một công việc, một nhịp tay, nhưng tất cả cùng góp phần duy trì nhịp lao động đã gắn bó với ngôi nhà qua năm tháng.'],
     ['c3-r3.jpg', 'Một góc sân', 'Từ khoảng sân cũ đến những chiếc đó treo kín mái hiên, không gian sinh hoạt của gia đình dường như đã hòa làm một với không gian sản xuất.'],
     ['c3-r4.jpg', 'Nhịp nghề nơi hiên nhà', 'Giữa sân nhà nghệ nhân Lương Sơn Bạc, hàng trăm chiếc đó treo thành chùm trên dây và xếp kín mặt sân. Bên dưới, người thợ cao tuổi vót nan, những người phụ nữ ngồi đan thân đó, mỗi người một việc.'],
     ['c3-r5.jpg', 'Dưới mái ngói', 'Những chiếc đó với đủ hình dáng, kích thước được treo thành từng cụm dưới mái hiên, tạo nên diện mạo đặc trưng của một ngôi nhà làm nghề. Những đường đan đan xen, đều đặn cũng chính là dấu vết của sự tỉ mỉ và kinh nghiệm được tích lũy qua đôi bàn tay người thợ.'],
@@ -17,55 +17,77 @@
   const reel = $('#reel'), rtrack = $('#reelTrack'), rail = $('#reelRail'), pin = $('.reel-pin', reel);
   REEL.forEach(([src, h, p], i) => {
     const c = document.createElement('article'); c.className = 'card';
-    c.innerHTML = `<img src="assets/img/${src}" alt="${h}" loading="lazy"><span class="no">${String(i + 1).padStart(2, '0')} / 09</span><div class="cc"><h3 class="glow">${h}</h3><p>${p}</p></div>`;
+    c.innerHTML = `<img src="assets/img/${src}" alt="${h}" loading="lazy" draggable="false"><div class="cc"><span class="eb">Nếp nhà, nếp nghề · ${String(i + 1).padStart(2, '0')} / ${String(REEL.length).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p></div>`;
     rtrack.appendChild(c);
     const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', h);
     d.onclick = () => toCard(i); rail.appendChild(d);
   });
+  // con trỏ tròn "Kéo / Thả" giống mẫu cinema reel
+  const cur = document.createElement('div'); cur.className = 'reel-cursor';
+  cur.innerHTML = '<i class="up">↑</i><span>Kéo</span><i class="dn">↓</i>'; pin.appendChild(cur);
+  const curTxt = $('span', cur), curUp = $('.up', cur), curDn = $('.dn', cur);
   const cards = $$('.card', rtrack), rdots = $$('button', rail), N = cards.length;
-  let off = 0, target = 0, lastIdx = -1;
-  const stepPx = () => innerHeight * .85;
+  const imgs = cards.map(c => $('img', c)), ccs = cards.map(c => $('.cc', c));
+  const RH = () => innerHeight * .85;
   const reelTop = () => reel.getBoundingClientRect().top + scrollY;
-  function toCard(i) { scrollTo({ top: reelTop() + i * stepPx(), behavior: 'smooth' }); }
-  function readTarget() {
-    const raw = (scrollY - reelTop()) / stepPx();
-    target = clamp(raw, 0, N - 1);
+  let index = 0, offset = 0, drag = null;
+  function toCard(i) { scrollTo({ top: reelTop() + clamp(i, 0, N - 1) * RH() + 2, behavior: 'smooth' }); }
+  const idxFromScroll = () => Math.round(clamp((scrollY - reelTop()) / RH(), 0, N - 1));
+  // trạng thái con trỏ
+  let cx = 0, cy = 0, sx = 0, sy = 0, ca = 0, inside = false, scl = 1;
+  pin.addEventListener('pointerenter', e => { inside = e.pointerType === 'mouse'; });
+  pin.addEventListener('pointerleave', () => { inside = false; endDrag(); });
+  pin.addEventListener('pointermove', e => {
+    const r = pin.getBoundingClientRect(); cx = e.clientX - r.left; cy = e.clientY - r.top;
+    if (e.pointerType === 'mouse') inside = true;
+    if (drag) { drag.moved = e.clientY - drag.y; }
+  });
+  pin.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.target.closest('button')) return;
+    drag = { y: e.clientY, moved: 0, start: offset }; scl = 1.18; e.preventDefault();
+  });
+  addEventListener('pointerup', endDrag);
+  function endDrag() {
+    if (!drag) return;
+    const m = drag.moved; drag = null; scl = 1;
+    if (Math.abs(m) > RH() * .18) toCard(index + (m < 0 ? 1 : -1));
   }
   function loop() {
-    readTarget();
-    off += (target - off) * (reduce ? 1 : .14);
-    if (Math.abs(target - off) < .001) off = target;
-    const S = stepPx();
-    rtrack.style.transform = `translate3d(0,${-off * S}px,0)`;
+    if (!drag) index = idxFromScroll();
+    const h = RH();
+    const target = drag ? drag.start + drag.moved : -index * h;
+    const diff = target - offset;
+    offset = drag || reduce || Math.abs(diff) < .5 ? target : offset + diff * .11;
+    rtrack.style.transform = `translate3d(0,${offset.toFixed(2)}px,0)`;
     cards.forEach((c, i) => {
-      const d = i - off; if (Math.abs(d) > 2) return;
-      c.querySelector('img').style.transform = `translate3d(0,${d * -8}%,0) scale(${1 + Math.abs(d) * .05})`;
-      c.querySelector('.cc').style.transform = `translate3d(0,${d * 60}px,0)`;
-      c.querySelector('.cc').style.opacity = clamp(1 - Math.abs(d) * 1.4);
+      const rel = i * h + offset, away = Math.abs(rel) / h, cc = ccs[i];
+      if (away > 2) { cc.style.opacity = 0; return; }
+      imgs[i].style.transform = `translate3d(0,${(-rel * .16).toFixed(2)}px,0)`;
+      let op, bl, sh;
+      if (i === index) { const t = clamp(1 - away / .55); op = t * t * (3 - 2 * t); bl = (1 - op) * 14; sh = (1 - op) * 64 * (Math.sign(rel) || 1); }
+      else { const t = Math.max(0, 1 - Math.max(0, away - .6) / .6); op = .35 * t; bl = (1 - t) * 10 + 4; sh = -.42 * rel; }
+      cc.style.opacity = op.toFixed(3); cc.style.filter = `blur(${bl.toFixed(2)}px)`; cc.style.transform = `translate3d(0,${sh.toFixed(2)}px,0)`;
     });
-    const idx = Math.round(off);
-    if (idx !== lastIdx) { lastIdx = idx; rdots.forEach((d, k) => d.classList.toggle('on', k === idx)); Snd.note(idx); }
+    rdots.forEach((d, k) => d.classList.toggle('on', k === index));
+    // con trỏ
+    sx += (cx - sx) * .22; sy += (cy - sy) * .22; ca += ((inside ? 1 : 0) - ca) * .18;
+    cur.style.opacity = ca.toFixed(3);
+    cur.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%) scale(${scl})`;
+    const m = drag ? drag.moved : 0;
+    curTxt.textContent = drag && Math.abs(m) > RH() * .18 ? 'Thả' : 'Kéo';
+    curUp.style.opacity = m > 4 ? .8 : .25; curDn.style.opacity = m < -4 ? .8 : .25;
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-  // khóa vào từng khung sau khi dừng cuộn
+  // dừng cuộn giữa hai khung thì hít vào khung gần nhất
   let snapT = 0;
   addEventListener('scroll', () => {
     clearTimeout(snapT);
     snapT = setTimeout(() => {
-      const raw = (scrollY - reelTop()) / stepPx();
-      if (raw > -.4 && raw < N - .6) {
-        const i = Math.round(clamp(raw, 0, N - 1));
-        if (Math.abs(raw - i) > .02) toCard(i);
-      }
-    }, 160);
+      const raw = (scrollY - reelTop()) / RH();
+      if (raw > -.3 && raw < N - .7) { const i = Math.round(clamp(raw, 0, N - 1)); if (Math.abs(raw - i) > .03) toCard(i); }
+    }, 180);
   }, { passive: true });
-  // kéo bằng chuột
-  let drag = null;
-  pin.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { y: e.clientY, s: scrollY }; pin.style.cursor = 'grabbing'; });
-  addEventListener('pointermove', e => { if (drag) scrollTo(0, drag.s - (e.clientY - drag.y) * 1.6); });
-  addEventListener('pointerup', () => { drag = null; pin.style.cursor = ''; });
-  pin.style.cursor = 'grab';
 
   /* ---------- 2. Video shorts: dừng 3 giây rồi tự phát ---------- */
   $$('.short').forEach(box => {
@@ -78,7 +100,7 @@
         n = 3; $('.cnt', box).textContent = n;
         clearInterval(t);
         t = setInterval(() => {
-          n--; if (n > 0) { $('.cnt', box).textContent = n; Snd.tick(n); return; }
+          n--; if (n > 0) { $('.cnt', box).textContent = n; return; }
           clearInterval(t);
           vid = document.createElement('video');
           vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
@@ -109,7 +131,7 @@
     img.src = b.dataset.img; img.alt = b.dataset.name;
     viewer.classList.remove('ready');
     frame.src = url + '&embed';
-    $('#obj3d').href = url;
+    $('#autoRot').checked = true;
     modal.classList.add('open'); document.body.classList.add('locked');
     Snd.whoosh();
     $('#objClose').focus();
@@ -119,6 +141,7 @@
     setTimeout(() => { if (!modal.classList.contains('open')) { frame.src = 'about:blank'; viewer.classList.remove('ready'); } }, 450);   // giải phóng card đồ hoạ
     lastFocus && lastFocus.focus();
   }
+  $('#autoRot').addEventListener('change', e => frame.contentWindow && frame.contentWindow.postMessage({ autoRotate: e.target.checked }, location.origin));
   $$('.obj').forEach(b => b.addEventListener('click', () => openObj(b)));
   $('#objClose').addEventListener('click', closeObj);
   modal.addEventListener('click', e => { if (e.target === modal) closeObj(); });
