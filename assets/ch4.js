@@ -37,25 +37,56 @@
   $$('img', track).forEach(im => im.addEventListener('load', () => { hsIdx = -1; hsFrame(); }));
 
   /* ---------- 3. Sự gắn kết: nền mờ + tối dần, bà cụ vẫn rõ, một dòng chữ hiện lên ---------- */
-  const bond = $('#bond'), bg = $('#bondBg'), dim = $('#bondDim'), line = $('#bondLine');
+  const bond = $('#bond'), bg = $('#bondBg'), dim = $('#bondDim'), media = $('.bond-media', bond),
+    shade = $('#bondShade'), qparts = $$('#bondLine > *');
+  const ease = t => t * t * (3 - 2 * t), seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
+  let bTarget = 0, bCur = -1, bRaf = 0;
+  function bondPaint() {
+    bCur = bCur < 0 ? bTarget : bCur + (bTarget - bCur) * .09;
+    if (Math.abs(bTarget - bCur) < .001) bCur = bTarget;
+    const p = bCur, e = ease(p);
+    bg.style.filter = `blur(${(e * 16).toFixed(1)}px) brightness(${(1 - e * .35).toFixed(3)})`;
+    dim.style.opacity = (e * .35).toFixed(3);
+    shade.style.opacity = seg(p, .1, .7).toFixed(3);
+    media.style.transform = `scale(${(1 + e * .03).toFixed(4)})`;
+    const win = [[.12, .35, 8], [.22, .62, 18], [.5, .75, 8], [.68, .98, 10]];
+    qparts.forEach((el, i) => {
+      const [a, b, dy] = win[Math.min(i, win.length - 1)], k = seg(p, a, b);
+      el.style.opacity = k.toFixed(3);
+      el.style.transform = `translateY(${((1 - k) * dy).toFixed(1)}px)`;
+      el.style.filter = k > .99 ? 'none' : `blur(${((1 - k) * 6).toFixed(1)}px)`;
+    });
+    bRaf = bCur !== bTarget ? requestAnimationFrame(bondPaint) : 0;
+  }
   function bondFrame() {
-    const p = prog(bond);
-    const k = reduce ? 1 : clamp((p - .08) / .42);
-    bg.style.filter = `blur(${(k * 14).toFixed(1)}px)`;
-    dim.style.opacity = (k * .68).toFixed(3);
-    line.classList.toggle('on', k > .55);
+    bTarget = reduce ? 1 : clamp((prog(bond) - .05) / .6);
+    if (!bRaf) bRaf = requestAnimationFrame(bondPaint);
   }
 
   /* ---------- 4. Giữa tiếp nối và đổi thay: ảnh chuyển mờ đen nhẹ, chữ cuộn dọc ---------- */
   const imgs = $$('.sc-bg img'), steps = $$('.sc-step'), dark = $('#scDark');
-  let cur = 0;
+  let scKey = '';
   function scFrame() {
-    let a = 0;
-    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .6) a = i; });
-    if (a === cur) return;
-    imgs.forEach((im, i) => { im.classList.toggle('prev', i === cur); im.classList.toggle('on', i === a); });
-    cur = a;
-    dark.classList.remove('dip'); void dark.offsetWidth; dark.classList.add('dip');
+    const H = innerHeight;
+    // vị trí liên tục: i + t (t chạy 0→1 khi khung chữ kế tiếp đi từ đáy lên giữa màn hình)
+    let f = 0;
+    for (let i = 1; i < steps.length; i++) {
+      const t = clamp((H * .95 - steps[i].getBoundingClientRect().top) / (H * .55));
+      if (t <= 0) break;
+      f = i - 1 + t;
+    }
+    if (reduce) f = Math.round(f);
+    const i = Math.min(imgs.length - 1, Math.floor(f)), t = f - i;
+    const key = f.toFixed(3);
+    if (key === scKey) return;
+    scKey = key;
+    imgs.forEach((im, k) => {
+      const o = k === i ? 1 : k === i + 1 ? t : 0;
+      im.style.opacity = o.toFixed(3);
+      im.style.zIndex = k === i + 1 ? 2 : k === i ? 1 : 0;
+      im.style.transform = `scale(${(1.06 - .06 * Math.min(1, Math.max(0, f - k + 1) / 1.6)).toFixed(4)})`;
+    });
+    dark.style.opacity = (.18 + .22 * Math.sin(Math.PI * t)).toFixed(3);
   }
 
   __scrollHooks.push(castFrame, hsFrame, bondFrame, scFrame);

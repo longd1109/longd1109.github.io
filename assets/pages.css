@@ -576,3 +576,42 @@ body.locked{overflow:hidden}
 .answer cite{font-weight:400;opacity:.85;font-size:clamp(16px,1.55vw,25px)}
 .answer blockquote{font-weight:600}
 .mile .num{box-shadow:none}
+/* Chân dung người thợ theo thiết kế: tiêu đề to giữa, nền rõ sáng phủ cả khung, người thợ to kín bề ngang */
+.cast-head{position:absolute;left:0;right:0;top:0;padding-top:5vh;z-index:5}
+.cast-head .timg{font-size:clamp(30px,4.1vw,70px);margin:0 auto .25em}
+.cast-head .timg img{margin:0 auto}
+.cast-head .ticket{font-size:clamp(15px,1.5vw,24px)}
+.cast-stage{position:absolute;inset:0}
+.cast-bg{inset:0;filter:none;background-position:center 18%;transform:scale(1.04)}
+.cast-stage::after{background:linear-gradient(180deg,rgba(126,29,30,.92) 0%,rgba(126,29,30,.55) 14%,rgba(126,29,30,0) 32%,rgba(126,29,30,0) 80%,rgba(126,29,30,.5) 100%)}
+.cast-stage::before{height:12%}
+@media (min-width:861px){
+  .person{height:80%;bottom:-9%}
+  .p4{left:-4%}.p3{left:19%}.p1{left:42%}.p2{left:65%}
+}
+.cast-step{z-index:6}
+@media (min-width:861px){.person{height:88%;bottom:-14%}.p4{left:-5%}.p3{left:18%}.p1{left:42%}.p2{left:66%}}
+.cast-bg::after{content:"";position:absolute;inset:0;background:rgba(126,29,30,.2)}
+.cast-head .ticket{font-size:clamp(16px,1.75vw,28px)}
+/* Ch4 hero theo thiết kế: khối chữ căn giữa, nằm thấp, tiêu đề to (~63vw) */
+.h4-hero{align-items:flex-end}
+.h4-hero .in-t{margin:0 auto 5vh;text-align:center}
+.h4-hero .chap{text-align:center;font-size:clamp(24px,3vw,50px);margin:0 0 .1em}
+.h4-hero h1{font-size:clamp(44px,8.6vw,150px);margin:0 auto}
+.h4-hero h1 img{margin:0 auto}
+.do-big{width:clamp(150px,14vw,230px);height:clamp(390px,36vw,600px);opacity:.6}
+
+/* Ch4 – Sự gắn kết theo motion mẫu: nền mờ tối dần, bà vẫn rõ, quote hiện từng phần */
+.bond{height:260vh}
+.bond-media{transform-origin:70% 50%;will-change:transform}
+.bond-bg{transform:none;object-position:50% 8%}
+.bond-cut{transform:none;object-position:50% 8%}
+.bond-shade{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(12,8,4,.92) 0%,rgba(12,8,4,.6) 40%,rgba(12,8,4,0) 68%)}
+.bond-line,.bond-line.on{opacity:1;transform:translateY(-50%);transition:none}
+.bond-line>*{opacity:0;will-change:opacity,transform,filter}
+.bond-line blockquote{text-shadow:0 1px 10px rgba(0,0,0,.8)}
+@media (max-width:860px){.bond-line,.bond-line.on{transform:none}.bond-shade{background:linear-gradient(0deg,rgba(12,8,4,.92) 0%,rgba(12,8,4,.6) 45%,rgba(12,8,4,0) 75%)}}
+/* Ch4 – scrolly: ảnh chuyển mượt theo cuộn, tối nhẹ ở giữa, không nháy đen */
+.sc-bg img,.sc-bg img.prev,.sc-bg img.on{transition:none;will-change:opacity,transform}
+.sc-bg .dark{transition:none}
+.sc-step{width:min(480px,84vw);padding:clamp(18px,1.9vw,30px) clamp(20px,2vw,32px);background:#fbfde8;color:#4a1a12;font-family:var(--ui);font-weight:400;font-size:clamp(15px,1.2vw,19px);line-height:1.75;text-align:justify;box-shadow:0 18px 40px rgba(0,0,0,.35)}
