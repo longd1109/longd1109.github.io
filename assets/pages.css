@@ -546,3 +546,22 @@ body.locked{overflow:hidden}
 #objName img{display:block;height:clamp(30px,3.4vw,54px);width:auto;margin:0 auto}
 /* cuộn phim: ảnh sáng, đúng màu – chỉ tối nhẹ ở góc chữ */
 .reel .card::after{background:linear-gradient(0deg,rgba(8,7,10,.7) 0%,rgba(8,7,10,.28) 32%,rgba(8,7,10,0) 58%)}
+/* ô số mốc: dạng vé góc khuyết + viền trong như thiết kế */
+.mile .num{border-radius:0;padding:.3em .75em;font-size:clamp(13px,1.05vw,17px);background:var(--cream);color:var(--red);box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 4.5px rgba(126,29,30,.75);
+  -webkit-mask:radial-gradient(circle 6px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 6px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 6px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle 6px at 100% 100%,#0000 98%,#000) bottom right;-webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat;
+  mask:radial-gradient(circle 6px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 6px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 6px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle 6px at 100% 100%,#0000 98%,#000) bottom right;mask-size:51% 51%;mask-repeat:no-repeat}
+/* câu trả lời của cụ: khung cao gần full màn hình, khối trích dẫn dời vào giữa vùng tối, chữ + tên to hơn */
+@media (min-width:861px){
+  .answer{grid-template-columns:1.25fr 1fr;min-height:min(90vh,52vw)}
+  .answer .q{padding:6vh 7vw 6vh 0;align-items:center}
+  .answer .q>*{width:min(100%,30vw)}
+}
+.answer blockquote{font-size:clamp(19px,2.25vw,36px);line-height:1.35}
+.answer .qm{font-size:clamp(56px,6vw,96px);font-weight:700;line-height:.55}
+.answer cite{font-family:var(--ui);font-weight:300;font-size:clamp(17px,1.75vw,28px);opacity:1;margin-top:.6em}
+@media (min-width:861px){
+  .answer{grid-template-columns:1fr 1fr}
+  .answer .q{padding:6vh 10vw 6vh 2vw}
+  .answer .q>*{width:min(100%,36vw)}
+}
+.answer blockquote{font-size:clamp(18px,2.05vw,34px)}
