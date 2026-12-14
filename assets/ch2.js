@@ -31,20 +31,25 @@
   function buildThread() {
     const R = life.getBoundingClientRect(), W = R.width, H = R.height;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const pts = $$('.mile', life).map((m, i) => {
-      const r = m.querySelector('.card').getBoundingClientRect();
-      const left = i % 2 === 1; // mốc ở bên trái → chỉ đi qua mép phải thẻ
-      return { x: (left ? r.right + 30 : r.left - 260) - R.left, y: r.top - R.top + r.height * .5 };
+    const rel = r => ({ l: r.left - R.left, r: r.right - R.left, t: r.top - R.top, b: r.bottom - R.top, w: r.width, h: r.height });
+    // Mốc lẻ (1,3) ở bên trái: chỉ chạy ngang xuyên qua mốc. Mốc chẵn (2,4) ở giữa: chỉ rơi xuống từ trên thẻ chữ, thoát ra bên trái ảnh.
+    const ms = $$('.mile', life).map((m, i) => {
+      const pic = rel(m.querySelector('.pic').getBoundingClientRect()), card = rel(m.querySelector('.card').getBoundingClientRect());
+      if (i % 2 === 0) { const y = card.t + card.h * .5; return { E: [pic.l, y], X: [card.r, y], left: true }; }
+      return { E: [card.l + card.w * .86, card.t - 8], X: [pic.l, pic.t + pic.h * .72], left: false };
     });
-    let d = `M ${-W * .25} ${pts[0].y - 140}`;
-    let prev = { x: -W * .25, y: pts[0].y - 140 };
-    pts.forEach((p, i) => {
-      const out = i % 2 === 0 ? W * 1.02 : -W * .02;
-      d += ` C ${prev.x + (p.x - prev.x) * .6} ${prev.y}, ${p.x - 40} ${p.y - 60}, ${p.x} ${p.y}`;
-      d += ` S ${out} ${p.y + 40}, ${(p.x + out) / 2} ${p.y + 120}`;
-      prev = { x: (p.x + out) / 2, y: p.y + 120 };
+    const f = n => Math.round(n);
+    const P = a => f(a[0]) + ' ' + f(a[1]);
+    let [E0x, E0y] = ms[0].E;
+    let d = `M ${f(-W * .04)} ${f(E0y + 30)} C ${f(W * .02)} ${f(E0y)}, ${f(E0x - 60)} ${f(E0y)}, ${P(ms[0].E)}`;
+    ms.forEach((m, i) => {
+      d += m.left ? ` L ${P(m.X)}` : ` C ${f(m.E[0])} ${f(m.E[1] + 80)}, ${f(m.X[0] + 80)} ${f(m.X[1])}, ${P(m.X)}`;
+      const n = ms[i + 1], [x, y] = m.X;
+      if (!n) { d += ` C ${f(x - W * .2)} ${f(y + 40)}, ${f(W * .06)} ${f(H - 40)}, ${f(-W * .05)} ${f(H)}`; return; }
+      const [ex, ey] = n.E;
+      if (m.left) d += ` C ${f(x + (ex - x) * 1.15)} ${f(y)}, ${f(ex + 20)} ${f(ey - (ey - y) * .55)}, ${f(ex)} ${f(ey)}`;
+      else d += ` C ${f(x * .35)} ${f(y + (ey - y) * .35)}, ${f(-W * .09)} ${f(ey)}, ${f(ex)} ${f(ey)}`;
     });
-    d += ` S ${-W * .2} ${H - 60}, ${-W * .3} ${H}`;
     path.setAttribute('d', d);
     len = path.getTotalLength();
     path.style.strokeDasharray = len;
