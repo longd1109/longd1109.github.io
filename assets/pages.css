@@ -565,3 +565,13 @@ body.locked{overflow:hidden}
   .answer .q>*{width:min(100%,36vw)}
 }
 .answer blockquote{font-size:clamp(18px,2.05vw,34px)}
+/* câu trả lời: khung thấp & rộng như thiết kế (~2.4:1), ảnh thấy trọn nón, dấu ngoặc to hơn */
+@media (min-width:861px){
+  .answer{grid-template-columns:1.1fr 1fr;min-height:min(80vh,41vw)}
+  .answer .pic{background-position:center 30%}
+  .answer .q{padding:5vh 11vw 5vh 0}
+}
+.answer .qm{font-size:clamp(64px,7.4vw,120px)}
+.answer blockquote{font-size:clamp(18px,1.95vw,32px)}
+.answer cite{font-weight:400;opacity:.85;font-size:clamp(16px,1.55vw,25px)}
+.answer blockquote{font-weight:600}
