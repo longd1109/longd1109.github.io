@@ -60,7 +60,7 @@
       else if (k === 'up') tf = `translate3d(0,${(1 - e) * 70}px,0)`;
       else if (k === 'fade') tf = `scale(${1.06 - .06 * e})`;
       else if (k === 'blur') { fl = `blur(${((1 - e) * 16).toFixed(1)}px)`; op = .15 + .85 * e; tf = `scale(${1.04 - .04 * e})`; }
-      el.style.opacity = op; el.style.filter = fl; el.style.transform = tf;
+      el.style.opacity = op; el.style.filter = fl === 'none' ? '' : (el.classList.contains('glow') ? fl + ' url(#dd-rough)' : fl); el.style.transform = tf;
     });
   }
 
@@ -126,4 +126,12 @@
   }));
 
   window.DD = { $, $$, clamp, ease, reduce };
+})();
+
+/* viền chữ tiêu đề hơi sần như thiết kế Figma */
+(() => {
+  if (document.getElementById('dd-rough')) return;
+  const d = document.createElement('div');
+  d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="dd-rough" x="-20%" y="-60%" width="140%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+  document.body.prepend(d.firstChild);
 })();
