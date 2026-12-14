@@ -275,3 +275,12 @@ p{margin:0 0 1.2em;text-align:justify}
 .hero-sub .l2{display:flex;align-items:center;white-space:nowrap}
 .hero-sub .l2 .rule{flex:1;width:auto;min-width:60px;margin-left:.45em}
 @media (max-width:860px){.hero-text{padding:0 6vw}}
+/* Khung trắng Ch1 theo thiết kế: vé góc khuyết + viền mảnh bên trong, chữ SVN-Nexa đậm màu đỏ tươi */
+.badge,.btn-notch{clip-path:none;font-family:var(--ui);font-weight:700;color:#b5272c;background:var(--cream);
+  box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 4.5px rgba(181,39,44,.55);
+  -webkit-mask:radial-gradient(circle 9px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 9px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 9px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle 9px at 100% 100%,#0000 98%,#000) bottom right;-webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat;
+  mask:radial-gradient(circle 9px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 9px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 9px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle 9px at 100% 100%,#0000 98%,#000) bottom right;mask-size:51% 51%;mask-repeat:no-repeat}
+.title-pair .badge{font-weight:700}
+.btn-notch{padding:.55em 1.2em;font-size:clamp(14px,1.1vw,17px)}
+.tl-head-sub{font-family:var(--ui);font-weight:400;text-transform:none;color:var(--cream);font-size:clamp(18px,1.75vw,27px);line-height:1.3}
+.tl-title{font-family:var(--ui);font-weight:700;letter-spacing:0}
