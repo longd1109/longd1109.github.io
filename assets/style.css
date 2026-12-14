@@ -284,3 +284,4 @@ p{margin:0 0 1.2em;text-align:justify}
 .btn-notch{padding:.55em 1.2em;font-size:clamp(14px,1.1vw,17px)}
 .tl-head-sub{font-family:var(--ui);font-weight:400;text-transform:none;color:var(--cream);font-size:clamp(18px,1.75vw,27px);line-height:1.3}
 .tl-title{font-family:var(--ui);font-weight:700;letter-spacing:0}
+.badge,.btn-notch{box-shadow:none}

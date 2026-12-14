@@ -575,3 +575,4 @@ body.locked{overflow:hidden}
 .answer blockquote{font-size:clamp(18px,1.95vw,32px)}
 .answer cite{font-weight:400;opacity:.85;font-size:clamp(16px,1.55vw,25px)}
 .answer blockquote{font-weight:600}
+.mile .num{box-shadow:none}
