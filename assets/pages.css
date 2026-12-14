@@ -527,3 +527,22 @@ body.locked{overflow:hidden}
 .seg.on{background:#fff28f;box-shadow:0 0 0 2px var(--gold),0 0 24px rgba(255,242,143,.6)}
 @media (max-width:860px){.seg{min-height:64px}}
 .story .st p{font-size:clamp(18px,2vw,32px);width:min(1120px,90vw);line-height:1.45;bottom:7vh}
+/* Ch3 hero theo thiết kế: khối chữ lệch phải ~18vw, tiêu đề nhỏ lại, chữ phụ to hơn, gạch kéo tới hết dòng trên */
+@media (min-width:861px){
+  .h3-hero .in-t{width:auto;margin:0 0 9vh;padding:0 5vw 0 18vw}
+  .h3-hero .chap{font-size:clamp(28px,3.4vw,54px);line-height:1}
+  .h3-hero h1{font-size:clamp(60px,7vw,120px)}
+  .h3-hero .t-row{gap:clamp(14px,1.6vw,28px);flex-wrap:nowrap}
+}
+.h3-hero .sub{display:inline-flex;flex-direction:column;font-size:clamp(22px,3vw,48px);line-height:1.1;margin:0 0 .3em}
+.h3-hero .sub .l2{display:flex;align-items:center;white-space:nowrap}
+.h3-hero .sub .rule{flex:1;width:auto;min-width:50px;margin-left:.4em}
+@media (min-width:861px){.h3-hero .bg{background-size:128% auto;background-position:center 78%}}
+.h3-hero .sub{font-size:clamp(22px,3.6vw,58px)}
+/* Nếp nhà: họa tiết tre thay cho họa tiết đó, chữ to hơn như thiết kế */
+.nepnha{position:relative}
+.nepnha .bamboo{opacity:.2}
+.nepnha p{font-size:clamp(15px,1.32vw,21px);position:relative;z-index:1}
+#objName img{display:block;height:clamp(30px,3.4vw,54px);width:auto;margin:0 auto}
+/* cuộn phim: ảnh sáng, đúng màu – chỉ tối nhẹ ở góc chữ */
+.reel .card::after{background:linear-gradient(0deg,rgba(8,7,10,.7) 0%,rgba(8,7,10,.28) 32%,rgba(8,7,10,0) 58%)}

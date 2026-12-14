@@ -127,7 +127,9 @@
   function openObj(b) {
     lastFocus = b;
     const url = 'assets/3d/view.html?m=' + b.dataset.model;
-    $('#objName').textContent = b.dataset.name;
+    const tn = { lo: 'c3-lo', nom: 'c3-nom', do: 'c3-do' }[b.dataset.model];
+    $('#objName').setAttribute('aria-label', b.dataset.name);
+    $('#objName').innerHTML = tn ? `<img src="assets/img/t/${tn}.webp" alt="${b.dataset.name}">` : b.dataset.name;
     img.src = b.dataset.img; img.alt = b.dataset.name;
     viewer.classList.remove('ready');
     frame.src = url + '&embed';
@@ -199,26 +201,79 @@
     c.fillStyle = '#111'; c.beginPath(); c.arc(-L * .08, L * .33, 1.8 * s, 0, 7); c.arc(L * .08, L * .33, 1.8 * s, 0, 7); c.fill();
     c.restore();
   }
-  function drawBank(x0, w, t) {
-    const g = ctx.createLinearGradient(x0, 0, x0 + w, 0);
-    g.addColorStop(0, '#3f7a35'); g.addColorStop(1, '#5b9447'); ctx.fillStyle = g; ctx.fillRect(x0, 0, w, H);
-    ctx.fillStyle = 'rgba(30,60,25,.35)';
-    for (let i = 0; i < 40; i++) { const yy = ((i * 53 + t / 30) % (H + 20)) - 10, xx = x0 + ((i * 37) % w); ctx.beginPath(); ctx.arc(xx, yy, 2 + (i % 3), 0, 7); ctx.fill(); }
-    ctx.fillStyle = 'rgba(210,230,150,.35)';
-    for (let i = 0; i < 26; i++) { const yy = ((i * 71 + t / 30) % (H + 20)) - 10, xx = x0 + ((i * 23 + 7) % w); ctx.fillRect(xx, yy, 1.5, 4); }
+  // Kết cấu bờ cỏ + lau sậy, vẽ sẵn một lần rồi cuộn dọc (giống thiết kế: bờ cỏ dày, có lá và lau)
+  const bankTex = {};
+  function makeBank(w, right) {
+    const key = w + (right ? 'r' : 'l'); if (bankTex[key]) return bankTex[key];
+    const TH = 600, c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = Math.ceil(w + 18); c.height = TH;
+    let seed = right ? 7 : 3; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    if (right) { x.translate(c.width, 0); x.scale(-1, 1); }
+    // mép bờ lượn sóng về phía nước
+    const edge = y => w - 4 + Math.sin(y / 38) * 5 + Math.sin(y / 13) * 2.5;
+    const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#2c5a26'); g.addColorStop(.7, '#3d7533'); g.addColorStop(1, '#4f8a3e');
+    x.fillStyle = g; x.beginPath(); x.moveTo(0, 0);
+    for (let y = 0; y <= TH; y += 6) x.lineTo(edge(y), y);
+    x.lineTo(0, TH); x.closePath(); x.fill();
+    // bóng đổ xuống nước
+    x.strokeStyle = 'rgba(10,40,35,.35)'; x.lineWidth = 6; x.beginPath();
+    for (let y = 0; y <= TH; y += 6) x[y ? 'lineTo' : 'moveTo'](edge(y) + 4, y); x.stroke();
+    // cỏ: nhiều cụm lá ngắn nhiều sắc xanh
+    const greens = ['#5f9e48', '#76b257', '#3f7d36', '#8cc063', '#2f6a2c', '#a3cf72'];
+    for (let i = 0; i < w * 9; i++) {
+      const yy = R() * TH, xx = R() * edge(yy), len = 5 + R() * 11, ang = -1.9 + R() * .9 + (right ? 0 : 0);
+      x.strokeStyle = greens[(R() * greens.length) | 0]; x.globalAlpha = .55 + R() * .45; x.lineWidth = 1 + R() * 1.6;
+      x.beginPath(); x.moveTo(xx, yy); x.quadraticCurveTo(xx + Math.cos(ang) * len * .5 + 2, yy + Math.sin(ang) * len * .5, xx + Math.cos(ang) * len, yy + Math.sin(ang) * len); x.stroke();
+    }
+    x.globalAlpha = 1;
+    // lá rơi / lá sen nhỏ sát mép nước
+    for (let i = 0; i < 9; i++) {
+      const yy = R() * TH, xx = edge(yy) - 2 - R() * 8, r = 5 + R() * 6;
+      x.fillStyle = R() < .5 ? '#6aa84f' : '#4c8f3f'; x.beginPath(); x.ellipse(xx, yy, r, r * .7, R() * 3, 0, 7); x.fill();
+      x.strokeStyle = 'rgba(20,60,25,.5)'; x.lineWidth = 1; x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx + r * .9, yy - r * .2); x.stroke();
+    }
+    // lau sậy: thân mảnh + bông
+    for (let i = 0; i < 7; i++) {
+      const yy = 30 + R() * (TH - 60), bx = w * (.25 + R() * .55), hgt = 26 + R() * 26;
+      x.strokeStyle = '#7a9a4a'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(bx, yy); x.quadraticCurveTo(bx + 4, yy - hgt * .5, bx + 7, yy - hgt); x.stroke();
+      x.fillStyle = '#b79a62'; x.beginPath(); x.ellipse(bx + 7, yy - hgt - 4, 2.2, 6, .3, 0, 7); x.fill();
+    }
+    return (bankTex[key] = c);
+  }
+  function drawBank(x0, w, t, right) {
+    const c = makeBank(Math.round(w), right), off = (t / 30) % c.height;
+    const dx = right ? x0 - 18 : x0;
+    for (let y = -c.height + off; y < H; y += c.height) ctx.drawImage(c, dx, y);
+  }
+  // kết cấu mặt nước: gợn sóng nhỏ + vệt sáng, vẽ sẵn rồi cuộn
+  let waterTex = null;
+  function makeWater() {
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 420; c.height = 420;
+    let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 70; i++) {
+      const xx = R() * 420, yy = R() * 420, r = 6 + R() * 18;
+      x.strokeStyle = `rgba(255,255,255,${.04 + R() * .07})`; x.lineWidth = 1 + R();
+      x.beginPath(); x.arc(xx, yy, r, Math.PI * (1.1 + R() * .2), Math.PI * (1.7 + R() * .2)); x.stroke();
+    }
+    for (let i = 0; i < 26; i++) {
+      const xx = R() * 420, yy = R() * 420;
+      x.fillStyle = `rgba(10,45,55,${.08 + R() * .1})`; x.beginPath(); x.ellipse(xx, yy, 10 + R() * 26, 3 + R() * 6, 0, 0, 7); x.fill();
+    }
+    return c;
   }
   function draw(now) {
     ctx.clearRect(0, 0, W, H);
-    const bank = Math.max(26, W * .09);
+    const bank = Math.max(30, W * .115);
     // nước
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2f7f82'); g.addColorStop(1, '#215f66');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2;
-    for (let i = 0; i < 14; i++) { const yy = ((i * 61 + now / 18) % (H + 60)) - 30; ctx.beginPath(); ctx.moveTo(bank + (i * 97) % (W - 2 * bank), yy); ctx.quadraticCurveTo(bank + (i * 97) % (W - 2 * bank) + 30, yy + 12, bank + (i * 97) % (W - 2 * bank) + 60, yy); ctx.stroke(); }
+    waterTex = waterTex || makeWater();
+    { const off = (now / 18) % 420; for (let y = -420 + off; y < H; y += 420) for (let xw = 0; xw < W; xw += 420) ctx.drawImage(waterTex, xw, y); }
+    { const sg = ctx.createLinearGradient(0, 0, W, 0); sg.addColorStop(0, 'rgba(8,40,40,.35)'); sg.addColorStop(.2, 'rgba(8,40,40,0)'); sg.addColorStop(.8, 'rgba(8,40,40,0)'); sg.addColorStop(1, 'rgba(8,40,40,.35)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H); }
     // bóng cây rong dọc bờ
     ctx.strokeStyle = 'rgba(25,70,45,.5)'; ctx.lineWidth = 3;
     for (let i = 0; i < 8; i++) { const yy = ((i * 113 + now / 30) % (H + 80)) - 40; [bank + 6, W - bank - 6].forEach((bx, s) => { ctx.beginPath(); ctx.moveTo(bx, yy); ctx.quadraticCurveTo(bx + (s ? -1 : 1) * 22, yy + 18 + Math.sin(now / 600 + i) * 6, bx + (s ? -1 : 1) * 10, yy + 44); ctx.stroke(); }); }
-    drawBank(0, bank, now); drawBank(W - bank, bank, now);
+    drawBank(0, bank, now, false); drawBank(W - bank, bank, now, true);
     if (!st) return;
     const s = Math.max(.95, Math.min(1.7, W / 460));
     st.items.forEach(it => drawFish(ctx, it.k, it.x, it.y, s, now));
@@ -255,7 +310,7 @@
     st.t = Math.max(0, st.t - dt / 60);
     st.x += (st.tx - st.x) * .25;
     st.spawn -= dt;
-    const lvl = 1 + (TIME - st.t) / 40, bank = Math.max(26, W * .09);
+    const lvl = 1 + (TIME - st.t) / 40, bank = Math.max(30, W * .115);
     if (st.spawn <= 0) { st.items.push({ k: pick(), x: bank + 24 + Math.random() * (W - 2 * bank - 48), y: -50 }); st.spawn = (34 + Math.random() * 28) / lvl; }
     const m = st.mouth;
     st.items = st.items.filter(it => {
@@ -295,12 +350,12 @@
   $('#againBtn').addEventListener('click', start);
   $('#gRestart').addEventListener('click', start);
   $('#gPause').addEventListener('click', () => { if (!running) return; paused = !paused; $('#gPause').textContent = paused ? 'Tiếp tục' : 'Tạm dừng'; });
-  const setX = cx => { const r = cv.getBoundingClientRect(), b = Math.max(26, W * .09); if (st) st.tx = clamp(cx - r.left, b + 20, r.width - b - 20); };
+  const setX = cx => { const r = cv.getBoundingClientRect(), b = Math.max(26, W * .115); if (st) st.tx = clamp(cx - r.left, b + 20, r.width - b - 20); };
   game.addEventListener('pointermove', e => setX(e.clientX));
   game.addEventListener('pointerdown', e => setX(e.clientX));
   addEventListener('keydown', e => {
     if (!running || paused) return;
-    const b = Math.max(26, W * .09);
+    const b = Math.max(26, W * .115);
     if (e.key === 'ArrowLeft') { st.tx = clamp(st.tx - 60, b + 20, W - b - 20); e.preventDefault(); }
     if (e.key === 'ArrowRight') { st.tx = clamp(st.tx + 60, b + 20, W - b - 20); e.preventDefault(); }
   });
