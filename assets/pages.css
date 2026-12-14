@@ -232,17 +232,18 @@ body.locked{overflow:hidden}
 @keyframes tap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(-6px,-6px) scale(1)}55%{transform:translate(-6px,-6px) scale(.85)}}
 .modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(15,3,4,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .modal.open{opacity:1;visibility:visible}
-.modal .box{position:relative;width:min(760px,92vw);height:min(84vh,760px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;transform:scale(.9) translateY(30px);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.modal .box{position:relative;width:min(1100px,94vw);height:min(88vh,860px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;transform:scale(.9) translateY(30px);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
 .modal.open .box{transform:none}
 .modal h3{margin:0}
 .modal .close{position:absolute;right:0;top:-8px;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--cream);background:rgba(0,0,0,.3);color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:transform .3s;z-index:3}
 .modal .close:hover{transform:rotate(90deg)}
-.viewer{position:relative;min-height:0;height:100%;perspective:1200px;display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none}
-.viewer:active{cursor:grabbing}
-.viewer .spin3d{position:relative;height:92%;transform-style:preserve-3d;transition:transform .08s linear}
-.viewer .spin3d img{height:100%;width:auto;max-width:80vw;object-fit:contain;display:block;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));pointer-events:none}
-.viewer .floor{position:absolute;bottom:3%;left:50%;width:40%;height:24px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
-.modal .help{font-family:var(--ui);font-size:13px;opacity:.8;margin:6px 0 0}
+.viewer{position:relative;min-height:0;height:100%;margin-top:10px;border-radius:18px;overflow:hidden;background:#efe6d2;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.viewer img{position:absolute;inset:8% 0;margin:auto;height:84%;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35));animation:objPulse 1.6s ease-in-out infinite;transition:opacity .6s}
+.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .8s}
+.viewer.ready iframe{opacity:1}
+.viewer.ready img{opacity:0}
+@keyframes objPulse{50%{opacity:.55}}
+.modal .help{font-family:var(--ui);font-size:13px;opacity:.8;margin:10px 0 0;text-align:center}
 .modal .open3d{display:inline-block;margin-top:10px;font-family:var(--ui);font-weight:600;color:var(--red);background:var(--cream);text-decoration:none;padding:.5em 1.1em;border-radius:30px}
 /* trò chơi */
 .game{position:relative;width:min(900px,92vw);aspect-ratio:16/10;margin:4vh auto 0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#9fd3d0 0%,#5aa6a4 30%,#2f6f78 100%);box-shadow:0 30px 60px rgba(0,0,0,.4);touch-action:none;user-select:none}

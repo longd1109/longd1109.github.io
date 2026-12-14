@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô hình 3D – Đan Đó Thủ Sỹ</title>
+<style>
+@font-face{font-family:"DT Phudu";src:url(../fonts/DTPhudu-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(../fonts/SVN-Nexa-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SVN-Nexa";src:url(../fonts/SVN-Nexa-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/BricolageGrotesque-VF.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--red:#7e1d1e;--red-deep:#5e1213;--cream:#faffe8;--gold:#fff28f;--ink:#3a1a14;--muted:#7a5a4c;--line:rgba(126,29,30,.18);--panel:rgba(250,255,232,.9)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#efe6d2;color:var(--ink);font-family:"SVN-Nexa",system-ui,sans-serif;font-size:14px;line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(60,10,8,.22) 100%)}
+.panel{position:fixed;top:14px;left:14px;width:280px;max-width:calc(100vw - 28px);max-height:calc(100% - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(60,10,8,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.panel summary{list-style:none;cursor:pointer;padding:12px 16px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary:focus-visible{outline:2px solid var(--red);outline-offset:-2px;border-radius:14px}
+.title{margin:0;font-family:"DT Phudu",sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;color:var(--red)}
+.toggle-hint{font-family:"Bricolage Grotesque",sans-serif;font-size:12px;color:var(--muted);white-space:nowrap}
+.panel[open] .toggle-hint .closed,.panel:not([open]) .toggle-hint .open{display:none}
+.body{padding:0 16px 16px;display:grid;gap:14px}
+.section{display:grid;gap:8px}
+.label{font-family:"Bricolage Grotesque",sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.specs div{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+.specs dt{font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;color:var(--muted)}
+.specs dd{margin:0;font-weight:700;font-size:15px;color:var(--red)}
+.note{margin:0;font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.switch{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:"Bricolage Grotesque",sans-serif;font-weight:500}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:38px;height:22px;border-radius:999px;background:rgba(58,26,20,.25);position:relative;transition:background .2s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked + .track{background:var(--red)}
+.switch input:checked + .track::after{transform:translateX(16px)}
+.switch input:focus-visible + .track{outline:2px solid var(--red);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--red)}
+output{font-family:"Bricolage Grotesque",sans-serif;color:var(--muted);font-size:12.5px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.btn{font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:8px;padding:7px 4px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#fff;border-color:rgba(126,29,30,.4)}
+.btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--gold)}
+.btn:focus-visible,.sw:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;padding:0;position:relative}
+.sw[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--red)}
+.hint{position:fixed;right:14px;bottom:14px;max-width:calc(100vw - 28px);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;color:var(--muted)}
+.loading{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .5s}
+.loading p{margin:0;padding:10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-family:"Bricolage Grotesque",sans-serif;font-weight:500;color:var(--red)}
+.loading.done{opacity:0}
+@media (max-width:560px){.panel{top:auto;bottom:10px;left:10px;right:10px;width:auto;max-height:58%}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="stage" aria-label="Mô hình 3D, kéo để xoay"></div>
+<div class="vignette"></div>
+
+<details class="panel" id="panel" open>
+  <summary>
+    <h1 class="title" id="title">Mô hình 3D</h1>
+    <span class="toggle-hint"><span class="open">Thu gọn</span><span class="closed">Thông số ▾</span></span>
+  </summary>
+  <div class="body">
+    <div class="section">
+      <dl class="specs" id="specs"></dl>
+      <p class="note"><span id="note"></span><span id="tri"></span></p>
+    </div>
+    <div class="section">
+      <span class="label">Xoay</span>
+      <div class="row">
+        <label class="switch" for="autoRotate">
+          <input type="checkbox" id="autoRotate" role="switch" checked>
+          <span class="track" aria-hidden="true"></span>
+          Tự động xoay
+        </label>
+        <output id="speedOut" for="speed">6 vòng/phút</output>
+      </div>
+      <label for="speed" class="note">Tốc độ</label>
+      <input type="range" id="speed" min="1" max="20" step="1" value="6">
+    </div>
+    <div class="section">
+      <span class="label">Góc nhìn</span>
+      <div class="seg" role="group" aria-label="Góc nhìn" id="views"></div>
+    </div>
+    <div class="section">
+      <span class="label">Màu nền</span>
+      <div class="swatches" role="group" aria-label="Màu nền">
+        <button class="sw" type="button" data-color="#efe6d2" style="background:#efe6d2" aria-label="Giấy dó" title="Giấy dó" aria-pressed="true"></button>
+        <button class="sw" type="button" data-color="#d6d3cc" style="background:#d6d3cc" aria-label="Xám studio" title="Xám studio" aria-pressed="false"></button>
+        <button class="sw" type="button" data-color="#9aa596" style="background:#9aa596" aria-label="Xanh rêu nhạt" title="Xanh rêu nhạt" aria-pressed="false"></button>
+        <button class="sw" type="button" data-color="#7e1d1e" style="background:#7e1d1e" aria-label="Đỏ trầm" title="Đỏ trầm" aria-pressed="false"></button>
+        <button class="sw" type="button" data-color="#2a2b2d" style="background:#2a2b2d" aria-label="Ghi than" title="Ghi than" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="hint">Kéo để xoay · Cuộn hoặc chụm để phóng to · Chuột phải để dịch</div>
+<div class="loading" id="loading"><p>Đang tải mô hình…</p></div>
+
+<script>
+setTimeout(function(){
+  if(!window.__ready){
+    var p=document.querySelector('#loading p');
+    if(p) p.textContent='Không tải được thư viện 3D. Kiểm tra kết nối mạng rồi tải lại trang.';
+  }
+},15000);
+</script>
+<script type="module">
+const m = new URLSearchParams(location.search).get('m');
+const file = { do: './do.js', nom: './nom.js', lo: './lo.js' }[m] || './do.js';
+const [{ run }, mod] = await Promise.all([import('./core.js'), import(file)]);
+run(mod.default);
+</script>
+</body>
+</html>

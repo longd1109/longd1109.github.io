@@ -108,16 +108,16 @@
   <section class="wrap mt0">
     <h2 class="glow center" data-scrub="blur">Chạm vào từng mắt đan</h2>
     <div class="objs">
-      <button class="obj pop" type="button" data-name="Lờ 2 hom" data-img="assets/img/obj-lo.webp" data-link="https://claude.ai/artifact/B1SnQDiN3NqtJqmQ5qBmFY"><img src="assets/img/obj-lo.webp" alt="Lờ 2 hom"><span>Lờ 2 hom</span><svg class="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.7a5 5 0 0 1-4-2l-3-4.2a1.5 1.5 0 0 1 2.3-1.9L9 15" fill="#faffe8" stroke="#7e1d1e" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
-      <button class="obj pop" type="button" data-name="Nơm" data-img="assets/img/obj-nom.webp" data-link="https://claude.ai/artifact/Stss64KJzdHup4UvnEJe8c"><img src="assets/img/obj-nom.webp" alt="Nơm" style="height:clamp(110px,15vw,200px)"><span>Nơm</span><svg class="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.7a5 5 0 0 1-4-2l-3-4.2a1.5 1.5 0 0 1 2.3-1.9L9 15" fill="#faffe8" stroke="#7e1d1e" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
-      <button class="obj pop" type="button" data-name="Đó" data-img="assets/img/obj-do.webp" data-link="https://claude.ai/artifact/8g5wFGQNjfAdcnv9Xtkvoo"><img src="assets/img/obj-do.webp" alt="Đó"><span>Đó</span><svg class="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.7a5 5 0 0 1-4-2l-3-4.2a1.5 1.5 0 0 1 2.3-1.9L9 15" fill="#faffe8" stroke="#7e1d1e" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+      <button class="obj pop" type="button" data-name="Lờ 2 hom" data-img="assets/img/obj-lo.webp" data-model="lo"><img src="assets/img/obj-lo.webp" alt="Lờ 2 hom"><span>Lờ 2 hom</span><svg class="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.7a5 5 0 0 1-4-2l-3-4.2a1.5 1.5 0 0 1 2.3-1.9L9 15" fill="#faffe8" stroke="#7e1d1e" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+      <button class="obj pop" type="button" data-name="Nơm" data-img="assets/img/obj-nom.webp" data-model="nom"><img src="assets/img/obj-nom.webp" alt="Nơm" style="height:clamp(110px,15vw,200px)"><span>Nơm</span><svg class="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.7a5 5 0 0 1-4-2l-3-4.2a1.5 1.5 0 0 1 2.3-1.9L9 15" fill="#faffe8" stroke="#7e1d1e" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+      <button class="obj pop" type="button" data-name="Đó" data-img="assets/img/obj-do.webp" data-model="do"><img src="assets/img/obj-do.webp" alt="Đó"><span>Đó</span><svg class="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.7a5 5 0 0 1-4-2l-3-4.2a1.5 1.5 0 0 1 2.3-1.9L9 15" fill="#faffe8" stroke="#7e1d1e" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
   <div class="modal" id="objModal" role="dialog" aria-modal="true" aria-labelledby="objName">
     <div class="box">
       <h3 class="glow sm" id="objName"></h3>
-      <div class="viewer" id="viewer"><div class="spin3d" id="spin3d"><img id="objImg" alt=""></div><div class="floor"></div></div>
-      <div><p class="help">Kéo sang trái / phải để xoay</p><a class="open3d" id="obj3d" href="#" target="_blank" rel="noopener">Mở mô hình 3D ↗</a></div>
+      <div class="viewer" id="viewer"><img id="objImg" alt=""><iframe id="obj3dFrame" title="Mô hình 3D" loading="lazy" allow="fullscreen"></iframe></div>
+      <div><p class="help">Kéo để xoay · cuộn hoặc chụm hai ngón để phóng to</p><a class="open3d" id="obj3d" href="#" target="_blank" rel="noopener">Xem toàn màn hình ↗</a></div>
       <button class="close" id="objClose" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </div>
   </div>

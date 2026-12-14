@@ -99,36 +99,30 @@
   });
 
   /* ---------- 3. Chạm vào từng mắt đan: phóng to + xoay ---------- */
-  const modal = $('#objModal'), spin = $('#spin3d'), img = $('#objImg');
-  let ang = 0, tilt = 0, vel = 0, dragging = null, raf = 0, lastFocus = null;
-  function render() {
-    if (!dragging) { vel *= .94; ang += vel; ang += (Math.sin(performance.now() / 900) * 12 - ang) * .02; tilt *= .92; }
-    spin.style.transform = `rotateY(${ang}deg) rotateX(${tilt}deg)`;
-    raf = requestAnimationFrame(render);
-  }
+  const modal = $('#objModal'), img = $('#objImg'), frame = $('#obj3dFrame'), viewer = $('#viewer');
+  let lastFocus = null;
+  frame.addEventListener('load', () => { if (frame.src && frame.src !== 'about:blank') viewer.classList.add('ready'); });
   function openObj(b) {
     lastFocus = b;
+    const url = 'assets/3d/view.html?m=' + b.dataset.model;
     $('#objName').textContent = b.dataset.name;
     img.src = b.dataset.img; img.alt = b.dataset.name;
-    $('#obj3d').href = b.dataset.link;
+    viewer.classList.remove('ready');
+    frame.src = url + '&embed';
+    $('#obj3d').href = url;
     modal.classList.add('open'); document.body.classList.add('locked');
-    ang = -25; vel = 2.2; cancelAnimationFrame(raf); render();
     Snd.whoosh();
     $('#objClose').focus();
   }
-  function closeObj() { modal.classList.remove('open'); document.body.classList.remove('locked'); cancelAnimationFrame(raf); lastFocus && lastFocus.focus(); }
+  function closeObj() {
+    modal.classList.remove('open'); document.body.classList.remove('locked');
+    setTimeout(() => { if (!modal.classList.contains('open')) { frame.src = 'about:blank'; viewer.classList.remove('ready'); } }, 450);   // giải phóng card đồ hoạ
+    lastFocus && lastFocus.focus();
+  }
   $$('.obj').forEach(b => b.addEventListener('click', () => openObj(b)));
   $('#objClose').addEventListener('click', closeObj);
   modal.addEventListener('click', e => { if (e.target === modal) closeObj(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeObj(); });
-  const viewer = $('#viewer');
-  viewer.addEventListener('pointerdown', e => { dragging = { x: e.clientX, y: e.clientY, a: ang }; viewer.setPointerCapture(e.pointerId); });
-  viewer.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const na = dragging.a + (e.clientX - dragging.x) * .5;
-    vel = na - ang; ang = clamp(na, -70, 70); tilt = clamp((dragging.y - e.clientY) * .15, -20, 20);
-  });
-  viewer.addEventListener('pointerup', () => { dragging = null; vel = clamp(vel, -6, 6); });
 
   /* ---------- 4. Trò chơi Thả đó bắt cá ---------- */
   const game = $('#game'), cv = $('#gc'), ctx = cv.getContext('2d');
