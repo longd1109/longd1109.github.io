@@ -641,3 +641,4 @@ body.locked{overflow:hidden}
 .dest .ticket{font-size:clamp(16px,1.45vw,24px)}
 .bigq .bg{background-position:center top}
 @media (max-width:860px){.road{height:600px;margin-top:4vh}.road .lane{stroke-width:44px}.road .dash{stroke-width:5px;stroke-dasharray:30 40}.pinpt .ci{width:96px;border-width:6px}.pinpt .lb{font-size:13px}.pinpt::after{border-width:12px;border-top-width:20px;margin-top:-6px}.motif.bb{display:none}}
+.viewer.ready img{animation:none;opacity:0;visibility:hidden}

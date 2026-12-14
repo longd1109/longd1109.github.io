@@ -155,6 +155,7 @@ export function run(M) {
   rim.position.set(-0.45, 1.25, -1.7).add(lightTarget.position); rim.target = lightTarget; scene.add(rim);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ color: 0x2b1c10, opacity: 0.34 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  if (embed) ground.visible = false;   // trong trang: bỏ lớp bóng mờ phía sau mô hình
 
   const model = new THREE.Group();
   model.scale.setScalar(0.01);          // dựng theo cm, hiển thị theo mét

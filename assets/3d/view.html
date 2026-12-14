@@ -122,7 +122,7 @@ setTimeout(function(){
 <script type="module">
 const m = new URLSearchParams(location.search).get('m');
 const file = { do: './do.js', nom: './nom.js', lo: './lo.js' }[m] || './do.js';
-const [{ run }, mod] = await Promise.all([import('./core.js'), import(file)]);
+const [{ run }, mod] = await Promise.all([import('./core.js?v=2'), import(file)]);
 run(mod.default);
 </script>
 </body>
