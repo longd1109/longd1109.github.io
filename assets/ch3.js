@@ -147,113 +147,162 @@
   modal.addEventListener('click', e => { if (e.target === modal) closeObj(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeObj(); });
 
-  /* ---------- 4. Trò chơi Thả đó bắt cá ---------- */
+  /* ---------- 4. Trò chơi Thả đó bắt cá (2 bảng: dòng mương + bảng thông tin) ---------- */
   const game = $('#game'), cv = $('#gc'), ctx = cv.getContext('2d');
   const doImg = new Image(); doImg.src = 'assets/img/obj-do.webp';
-  const KINDS = {
-    fish: { pts: 10, w: 46, sp: 1, emoji: '🐟' },
-    shrimp: { pts: 15, w: 40, sp: 1.1, emoji: '🦐' },
-    gold: { pts: 25, w: 42, sp: 1.35, emoji: '🐠' },
-    carp: { pts: -20, w: 110, sp: .85, bad: 1 },
-    bag: { pts: -10, w: 60, sp: .7, bad: 1 },
-    baby: { pts: 0, w: 20, sp: 1.2, emoji: '🐟', pass: 1 }
+  const GOAL = 200, TIME = 60;
+  // loài trong giỏ
+  const FISH = {
+    tep: { name: 'Tép đồng', pts: 5, len: 26, sp: 1.15, body: '#d9cfb8', fin: '#b9a98a', kind: 'shrimp' },
+    diec: { name: 'Cá diếc', pts: 10, len: 46, sp: 1, body: '#b8c2a0', fin: '#8f9c7a' },
+    ro: { name: 'Cá rô đồng', pts: 15, len: 44, sp: 1.1, body: '#8d9a5e', fin: '#5f6b3c', stripes: 1 },
+    tre: { name: 'Cá trê', pts: 20, len: 60, sp: .95, body: '#4d4a44', fin: '#33302b', barbel: 1 },
+    tom: { name: 'Tôm càng', pts: 12, len: 40, sp: 1.2, body: '#c8643a', fin: '#9b4226', kind: 'prawn' }
   };
-  let W = 0, H = 0, dpr = 1, st = null, running = false, last = 0;
-  function size() { const r = game.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  size(); addEventListener('resize', size);
-  function reset() { st = { x: W / 2, tx: W / 2, t: 60, score: 0, life: 3, items: [], spawn: 0, fx: [], bubbles: Array.from({ length: 24 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3, s: .3 + Math.random() * .6 })) }; hud(); }
-  function hud() { $('#hTime').textContent = '⏱ ' + Math.ceil(st.t); $('#hScore').textContent = '⭐ ' + st.score; $('#hLife').textContent = '❤'.repeat(st.life) + '♡'.repeat(3 - st.life); }
-  function pick() {
-    const r = Math.random();
-    return r < .3 ? 'fish' : r < .5 ? 'shrimp' : r < .6 ? 'gold' : r < .76 ? 'carp' : r < .88 ? 'bag' : 'baby';
+  const BAD = {
+    tram: { name: 'Cá trắm lớn', pts: -20, len: 120, sp: .85, body: '#5b6a5f', fin: '#3e4a42' },
+    nilon: { name: 'Túi nilon', pts: -10, len: 56, sp: .7 }
+  };
+  const ORDER = ['tep', 'diec', 'ro', 'tre', 'tom'];
+  let W = 0, H = 0, dpr = 1, st = null, running = false, paused = false, last = 0;
+  const best = () => +(localStorage.getItem('dd-best') || 0);
+  function size() { const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  addEventListener('resize', () => { size(); if (!running && st) draw(performance.now()); });
+
+  /* vẽ cá nhìn từ trên xuống, đầu hướng xuống dưới */
+  function drawFish(c, k, x, y, s, t) {
+    const f = FISH[k] || BAD[k], L = f.len * s, wig = Math.sin(t / 140 + x) * .18;
+    c.save(); c.translate(x, y); c.rotate(wig * .4);
+    if (k === 'nilon') {
+      c.rotate(Math.sin(t / 380) * .4); c.fillStyle = 'rgba(245,250,252,.78)'; c.strokeStyle = 'rgba(190,215,225,.95)'; c.lineWidth = 1.5 * s;
+      c.beginPath(); c.moveTo(-L / 2, -L / 3); c.lineTo(L / 2, -L / 3); c.lineTo(L / 2.4, L / 2); c.lineTo(-L / 2.4, L / 2); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.arc(-L / 4, -L / 3, L / 7, Math.PI, 0); c.arc(L / 4, -L / 3, L / 7, Math.PI, 0); c.stroke(); c.restore(); return;
+    }
+    if (f.kind === 'shrimp' || f.kind === 'prawn') {
+      c.fillStyle = f.body; c.strokeStyle = f.fin; c.lineWidth = 1.2 * s;
+      for (let i = 0; i < 5; i++) { c.beginPath(); c.ellipse(0, -L / 2 + i * L / 6, L / 7 - i * .6 * s, L / 9, 0, 0, 7); c.fill(); }
+      c.beginPath(); c.moveTo(-L / 9, -L / 2 - L / 12); c.lineTo(0, -L / 2 - L / 4); c.lineTo(L / 9, -L / 2 - L / 12); c.fill();
+      c.beginPath(); c.moveTo(-L / 12, L / 3); c.quadraticCurveTo(-L / 3, L * .7, -L / 2.6, L * .95); c.moveTo(L / 12, L / 3); c.quadraticCurveTo(L / 3, L * .7, L / 2.6, L * .95); c.stroke();
+      if (f.kind === 'prawn') { c.lineWidth = 2.6 * s; c.beginPath(); c.moveTo(-L / 10, L / 4); c.lineTo(-L / 3.2, L * .62); c.moveTo(L / 10, L / 4); c.lineTo(L / 3.2, L * .62); c.stroke(); }
+      c.restore(); return;
+    }
+    // đuôi
+    c.fillStyle = f.fin; c.beginPath(); c.moveTo(0, -L * .38); c.lineTo(-L * .2 + wig * 10, -L * .62); c.lineTo(L * .2 + wig * 10, -L * .62); c.closePath(); c.fill();
+    // vây ngực
+    c.beginPath(); c.ellipse(-L * .17, L * .12, L * .12, L * .05, .6, 0, 7); c.ellipse(L * .17, L * .12, L * .12, L * .05, -.6, 0, 7); c.fill();
+    // thân
+    c.fillStyle = f.body; c.beginPath(); c.ellipse(0, 0, L * (f.barbel ? .14 : .18), L * .45, 0, 0, 7); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(0, -L * .05, L * .05, L * .36, 0, 0, 7); c.fill();
+    if (f.stripes) { c.strokeStyle = 'rgba(40,45,20,.45)'; c.lineWidth = 1.4 * s; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(-L * .15, i * L * .12); c.lineTo(L * .15, i * L * .12 + 3 * s); c.stroke(); } }
+    if (f.barbel) { c.strokeStyle = f.fin; c.lineWidth = 1.2 * s; c.beginPath(); c.moveTo(-L * .06, L * .42); c.quadraticCurveTo(-L * .2, L * .55, -L * .24, L * .6); c.moveTo(L * .06, L * .42); c.quadraticCurveTo(L * .2, L * .55, L * .24, L * .6); c.stroke(); }
+    // mắt
+    c.fillStyle = '#111'; c.beginPath(); c.arc(-L * .08, L * .33, 1.8 * s, 0, 7); c.arc(L * .08, L * .33, 1.8 * s, 0, 7); c.fill();
+    c.restore();
   }
-  function drawCarp(x, y, w) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 2);
-    ctx.fillStyle = '#4b5a52'; ctx.beginPath(); ctx.ellipse(0, 0, w / 2, w / 5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(w / 2 - 6, 0); ctx.lineTo(w / 2 + 18, -w / 6); ctx.lineTo(w / 2 + 18, w / 6); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#7d8c82'; ctx.beginPath(); ctx.ellipse(-4, 4, w / 2.6, w / 9, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-w / 2 + 12, -4, 4, 0, 7); ctx.fill(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(-w / 2 + 12, -4, 2, 0, 7); ctx.fill();
-    ctx.restore();
-  }
-  function drawBag(x, y, w, t) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t / 300) * .3);
-    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.strokeStyle = 'rgba(200,220,230,.9)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(-w / 2, -w / 3); ctx.lineTo(w / 2, -w / 3); ctx.lineTo(w / 2.4, w / 2); ctx.lineTo(-w / 2.4, w / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(-w / 4, -w / 3, w / 7, Math.PI, 0); ctx.arc(w / 4, -w / 3, w / 7, Math.PI, 0); ctx.stroke();
-    ctx.restore();
+  function drawBank(x0, w, t) {
+    const g = ctx.createLinearGradient(x0, 0, x0 + w, 0);
+    g.addColorStop(0, '#3f7a35'); g.addColorStop(1, '#5b9447'); ctx.fillStyle = g; ctx.fillRect(x0, 0, w, H);
+    ctx.fillStyle = 'rgba(30,60,25,.35)';
+    for (let i = 0; i < 40; i++) { const yy = ((i * 53 + t / 30) % (H + 20)) - 10, xx = x0 + ((i * 37) % w); ctx.beginPath(); ctx.arc(xx, yy, 2 + (i % 3), 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(210,230,150,.35)';
+    for (let i = 0; i < 26; i++) { const yy = ((i * 71 + t / 30) % (H + 20)) - 10, xx = x0 + ((i * 23 + 7) % w); ctx.fillRect(xx, yy, 1.5, 4); }
   }
   function draw(now) {
     ctx.clearRect(0, 0, W, H);
-    // gợn nước + bọt
-    ctx.fillStyle = 'rgba(255,255,255,.08)';
-    for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse((now / 40 + i * 180) % (W + 200) - 100, 40 + i * 30, 80, 6, 0, 0, 7); ctx.fill(); }
-    st.bubbles.forEach(b => { b.y -= b.s; if (b.y < -5) { b.y = H + 5; b.x = Math.random() * W; } ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.stroke(); });
-    // rong
-    ctx.strokeStyle = 'rgba(30,90,60,.55)'; ctx.lineWidth = 5;
-    for (let i = 0; i < 9; i++) { const bx = i * W / 8; ctx.beginPath(); ctx.moveTo(bx, H); ctx.quadraticCurveTo(bx + Math.sin(now / 700 + i) * 18, H - 60, bx + Math.sin(now / 500 + i) * 10, H - 110 - (i % 3) * 20); ctx.stroke(); }
-    // vật rơi
-    st.items.forEach(it => {
-      const k = KINDS[it.k];
-      if (it.k === 'carp') drawCarp(it.x, it.y, k.w);
-      else if (it.k === 'bag') drawBag(it.x, it.y, k.w, now);
-      else { ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.PI / 2 + Math.sin(now / 200 + it.x) * .2); ctx.font = `${k.w}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = it.k === 'baby' ? .7 : 1; ctx.fillText(k.emoji, 0, 0); ctx.restore(); }
-    });
+    const bank = Math.max(26, W * .09);
+    // nước
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2f7f82'); g.addColorStop(1, '#215f66');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 14; i++) { const yy = ((i * 61 + now / 18) % (H + 60)) - 30; ctx.beginPath(); ctx.moveTo(bank + (i * 97) % (W - 2 * bank), yy); ctx.quadraticCurveTo(bank + (i * 97) % (W - 2 * bank) + 30, yy + 12, bank + (i * 97) % (W - 2 * bank) + 60, yy); ctx.stroke(); }
+    // bóng cây rong dọc bờ
+    ctx.strokeStyle = 'rgba(25,70,45,.5)'; ctx.lineWidth = 3;
+    for (let i = 0; i < 8; i++) { const yy = ((i * 113 + now / 30) % (H + 80)) - 40; [bank + 6, W - bank - 6].forEach((bx, s) => { ctx.beginPath(); ctx.moveTo(bx, yy); ctx.quadraticCurveTo(bx + (s ? -1 : 1) * 22, yy + 18 + Math.sin(now / 600 + i) * 6, bx + (s ? -1 : 1) * 10, yy + 44); ctx.stroke(); }); }
+    drawBank(0, bank, now); drawBank(W - bank, bank, now);
+    if (!st) return;
+    const s = Math.max(.95, Math.min(1.7, W / 460));
+    st.items.forEach(it => drawFish(ctx, it.k, it.x, it.y, s, now));
     // chiếc đó: miệng hướng lên
-    const dh = Math.min(H * .5, 260), dw = dh * (doImg.naturalWidth / doImg.naturalHeight || .36);
-    if (doImg.complete) { ctx.drawImage(doImg, st.x - dw / 2, H - dh - 6, dw, dh); }
-    st.mouth = { x: st.x, y: H - dh + 4, w: dw * .55 };
-    // hiệu ứng điểm
+    const dh = Math.min(H * .42, 230), dw = dh * (doImg.naturalWidth / doImg.naturalHeight || .36);
+    if (doImg.complete && doImg.naturalWidth) { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 14; ctx.drawImage(doImg, st.x - dw / 2, H - dh - 4, dw, dh); ctx.restore(); }
+    st.mouth = { x: st.x, y: H - dh + 6, w: dw * .62 };
     st.fx = st.fx.filter(f => (f.a -= .02) > 0);
-    st.fx.forEach(f => { f.y -= .8; ctx.globalAlpha = f.a; ctx.font = 'bold 20px Bricolage Grotesque, sans-serif'; ctx.fillStyle = f.c; ctx.textAlign = 'center'; ctx.fillText(f.t, f.x, f.y); ctx.globalAlpha = 1; });
+    st.fx.forEach(f => { f.y -= .8; ctx.globalAlpha = f.a; ctx.font = '700 20px "Bricolage Grotesque", sans-serif'; ctx.fillStyle = f.c; ctx.textAlign = 'center'; ctx.fillText(f.t, f.x, f.y); ctx.globalAlpha = 1; });
+  }
+  /* bảng thông tin */
+  const sideIcons = {};
+  $$('#gBasket li').forEach(li => {
+    const k = li.dataset.k, c = $('canvas', li), x = c.getContext('2d'), r = 2;
+    c.width = 44 * r; c.height = 26 * r; x.scale(r, r); x.translate(22, 13); x.rotate(-Math.PI / 2); drawFish(x, k, 0, 0, .5, 0); sideIcons[k] = $('b', li);
+  });
+  function hud() {
+    $('#gTime').textContent = Math.ceil(st.t) + 's';
+    $('#gTimeBar').style.width = (st.t / TIME * 100) + '%';
+    $('#gScore').textContent = st.score;
+    $('#gScoreBar').style.width = Math.min(100, st.score / GOAL * 100) + '%';
+    $$('#gLife i').forEach((el, i) => el.classList.toggle('off', i >= st.life));
+    ORDER.forEach(k => { sideIcons[k].textContent = '×' + st.catch[k]; });
+  }
+  function reset() { st = { x: W / 2, tx: W / 2, t: TIME, score: 0, life: 3, items: [], spawn: 0, fx: [], catch: Object.fromEntries(ORDER.map(k => [k, 0])) }; hud(); }
+  function pick() {
+    const r = Math.random();
+    return r < .22 ? 'tep' : r < .42 ? 'diec' : r < .58 ? 'ro' : r < .68 ? 'tre' : r < .8 ? 'tom' : r < .9 ? 'tram' : 'nilon';
   }
   function step(now) {
     if (!running) return;
     const dt = Math.min(50, now - last) / 16.67; last = now;
-    st.t -= dt / 60;
+    if (paused) { requestAnimationFrame(step); return; }
+    st.t = Math.max(0, st.t - dt / 60);
     st.x += (st.tx - st.x) * .25;
     st.spawn -= dt;
-    const lvl = 1 + (60 - st.t) / 40;
-    if (st.spawn <= 0) { st.items.push({ k: pick(), x: 30 + Math.random() * (W - 60), y: -40 }); st.spawn = (38 + Math.random() * 30) / lvl; }
+    const lvl = 1 + (TIME - st.t) / 40, bank = Math.max(26, W * .09);
+    if (st.spawn <= 0) { st.items.push({ k: pick(), x: bank + 24 + Math.random() * (W - 2 * bank - 48), y: -50 }); st.spawn = (34 + Math.random() * 28) / lvl; }
     const m = st.mouth;
     st.items = st.items.filter(it => {
-      const k = KINDS[it.k];
-      it.y += 2.4 * k.sp * lvl * dt * (H / 520);
-      if (m && !k.pass && it.y > m.y - 10 && it.y < m.y + 30 && Math.abs(it.x - m.x) < m.w / 2 + k.w * .3) {
-        st.score = Math.max(0, st.score + k.pts);
-        if (k.bad) { st.life--; Snd.tone(140, .35, 'sawtooth', .12); game.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); }
-        else { Snd.tone(880 + k.pts * 20, .12, 'triangle', .12); }
-        st.fx.push({ x: it.x, y: m.y, t: (k.pts > 0 ? '+' : '') + k.pts, c: k.bad ? '#ff6b6b' : '#fff28f', a: 1 });
-        hud(); return false;
+      const f = FISH[it.k] || BAD[it.k];
+      it.y += 2.3 * f.sp * lvl * dt * (H / 520);
+      if (m && it.y > m.y - 12 && it.y < m.y + 30 && Math.abs(it.x - m.x) < m.w / 2 + 8) {
+        st.score = Math.max(0, st.score + f.pts);
+        if (BAD[it.k]) { st.life--; Snd.tone(140, .35, 'sawtooth', .12); cv.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); }
+        else { st.catch[it.k]++; Snd.tone(880 + f.pts * 20, .12, 'triangle', .12); }
+        st.fx.push({ x: it.x, y: m.y, t: (f.pts > 0 ? '+' : '') + f.pts, c: BAD[it.k] ? '#ff8a7a' : '#fff28f', a: 1 });
+        return false;
       }
-      return it.y < H + 60;
+      return it.y < H + 70;
     });
-    hud();
-    draw(now);
+    hud(); draw(now);
     if (st.life <= 0 || st.t <= 0) return end();
     requestAnimationFrame(step);
   }
   function start() {
     size(); reset(); $('#bStart').classList.add('hide'); $('#bEnd').classList.add('hide');
+    paused = false; $('#gPause').textContent = 'Tạm dừng'; $('#gPause').disabled = false;
     running = true; last = performance.now(); requestAnimationFrame(step); Snd.whoosh();
   }
   function end() {
-    running = false;
-    const win = st.life > 0 && st.score >= 200;
-    $('#endTitle').textContent = win ? 'Chiến thắng!' : 'Thua cuộc';
-    $('#endText').innerHTML = win ? `Bạn đạt <b>${st.score}</b> điểm và chiếc đó vẫn nguyên vẹn. Đúng là tay đặt đó lành nghề!`
-      : st.life <= 0 ? `Chiếc đó đã hỏng hết 3 nấc độ bền. Bạn đạt <b>${st.score}</b> điểm.` : `Hết giờ! Bạn đạt <b>${st.score}</b> điểm, cần từ 200 điểm để chiến thắng.`;
+    running = false; $('#gPause').disabled = true;
+    const win = st.life > 0 && st.score >= GOAL;
+    const rec = Math.max(best(), st.score); localStorage.setItem('dd-best', rec);
+    $('#endTitle').textContent = win ? 'Đầy giỏ!' : st.life <= 0 ? 'Bung nan!' : 'Hết giờ!';
+    $('#endText').textContent = win ? `${st.score} điểm — đó còn nguyên, giỏ cá đầy.`
+      : st.life <= 0 ? `${st.score} điểm — chiếc đó đã bung nan.` : `${st.score} điểm — cần từ ${GOAL} điểm để đầy giỏ.`;
+    $('#endBest').textContent = `Kỷ lục của bạn: ${rec} điểm`;
+    $('#endChips').innerHTML = ORDER.map(k => `<span>${FISH[k].name} ×${st.catch[k]}</span>`).join('');
     $('#bEnd').classList.remove('hide');
     if (win) [0, .12, .24, .36].forEach((d, i) => Snd.tone([523, 659, 784, 1046][i], .4, 'triangle', .12, d)); else Snd.tone(196, .6, 'sine', .14);
   }
   $('#goBtn').addEventListener('click', start);
   $('#againBtn').addEventListener('click', start);
-  const setX = cx => { const r = cv.getBoundingClientRect(); if (st) st.tx = clamp(cx - r.left, 30, r.width - 30); };
+  $('#gRestart').addEventListener('click', start);
+  $('#gPause').addEventListener('click', () => { if (!running) return; paused = !paused; $('#gPause').textContent = paused ? 'Tiếp tục' : 'Tạm dừng'; });
+  const setX = cx => { const r = cv.getBoundingClientRect(), b = Math.max(26, W * .09); if (st) st.tx = clamp(cx - r.left, b + 20, r.width - b - 20); };
   game.addEventListener('pointermove', e => setX(e.clientX));
   game.addEventListener('pointerdown', e => setX(e.clientX));
   addEventListener('keydown', e => {
-    if (!running) return;
-    if (e.key === 'ArrowLeft') { st.tx = clamp(st.tx - 60, 30, W - 30); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { st.tx = clamp(st.tx + 60, 30, W - 30); e.preventDefault(); }
+    if (!running || paused) return;
+    const b = Math.max(26, W * .09);
+    if (e.key === 'ArrowLeft') { st.tx = clamp(st.tx - 60, b + 20, W - b - 20); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { st.tx = clamp(st.tx + 60, b + 20, W - b - 20); e.preventDefault(); }
   });
-  reset(); doImg.onload = () => draw(performance.now());
+  size(); reset(); draw(performance.now()); doImg.onload = () => draw(performance.now());
 })();
