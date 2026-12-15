@@ -642,3 +642,9 @@ body.locked{overflow:hidden}
 .bigq .bg{background-position:center top}
 @media (max-width:860px){.road{height:600px;margin-top:4vh}.road .lane{stroke-width:44px}.road .dash{stroke-width:5px;stroke-dasharray:30 40}.pinpt .ci{width:96px;border-width:6px}.pinpt .lb{font-size:13px}.pinpt::after{border-width:12px;border-top-width:20px;margin-top:-6px}.motif.bb{display:none}}
 .viewer.ready img{animation:none;opacity:0;visibility:hidden}
+/* Chương 2–5: toàn bộ chữ thân bài dùng SVN-Nexa Bold (phụ đề hero giữ nguyên) */
+body.nb{font-family:var(--ui);font-weight:700}
+body.nb main p,body.nb main blockquote,body.nb main li,body.nb main figcaption,body.nb .sc-step,body.nb .mile .card{font-family:var(--ui);font-weight:700}
+body.nb .c-hero .chap,body.nb .c-hero .sub{font-family:var(--body);font-weight:400}
+body.nb #thu-ngo>p,body.nb .dest p{font-weight:700}
+body.nb .letter textarea{font-family:var(--ui);font-weight:700}
