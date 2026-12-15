@@ -7,8 +7,8 @@
   <meta name="description" content="Chương 5: Nghề xưa chạm nhịp sống mới – chiếc đó Thủ Sỹ trong bảo tàng, sân khấu và không gian đô thị hiện đại.">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/DTPhudu-Bold.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/c5-hero.jpg">
-  <link rel="stylesheet" href="assets/style.css?v=202612152139">
-  <link rel="stylesheet" href="assets/pages.css?v=202612152139">
+  <link rel="stylesheet" href="assets/style.css?v=202612152150">
+  <link rel="stylesheet" href="assets/pages.css?v=202612152150">
 </head>
 <body class="nb">
 <div class="progress" id="progress"></div>
@@ -58,7 +58,7 @@
     <p data-words>Tại làng nghề Thủ Sỹ, nghề đan đó không đơn thuần là một hoạt động sản xuất thủ công mà còn là một phần ký ức và nếp sống của người dân làng quê. Qua đôi bàn tay khéo léo của những người thợ, từng nan tre được lựa chọn, vót và đan kết thành những chiếc đó phục vụ cho hoạt động đánh bắt thủy sản.</p>
     <p data-words>Ngày nay, khi những chiếc đó không còn giữ vai trò phổ biến như trước trong đời sống sản xuất, làng nghề vẫn thu hút sự quan tâm của những người muốn tìm hiểu văn hóa truyền thống. Du khách có thể trực tiếp quan sát nghệ nhân thực hiện các công đoạn đan đó, thử sức với công việc thủ công và lắng nghe những câu chuyện gắn liền với nghề.</p>
     <p data-words>Đây cũng là điểm khởi đầu cho hành trình khám phá sức sống của nghề đan đó: từ một vật dụng quen thuộc nơi làng quê đến một sản phẩm mang giá trị văn hóa, trải nghiệm và nghệ thuật trong đời sống hôm nay.</p>
-    <video class="d1-video reveal" id="d1Video" src="assets/video/c5-diemden1.mp4" poster="assets/video/c5-diemden1.jpg?v=202612152139" preload="none" playsinline controls></video>
+    <video class="d1-video reveal" id="d1Video" src="assets/video/c5-diemden1.mp4" poster="assets/video/c5-diemden1.jpg?v=202612152150" preload="none" playsinline controls></video>
   </section>
 
   <!-- Điểm đến 2 -->
@@ -115,26 +115,22 @@
   </div>
 
   <section class="bigq">
-    <div class="bg" style="background-image:url(assets/img/c5-quote.jpg?v=3)"></div>
+    <div class="bg" style="background-image:url(assets/img/c5-quote2.jpg)"></div>
     <blockquote data-words>Một chiếc đó có thể được đan bằng những nan tre, nhưng để một nghề không bị đứt đoạn, cần có những bàn tay tiếp tục đan nên câu chuyện của nó.</blockquote>
   </section>
 
   <!-- Thư ngỏ -->
   <section class="wrap narrow" id="thu-ngo">
-    <img class="bamboo" src="assets/img/bamboo.webp" alt="" style="left:-22vw;top:40%;opacity:.1">
-    <img class="bamboo" src="assets/img/bamboo.webp" alt="" style="right:-22vw;top:40%;opacity:.1;transform:scaleX(-1)">
     <h2 class="timg glow center" data-scrub="blur" aria-label="Thư ngỏ"><img src="assets/img/t/c5-thungo.webp" alt="Thư ngỏ" width="708" height="205" style="--w:3.87em" decoding="async"></h2>
     <p data-words>Một chiếc đó được tạo nên từ những nan tre đan kết bằng đôi bàn tay khéo léo của người thợ. Nhưng để một nghề truyền thống tiếp tục tồn tại, ngoài những người ngày ngày miệt mài gìn giữ, còn cần sự quan tâm, thấu hiểu và tiếp nối từ cộng đồng.</p>
     <p data-words>Sau hành trình khám phá nghề đan đó Thủ Sỹ, bạn có điều gì muốn nhắn gửi đến những người đang gìn giữ nghề và cộng đồng? Hãy để lại đôi dòng của bạn. Biết đâu, chính những lời nhắn nhỏ bé của bạn hôm nay sẽ trở thành một phần trong câu chuyện tiếp nối của nghề đan đó ngày mai.</p>
-    <form class="letter reveal" id="letter" action="https://formsubmit.co/chiicaa2511@gmail.com" method="POST">
-      <label class="sr" for="msg" style="position:absolute;left:-9999px">Lời nhắn</label>
-      <textarea id="msg" name="message" required maxlength="3000" placeholder="Viết đôi dòng gửi những người giữ nghề…"></textarea>
-      <div class="row2">
-        <input name="name" placeholder="Tên của bạn (không bắt buộc)" maxlength="80" aria-label="Tên của bạn">
-        <input name="email" type="email" value="chiicaa2511@gmail.com" placeholder="Email để nhận hồi âm (không bắt buộc)" maxlength="120" aria-label="Email của bạn">
-      </div>
+    <form class="letter reveal" id="letter" method="POST">
+      <img class="lt-bb" src="assets/img/c5-bamboo.png" alt="" aria-hidden="true">
+      <img class="lt-bb r" src="assets/img/c5-bamboo.png" alt="" aria-hidden="true">
+      <label class="sr" for="msg" style="position:absolute;left:-9999px">Lời nhắn gửi những người giữ nghề</label>
+      <textarea id="msg" name="message" required maxlength="3000" aria-label="Lời nhắn gửi những người giữ nghề"></textarea>
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <button class="send" id="sendBtn" type="submit">GỬI THƯ</button>
+      <button class="send" id="sendBtn" type="submit" aria-label="Gửi thư"><img src="assets/img/c5-send.png" alt="GỬI THƯ" width="233" height="79"></button>
       <p class="sent-msg" id="sentMsg" role="status"></p>
     </form>
   </section>
@@ -145,7 +141,7 @@
   </footer>
 </main>
 
-<script src="assets/common.js?v=202612152139"></script>
-<script src="assets/ch5.js?v=202612152139"></script>
+<script src="assets/common.js?v=202612152150"></script>
+<script src="assets/ch5.js?v=202612152150"></script>
 </body>
 </html>

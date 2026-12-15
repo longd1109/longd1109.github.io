@@ -69,8 +69,7 @@
     if (!msg) { out.textContent = 'Bạn hãy viết đôi dòng trước khi gửi nhé.'; $('#msg').focus(); return; }
     if (fd.get('_honey')) return;
     btn.disabled = true; out.textContent = 'Đang gửi thư…';
-    const data = { message: msg, name: fd.get('name') || '(ẩn danh)', email: fd.get('email') || '', _subject: 'Thư ngỏ từ website Đan Đó Thủ Sỹ', _template: 'box', _captcha: 'false' };
-    if (!data.email) delete data.email;
+    const data = { message: msg, _subject: 'Thư ngỏ từ website Đan Đó Thủ Sỹ', _template: 'box', _captcha: 'false' };
     fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(r => r.json().then(j => ({ ok: r.ok, j })))
       .then(({ ok, j }) => {
@@ -80,7 +79,7 @@
         [0, .1, .2].forEach((d, i) => Snd.tone([659, 784, 988][i], .35, 'triangle', .1, d));
       })
       .catch(() => {
-        const href = `mailto:${TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(msg + '\n\n— ' + data.name)}`;
+        const href = `mailto:${TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(msg)}`;
         out.innerHTML = `Chưa gửi được qua máy chủ. <a href="${href}">Bấm vào đây để gửi bằng ứng dụng email</a>.`;
       })
       .finally(() => { btn.disabled = false; });

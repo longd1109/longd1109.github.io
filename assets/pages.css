@@ -703,3 +703,49 @@ html body .obj span{font-family:var(--ui);font-weight:700;text-transform:upperca
   .h5-hero .sub{font-size:3.25vw;line-height:1.1;margin-top:.66em}
 }
 @media (max-width:860px){.h5-bb{top:auto;bottom:4vh;width:26vw;opacity:.9}.h5-blur{display:none}}
+/* Ch5 trích dẫn theo Figma: ảnh rõ, chỉ mờ + đỏ dần ở mép dưới, chữ nằm dưới */
+.bigq{min-height:0;height:64vw;align-items:flex-end}
+.bigq .bg{background-size:104.9vw auto;background-position:-1.1vw 0;background-repeat:no-repeat}
+.bigq::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  -webkit-mask:linear-gradient(180deg,transparent 52%,#000 80%);mask:linear-gradient(180deg,transparent 52%,#000 80%)}
+.bigq::after{z-index:1;background:linear-gradient(180deg,rgba(126,29,30,0) 0,rgba(126,29,30,0) 56%,rgba(126,29,30,.12) 61.5%,rgba(126,29,30,.33) 70%,rgba(126,29,30,.55) 79%,rgba(126,29,30,.73) 87.6%,rgba(126,29,30,.94) 96%,var(--red) 100%)}
+html body .bigq blockquote{width:min(1000px,72vw);margin:0 auto 2.9vw;padding:0;font-family:var(--ui);font-weight:700;font-style:italic;font-size:clamp(15px,1.95vw,30px);line-height:1.5;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.bigq blockquote::before,.bigq blockquote::after{font-family:var(--ui);font-weight:800;font-style:normal;font-size:clamp(60px,8.4vw,130px);line-height:1;color:#fff}
+.bigq blockquote::before{left:-6.4vw;top:-1.1em;bottom:auto}
+.bigq blockquote::after{right:-6.6vw;top:auto;bottom:-.42em}
+@media (max-width:860px){
+  .bigq{height:auto;min-height:118vw}
+  .bigq .bg{background-size:auto 100%;background-position:42% 0}
+  html body .bigq blockquote{width:80vw;margin:0 auto 8vw;font-size:16px}
+  .bigq blockquote::before{left:-2vw;top:-.9em}.bigq blockquote::after{right:-2vw;bottom:-.6em}
+  .bigq blockquote::before,.bigq blockquote::after{font-size:54px}
+}
+
+.bigq blockquote::before,.bigq blockquote::after{content:"";width:5.5vw;height:3.4vw;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2062%22%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2241%22%20r%3D%2220%22/%3E%3Cpath%20d%3D%22M1.5%2041C1.5%2021%2013%206%2033%200l3%207C22%2013%2016%2023%2017%2033Z%22/%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%2241%22%20r%3D%2220%22/%3E%3Cpath%20d%3D%22M53.5%2041C53.5%2021%2065%206%2085%200l3%207C74%2013%2068%2023%2069%2033Z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;font-size:0}
+.bigq blockquote::before{left:-6.9vw;top:-5.9vw}
+.bigq blockquote::after{right:-7.1vw;top:2vw;bottom:auto;transform:rotate(180deg)}
+html body .bigq blockquote{width:68.5vw;max-width:none}
+@media (max-width:860px){html body .bigq blockquote{width:80vw}.bigq blockquote::before,.bigq blockquote::after{width:44px;height:28px}.bigq blockquote::before{left:0;top:-36px}.bigq blockquote::after{right:0;top:auto;bottom:-34px}}
+html body .bigq blockquote{width:65.6vw;font-size:clamp(15px,2.18vw,34px);line-height:1.45;margin-bottom:2.6vw}
+.bigq::before{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask:linear-gradient(180deg,transparent 64%,#000 92%);mask:linear-gradient(180deg,transparent 64%,#000 92%)}
+@media (max-width:860px){html body .bigq blockquote{width:80vw;font-size:16px;margin-bottom:10vw}}
+/* Thư ngỏ theo Figma: tờ giấy kẻ 5 dòng + nút GỬI THƯ, thư gửi thẳng về email nhóm (không hiện địa chỉ) */
+.letter{width:min(927px,88vw);margin:60px auto 0}
+html body .letter textarea{height:358px;min-height:0;resize:none;overflow-y:auto;border-radius:36px;padding:4px 42px 54px;
+  font:700 22px/60px var(--ui);color:#3a1a14;box-shadow:0 18px 40px rgba(0,0,0,.18);
+  background:repeating-linear-gradient(180deg,transparent 0,transparent 58.5px,#3e3e3e 58.5px,#3e3e3e 60px) content-box local,url(../img/c5-paper.jpg) center/cover local #f6f5f3;
+  background-clip:content-box,border-box;background-origin:content-box,border-box}
+html body .letter textarea:focus{box-shadow:inset 0 0 0 2px var(--gold),0 18px 40px rgba(0,0,0,.25)}
+html body .send{background:none;padding:0;margin:51px auto 0;width:233px;line-height:0;box-shadow:none}
+html body .send img{width:100%;height:auto;display:block}
+html body .send:hover{box-shadow:none;filter:drop-shadow(0 0 18px rgba(255,242,143,.55))}
+.lt-bb{position:absolute;top:-60px;left:calc(min(927px,88vw)/2 - 50vw - 1.2vw);width:9.6vw;height:auto;pointer-events:none;z-index:0}
+.lt-bb.r{left:auto;right:calc(min(927px,88vw)/2 - 50vw - 1.2vw);transform:scaleX(-1)}
+.letter textarea,.letter .send{position:relative;z-index:1}
+@media (max-width:860px){html body .letter textarea{height:302px;border-radius:24px;padding:4px 20px 0;font-size:16px;line-height:48px;
+  background:repeating-linear-gradient(180deg,transparent 0,transparent 46.5px,#3e3e3e 46.5px,#3e3e3e 48px) content-box local,url(../img/c5-paper.jpg) center/cover local #f6f5f3;background-clip:content-box,border-box;background-origin:content-box,border-box}
+  html body .send{width:180px;margin-top:34px}.lt-bb{display:none}}
+html body .letter textarea{padding-top:11px;background-position:0 -7px,center}
+@media (max-width:860px){html body .letter textarea{padding-top:9px;background-position:0 -5px,center}}
+html body .letter textarea{padding-bottom:40px}
+@media (max-width:860px){html body .letter textarea{padding-bottom:0}}
