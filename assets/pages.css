@@ -684,3 +684,4 @@ html body .obj span{font-family:var(--ui);font-weight:700;text-transform:upperca
 .cast-stage::after{background:linear-gradient(180deg,var(--red) 0%,var(--red) 7%,rgba(126,29,30,.82) 15%,rgba(126,29,30,.45) 25%,rgba(126,29,30,.12) 36%,rgba(126,29,30,0) 44%,rgba(126,29,30,0) 80%,rgba(126,29,30,.5) 100%)}
 .cast-bg{background-position:center 38%}
 .bond-after.mt0{padding-top:clamp(56px,11vh,120px)!important}
+.c4-turn{padding-top:clamp(80px,12vh,140px)!important}
