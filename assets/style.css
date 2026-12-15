@@ -302,9 +302,9 @@ html body .badge,html body .btn-notch{font-family:var(--body);font-weight:700}
 @media (min-width:861px){
 .fire{grid-template-columns:49fr 32.5fr 18.5fr}
 .fire-img{grid-column:1}
-.fire-img::after{width:30%}
-.fire-img img{-webkit-mask:linear-gradient(90deg,#000 0%,#000 72%,rgba(0,0,0,.5) 88%,transparent 100%);mask:linear-gradient(90deg,#000 0%,#000 72%,rgba(0,0,0,.5) 88%,transparent 100%)}
+.fire-img::after{width:42%}
+.fire-img img{-webkit-mask:linear-gradient(90deg,#000 0%,#000 60%,rgba(0,0,0,.5) 82%,transparent 100%);mask:linear-gradient(90deg,#000 0%,#000 60%,rgba(0,0,0,.5) 82%,transparent 100%)}
 .fire-text{grid-column:2;max-width:none;padding:6vh 1.4vw 6vh .6vw}
 .fire-text p{font-size:clamp(15px,1.38vw,22px);line-height:1.5;text-align:justify}
-.fire-deco{width:20vw;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 14%,#000 34%);mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 14%,#000 34%);opacity:.9}
+.fire-deco{width:20vw;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 24%,#000 52%);mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 24%,#000 52%);opacity:.9}
 }
