@@ -77,7 +77,7 @@
     ['c2-s7.jpg', 'Chiếc xe đạp bên hiên như một mốc thời gian sống động về những buổi chợ sớm của một thời đã qua.', 'tall'],
     ['c2-s8.jpg', 'Vài năm trở lại đây, nhà cụ đón thêm khách ghé thăm để trải nghiệm nghề thủ công và mua đó về trang trí.'],
     ['c2-s9.jpg', 'Ở thôn Tất Viên, những người bám trụ với nghề đan đó chủ yếu là các ông, các bà lớn tuổi. Cụ Bạc và các ông bà trong thôn cùng nhau giữ nếp đan đó, giữ nghề nối dài ngày này qua ngày khác.'],
-    ['c2-s10.jpg', 'Cụ vẫn đan đó mỗi ngày, lặng lẽ và bền bỉ. Nhưng mai này, khi đôi tay cụ không còn làm nổi nữa, ai sẽ là người tiếp tục giữ lửa cho những chiếc đó của làng Thủ Sỹ ấy vẫn là câu hỏi đang bỏ ngỏ…']
+    ['c2-s10b.jpg', 'Cụ vẫn đan đó mỗi ngày, lặng lẽ và bền bỉ. Nhưng mai này, khi đôi tay cụ không còn làm nổi nữa, ai sẽ là người tiếp tục giữ lửa cho những chiếc đó của làng Thủ Sỹ ấy vẫn là câu hỏi đang bỏ ngỏ…', 'last']
   ];
   const story = $('#story'), track = $('#sTrack'), slider = $('#slider'), dots = $('#dots');
   STORY.forEach(([src, txt, cls], i) => {

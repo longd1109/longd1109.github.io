@@ -659,3 +659,8 @@ html body .ticket,html body .mile .num{font-family:var(--body);font-weight:700}
 html body .ticket.nexa{font-family:var(--ui);font-weight:700}
 html body .listen-btn{font-family:var(--ui);font-weight:700}
 .listen-btn::after{display:none!important}
+/* Ch2 – ảnh cuối bộ ảnh theo Figma mới: thấy trọn đầu cụ, chữ căn trái góc dưới */
+.story .st.last img{object-position:center top}
+.story .st.last p{left:6vw;width:min(900px,62vw);text-align:left;transform:translate(0,30px)}
+.story .st.last.in p{transform:none}
+@media (max-width:860px){.story .st.last p{left:6vw;width:88vw}}
