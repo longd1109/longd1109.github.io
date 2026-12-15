@@ -293,3 +293,8 @@ body.c1 .kicker{font-weight:300}
 body.c1 .card .face p{font-weight:700}
 /* Chữ trong khung trắng: Bricolage Grotesque */
 html body .badge,html body .btn-notch{font-family:var(--body);font-weight:700}
+/* Mái nhà còn giữ lửa: mép ảnh mờ dần vào nền như thiết kế */
+.fire-img{overflow:hidden}
+.fire-img img{-webkit-mask:linear-gradient(90deg,#000 0%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);mask:linear-gradient(90deg,#000 0%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%)}
+.fire-img::after{content:"";position:absolute;inset:0 0 0 auto;width:38%;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+@media (max-width:860px){.fire-img img{-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}.fire-img::after{inset:auto 0 0 0;width:auto;height:35%;-webkit-mask:linear-gradient(180deg,transparent,#000 70%);mask:linear-gradient(180deg,transparent,#000 70%)}}
