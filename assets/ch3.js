@@ -22,10 +22,6 @@
     const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', h);
     d.onclick = () => toCard(i); rail.appendChild(d);
   });
-  // con trỏ tròn "Kéo / Thả" giống mẫu cinema reel
-  const cur = document.createElement('div'); cur.className = 'reel-cursor';
-  cur.innerHTML = '<i class="up">↑</i><span>Kéo</span><i class="dn">↓</i>'; pin.appendChild(cur);
-  const curTxt = $('span', cur), curUp = $('.up', cur), curDn = $('.dn', cur);
   const cards = $$('.card', rtrack), rdots = $$('button', rail), N = cards.length;
   const imgs = cards.map(c => $('img', c)), ccs = cards.map(c => $('.cc', c));
   // kích thước khung đo từ CSS (desktop giữ tỉ lệ ~3:2 như design)
@@ -38,66 +34,135 @@
   measure(); addEventListener('resize', measure); addEventListener('load', measure);
   const RH = () => CH + GAP;
   const reelTop = () => reel.getBoundingClientRect().top + scrollY;
-  let index = 0, offset = 0, drag = null;
-  function toCard(i) { scrollTo({ top: reelTop() + clamp(i, 0, N - 1) * RH() + 2, behavior: 'smooth' }); }
   const idxFromScroll = () => Math.round(clamp((scrollY - reelTop()) / RH(), 0, N - 1));
-  // trạng thái con trỏ
+  // khung đang "ghim" kín màn hình → cuộn/vuốt/phím sẽ lật từng khung một (như mẫu cinema reel)
+  const engaged = () => { const r = reel.getBoundingClientRect(); return r.top <= 2 && r.bottom >= innerHeight - 2; };
+  const jump = y => scrollTo({ top: y, behavior: 'instant' });
+  let index = 0, offset = 0, drag = null, lastGo = 0, lastWheel = 0, prevAbs = 0, wasEngaged = false;
+  // chuyển khung: vị trí trang nhảy tức thì (khung đang ghim nên mắt không thấy), còn hình trượt mượt bằng lerp
+  function go(i) {
+    index = clamp(i, 0, N - 1); lastGo = performance.now();
+    jump(reelTop() + index * RH()); kick();
+  }
+  function toCard(i) {
+    if (engaged()) go(i);
+    else { index = clamp(i, 0, N - 1); scrollTo({ top: reelTop() + index * RH(), behavior: 'smooth' }); }
+  }
+  // con lăn chuột / trackpad: mỗi cử chỉ = một khung
+  reel.addEventListener('wheel', e => {
+    const now = performance.now(), dir = Math.sign(e.deltaY), gap = now - lastWheel, ad = Math.abs(e.deltaY);
+    // cử chỉ mới = có khoảng nghỉ, hoặc lực cuộn tăng vọt (quán tính trackpad thì chỉ giảm dần)
+    const fresh = gap > 180 || ad > prevAbs * 1.6 + 3;
+    lastWheel = now; prevAbs = ad;
+    const on = engaged();
+    if (!on || !dir || Math.abs(e.deltaY) < 2) { wasEngaged = on; return; }
+    if (!wasEngaged) { wasEngaged = true; index = idxFromScroll(); if (!fresh) lastGo = now; }   // vừa cuộn vào: nuốt quán tính còn lại
+    if ((dir < 0 && index === 0) || (dir > 0 && index === N - 1)) {             // khung đầu/cuối: cho cuộn ra ngoài
+      if (now - lastGo > 380 && fresh) return;
+      e.preventDefault(); return;
+    }
+    e.preventDefault();
+    if (now - lastGo > 380 && fresh) go(index + dir);
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    const d = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (!d || !engaged() || e.target.closest('input,textarea,select') || (e.key === ' ' && e.target.closest('button'))) return;
+    if ((d < 0 && index === 0) || (d > 0 && index === N - 1)) return;
+    e.preventDefault(); go(index + d);
+  });
+  // con trỏ tròn "Kéo / Thả" giống mẫu cinema reel
+  const cur = document.createElement('div'); cur.className = 'reel-cursor';
+  cur.innerHTML = '<i class="up">↑</i><span>Kéo</span><i class="dn">↓</i>'; pin.appendChild(cur);
+  const curTxt = $('span', cur), curUp = $('.up', cur), curDn = $('.dn', cur);
   let cx = 0, cy = 0, sx = 0, sy = 0, ca = 0, inside = false, scl = 1;
   pin.addEventListener('pointerenter', e => { inside = e.pointerType === 'mouse'; });
   pin.addEventListener('pointerleave', () => { inside = false; endDrag(); });
   pin.addEventListener('pointermove', e => {
     const r = pin.getBoundingClientRect(); cx = e.clientX - r.left; cy = e.clientY - r.top;
     if (e.pointerType === 'mouse') inside = true;
-    if (drag) { drag.moved = e.clientY - drag.y; }
+    if (drag && drag.mouse) drag.moved = e.clientY - drag.y;
   });
   pin.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.target.closest('button')) return;
-    drag = { y: e.clientY, moved: 0, start: offset }; scl = 1.18; e.preventDefault();
+    index = idxFromScroll();
+    drag = { y: e.clientY, moved: 0, start: offset, mouse: true }; scl = 1.18; e.preventDefault(); kick();
   });
   addEventListener('pointerup', endDrag);
   function endDrag() {
     if (!drag) return;
     const m = drag.moved; drag = null; scl = 1;
-    if (Math.abs(m) > RH() * .18) toCard(index + (m < 0 ? 1 : -1));
+    const th = Math.max(40, RH() * .18);
+    if (Math.abs(m) > th) go(index + (m < 0 ? 1 : -1)); else go(index);
   }
-  let onScreen = false, reelRun = false;
-  const kick = () => { if (onScreen && !reelRun) { reelRun = true; requestAnimationFrame(loop); } };
+  // vuốt trên điện thoại: khung bám theo ngón tay, thả ra thì lật sang khung kế
+  let tY = 0, tLock = null;
+  pin.addEventListener('touchstart', e => {
+    tLock = null; tY = e.touches[0].clientY;
+    if (engaged()) { index = idxFromScroll(); tLock = 'wait'; }
+  }, { passive: true });
+  pin.addEventListener('touchmove', e => {
+    if (!tLock) return;
+    const dy = e.touches[0].clientY - tY;
+    if (tLock === 'wait') {
+      if (Math.abs(dy) < 6) { if (e.cancelable) e.preventDefault(); return; }
+      // khung đầu kéo xuống / khung cuối kéo lên → trả lại cho trang cuộn bình thường
+      if ((dy > 0 && index === 0) || (dy < 0 && index === N - 1) || !e.cancelable) { tLock = null; return; }
+      tLock = 'reel'; drag = { y: tY, moved: 0, start: -index * RH() }; kick();
+    }
+    e.preventDefault(); drag.moved = dy * .9;
+  }, { passive: false });
+  const tEnd = () => {
+    if (tLock !== 'reel' || !drag) { tLock = null; return; }
+    tLock = null; const m = drag.moved; drag = null;
+    go(Math.abs(m) > Math.max(46, RH() * .1) ? index + (m < 0 ? 1 : -1) : index);
+  };
+  pin.addEventListener('touchend', tEnd); pin.addEventListener('touchcancel', tEnd);
+  let onScreen = false, reelRun = false, rLast = 0;
+  function kick() { if (onScreen && !reelRun) { reelRun = true; rLast = performance.now(); requestAnimationFrame(loop); } }
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; kick(); }).observe(reel);
-  function loop() {
+  const setS = (el, k, v) => { if (el['_' + k] !== v) { el['_' + k] = v; el.style[k] = v; } };
+  function loop(now) {
     if (!onScreen) { reelRun = false; return; }
-    if (!drag) index = idxFromScroll();
+    const dt = Math.min(64, now - rLast || 16.7); rLast = now;
+    // cuộn bằng thanh cuộn / quán tính (không qua go) vẫn đồng bộ được
+    if (!drag && now - lastGo > 120) index = idxFromScroll();
     const h = RH();
     const target = drag ? drag.start + drag.moved : -index * h;
     const diff = target - offset;
-    offset = drag || reduce || Math.abs(diff) < .3 ? target : offset + diff * .14;
-    rtrack.style.transform = `translate3d(0,${offset.toFixed(2)}px,0)`;
+    const k = 1 - Math.pow(1 - .11, dt / 16.67);                 // lerp .11/khung ở 60fps, đều trên màn 120Hz
+    offset = drag || reduce || Math.abs(diff) < .5 ? target : offset + diff * k;
+    setS(rtrack, 'transform', `translate3d(0,${offset.toFixed(2)}px,0)`);
     cards.forEach((c, i) => {
       const rel = i * h + offset, away = Math.abs(rel) / h, cc = ccs[i];
-      if (away > 2) { cc.style.opacity = 0; return; }
-      imgs[i].style.transform = `translate3d(0,${(-rel * .16).toFixed(2)}px,0)`;
+      if (away > 2) { setS(cc, 'opacity', '0'); return; }
+      // ảnh trượt ngược chiều khung → cảm giác cuộn phim bị kéo qua
+      setS(imgs[i], 'transform', `translate3d(0,${(-rel / 1.2).toFixed(1)}px,0)`);
       let op, bl, sh;
       if (i === index) { const t = clamp(1 - away / .55); op = t * t * (3 - 2 * t); bl = (1 - op) * 14; sh = (1 - op) * 64 * (Math.sign(rel) || 1); }
       else { const t = Math.max(0, 1 - Math.max(0, away - .6) / .6); op = .35 * t; bl = (1 - t) * 10 + 4; sh = -.42 * rel; }
-      cc.style.opacity = op.toFixed(3); cc.style.transform = `translate3d(0,${sh.toFixed(2)}px,0)`;
+      setS(cc, 'opacity', op.toFixed(3));
+      setS(cc, 'filter', op < .004 || bl < .15 ? 'none' : `blur(${bl.toFixed(1)}px)`);
+      setS(cc, 'transform', `translate3d(0,${sh.toFixed(1)}px,0)`);
     });
-    rdots.forEach((d, k) => d.classList.toggle('on', k === index));
+    rdots.forEach((d, j) => d.classList.toggle('on', j === index));
     // con trỏ
     sx += (cx - sx) * .22; sy += (cy - sy) * .22; ca += ((inside ? 1 : 0) - ca) * .18;
-    cur.style.opacity = ca.toFixed(3);
-    cur.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%) scale(${scl})`;
+    setS(cur, 'opacity', ca.toFixed(3));
+    setS(cur, 'transform', `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%) scale(${scl})`);
     const m = drag ? drag.moved : 0;
     curTxt.textContent = drag && Math.abs(m) > RH() * .18 ? 'Thả' : 'Kéo';
     curUp.style.opacity = m > 4 ? .8 : .25; curDn.style.opacity = m < -4 ? .8 : .25;
     requestAnimationFrame(loop);
   }
-  // dừng cuộn giữa hai khung thì hít vào khung gần nhất
+  // dừng cuộn (thanh cuộn / quán tính) giữa hai khung → khớp tức thì về khung gần nhất, hình vẫn trượt mượt
   let snapT = 0;
   addEventListener('scroll', () => {
     clearTimeout(snapT);
     snapT = setTimeout(() => {
+      if (drag || !engaged()) return;
       const raw = (scrollY - reelTop()) / RH();
-      if (raw > -.3 && raw < N - .7) { const i = Math.round(clamp(raw, 0, N - 1)); if (Math.abs(raw - i) > .03) toCard(i); }
-    }, 180);
+      if (raw > -.3 && raw < N - .7) { const i = Math.round(clamp(raw, 0, N - 1)); if (Math.abs(raw - i) > .01) { index = i; jump(reelTop() + i * RH()); } }
+    }, 140);
   }, { passive: true });
 
   /* ---------- 2. Video shorts: dừng 3 giây rồi tự phát ---------- */
