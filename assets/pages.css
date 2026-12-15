@@ -683,3 +683,4 @@ html body .reel .card p{font-family:var(--ui);font-weight:700;font-size:clamp(15
 html body .obj span{font-family:var(--ui);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(17px,1.6vw,24px)}
 .cast-stage::after{background:linear-gradient(180deg,var(--red) 0%,var(--red) 7%,rgba(126,29,30,.82) 15%,rgba(126,29,30,.45) 25%,rgba(126,29,30,.12) 36%,rgba(126,29,30,0) 44%,rgba(126,29,30,0) 80%,rgba(126,29,30,.5) 100%)}
 .cast-bg{background-position:center 38%}
+.bond-after.mt0{padding-top:clamp(56px,11vh,120px)!important}
