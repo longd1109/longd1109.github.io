@@ -680,3 +680,4 @@ html body .reel .card p{font-family:var(--ui);font-weight:700;font-size:clamp(15
 @media (min-width:861px){.reel .card{height:auto;aspect-ratio:1.53/1;width:min(89.6vw,calc(88vh * 1.53));margin:0 auto 4vh}}
 .reel .card img{filter:none;transition:none}
 .reel .card{background:#1c110b}.reel .card img{top:0;height:100%}
+html body .obj span{font-family:var(--ui);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(17px,1.6vw,24px)}
