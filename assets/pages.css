@@ -659,8 +659,13 @@ html body .ticket,html body .mile .num{font-family:var(--body);font-weight:700}
 html body .ticket.nexa{font-family:var(--ui);font-weight:700}
 html body .listen-btn{font-family:var(--ui);font-weight:700}
 .listen-btn::after{display:none!important}
-/* Ch2 – ảnh cuối bộ ảnh theo Figma mới: thấy trọn đầu cụ, chữ căn trái góc dưới */
+/* Ch2 – ảnh cuối bộ ảnh theo Figma mới: ảnh trọn bề ngang, chữ căn giữa ngay dưới cằm cụ */
+.story .st.last{background:var(--red)}
 .story .st.last img{object-position:center top}
-.story .st.last p{left:6vw;width:min(900px,62vw);text-align:left;transform:translate(0,30px)}
-.story .st.last.in p{transform:none}
-@media (max-width:860px){.story .st.last p{left:6vw;width:88vw}}
+.story .st.last p{left:50%;width:min(1000px,68vw);text-align:left;font-size:clamp(16px,1.5vw,26px);line-height:1.5}
+@media (min-width:861px){
+  .story .st.last img{height:min(100vh,53.5vw)}
+  .story .st.last::after{inset:0;height:auto;background:linear-gradient(180deg,rgba(126,29,30,0) 0,rgba(126,29,30,0) 27vw,rgba(126,29,30,.7) 33.5vw,var(--red) 39vw)}
+  .story .st.last p{top:min(35.5vw,calc(100vh - 9.5em));bottom:auto}
+}
+@media (max-width:860px){.story .st.last p{width:88vw}}
