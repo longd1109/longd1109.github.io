@@ -665,7 +665,7 @@ html body .listen-btn{font-family:var(--ui);font-weight:700}
 .story .st.last p{left:50%;width:min(1000px,68vw);text-align:left;font-size:clamp(16px,1.5vw,26px);line-height:1.5}
 @media (min-width:861px){
   .story .st.last img{height:min(100vh,53.5vw)}
-  .story .st.last::after{inset:0;height:auto;background:linear-gradient(180deg,rgba(126,29,30,0) 0,rgba(126,29,30,0) 31vw,rgba(126,29,30,.7) 37.5vw,var(--red) 43vw)}
-  .story .st.last p{top:min(39vw,calc(100vh - 6em));bottom:auto}
+  .story .st.last::after{inset:0;height:auto;background:linear-gradient(180deg,rgba(126,29,30,0) 0,rgba(126,29,30,0) 35vw,rgba(126,29,30,.7) 41vw,var(--red) 46vw)}
+  .story .st.last p{top:min(42.5vw,calc(100vh - 5.2em));bottom:auto}
 }
 @media (max-width:860px){.story .st.last p{width:88vw}}
