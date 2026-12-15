@@ -677,3 +677,4 @@ html body .listen-btn{font-family:var(--ui);font-weight:700}
 .reel .card h3{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3.6vw,60px);line-height:1.02;letter-spacing:0;margin:0 0 .3em}
 html body .reel .card p{font-family:var(--ui);font-weight:700;font-size:clamp(15px,1.3vw,21px);line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .reel-cursor{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.12)}
+@media (min-width:861px){.reel .card{height:auto;aspect-ratio:1.53/1;width:min(89.6vw,calc(88vh * 1.53));margin:0 auto 4vh}}

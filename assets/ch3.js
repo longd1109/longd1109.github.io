@@ -28,7 +28,15 @@
   const curTxt = $('span', cur), curUp = $('.up', cur), curDn = $('.dn', cur);
   const cards = $$('.card', rtrack), rdots = $$('button', rail), N = cards.length;
   const imgs = cards.map(c => $('img', c)), ccs = cards.map(c => $('.cc', c));
-  const RH = () => innerHeight * .85;
+  // kích thước khung đo từ CSS (desktop giữ tỉ lệ ~3:2 như design)
+  let CH = innerHeight * .8, GAP = innerHeight * .05;
+  function measure() {
+    CH = cards[0].offsetHeight || CH; GAP = parseFloat(getComputedStyle(cards[0]).marginBottom) || 0;
+    rtrack.style.top = Math.max(0, (innerHeight - CH) / 2).toFixed(1) + 'px';
+    reel.style.height = ((N - 1) * (CH + GAP) + innerHeight).toFixed(0) + 'px';
+  }
+  measure(); addEventListener('resize', measure); addEventListener('load', measure);
+  const RH = () => CH + GAP;
   const reelTop = () => reel.getBoundingClientRect().top + scrollY;
   let index = 0, offset = 0, drag = null;
   function toCard(i) { scrollTo({ top: reelTop() + clamp(i, 0, N - 1) * RH() + 2, behavior: 'smooth' }); }
