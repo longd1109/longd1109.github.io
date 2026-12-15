@@ -657,3 +657,5 @@ html body .ticket,html body .mile .num{font-family:var(--body);font-weight:700}
 .quote-it{font-family:var(--ui);font-weight:700;font-style:italic}
 @media (min-width:861px){.quote-it{white-space:nowrap;max-width:none!important;font-size:clamp(16px,1.45vw,26px)!important}}
 html body .ticket.nexa{font-family:var(--ui);font-weight:700}
+html body .listen-btn{font-family:var(--ui);font-weight:700}
+.listen-btn::after{display:none!important}
