@@ -17,7 +17,7 @@
   const reel = $('#reel'), rtrack = $('#reelTrack'), rail = $('#reelRail'), pin = $('.reel-pin', reel);
   REEL.forEach(([src, h, p], i) => {
     const c = document.createElement('article'); c.className = 'card';
-    c.innerHTML = `<img src="assets/img/${src}" alt="${h}" loading="lazy" draggable="false"><div class="cc"><span class="eb">Nếp nhà, nếp nghề · ${String(i + 1).padStart(2, '0')} / ${String(REEL.length).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p></div>`;
+    c.innerHTML = `<img src="assets/img/${src}" alt="${h}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" draggable="false"><div class="cc"><h3>${h}</h3><p>${p}</p></div>`;
     rtrack.appendChild(c);
     const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', h);
     d.onclick = () => toCard(i); rail.appendChild(d);
@@ -52,12 +52,16 @@
     const m = drag.moved; drag = null; scl = 1;
     if (Math.abs(m) > RH() * .18) toCard(index + (m < 0 ? 1 : -1));
   }
+  let onScreen = false, reelRun = false;
+  const kick = () => { if (onScreen && !reelRun) { reelRun = true; requestAnimationFrame(loop); } };
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; kick(); }).observe(reel);
   function loop() {
+    if (!onScreen) { reelRun = false; return; }
     if (!drag) index = idxFromScroll();
     const h = RH();
     const target = drag ? drag.start + drag.moved : -index * h;
     const diff = target - offset;
-    offset = drag || reduce || Math.abs(diff) < .5 ? target : offset + diff * .11;
+    offset = drag || reduce || Math.abs(diff) < .3 ? target : offset + diff * .14;
     rtrack.style.transform = `translate3d(0,${offset.toFixed(2)}px,0)`;
     cards.forEach((c, i) => {
       const rel = i * h + offset, away = Math.abs(rel) / h, cc = ccs[i];
@@ -66,7 +70,7 @@
       let op, bl, sh;
       if (i === index) { const t = clamp(1 - away / .55); op = t * t * (3 - 2 * t); bl = (1 - op) * 14; sh = (1 - op) * 64 * (Math.sign(rel) || 1); }
       else { const t = Math.max(0, 1 - Math.max(0, away - .6) / .6); op = .35 * t; bl = (1 - t) * 10 + 4; sh = -.42 * rel; }
-      cc.style.opacity = op.toFixed(3); cc.style.filter = `blur(${bl.toFixed(2)}px)`; cc.style.transform = `translate3d(0,${sh.toFixed(2)}px,0)`;
+      cc.style.opacity = op.toFixed(3); cc.style.transform = `translate3d(0,${sh.toFixed(2)}px,0)`;
     });
     rdots.forEach((d, k) => d.classList.toggle('on', k === index));
     // con trỏ
@@ -78,7 +82,6 @@
     curUp.style.opacity = m > 4 ? .8 : .25; curDn.style.opacity = m < -4 ? .8 : .25;
     requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
   // dừng cuộn giữa hai khung thì hít vào khung gần nhất
   let snapT = 0;
   addEventListener('scroll', () => {

@@ -669,3 +669,11 @@ html body .listen-btn{font-family:var(--ui);font-weight:700}
   .story .st.last p{top:min(42.5vw,calc(100vh - 5.2em));bottom:auto}
 }
 @media (max-width:860px){.story .st.last p{width:88vw}}
+/* Ch3 – bộ ảnh "Nếp nhà, nếp nghề" theo Figma: màu sáng tự nhiên, tiêu đề DT Phudu in hoa, chữ SVN-Nexa Bold */
+.reel .card{background:#2a1a10;border-radius:32px}
+.reel .card::after{background:linear-gradient(0deg,rgba(20,10,4,.62) 0%,rgba(20,10,4,.28) 26%,rgba(20,10,4,0) 48%)}
+.reel .card .eb{display:none}
+.reel .card .cc{will-change:transform,opacity}
+.reel .card h3{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3.6vw,60px);line-height:1.02;letter-spacing:0;margin:0 0 .3em}
+html body .reel .card p{font-family:var(--ui);font-weight:700;font-size:clamp(15px,1.3vw,21px);line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.reel-cursor{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.12)}
