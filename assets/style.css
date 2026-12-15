@@ -291,3 +291,5 @@ body.c1 p,body.c1 blockquote,body.c1 li,body.c1 .tl-body,body.c1 .card,body.c1 .
 body.c1 .chap,body.c1 .hero-sub{font-family:var(--body);font-weight:400}
 body.c1 .kicker{font-weight:300}
 body.c1 .card .face p{font-weight:700}
+/* Chữ trong khung trắng: Bricolage Grotesque */
+html body .badge,html body .btn-notch{font-family:var(--body);font-weight:700}

@@ -648,3 +648,5 @@ body.nb main p,body.nb main blockquote,body.nb main li,body.nb main figcaption,b
 body.nb .c-hero .chap,body.nb .c-hero .sub{font-family:var(--body);font-weight:400}
 body.nb #thu-ngo>p,body.nb .dest p{font-weight:700}
 body.nb .letter textarea{font-family:var(--ui);font-weight:700}
+/* Chữ trong khung trắng: Bricolage Grotesque */
+html body .ticket,html body .mile .num{font-family:var(--body);font-weight:700}
