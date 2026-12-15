@@ -650,3 +650,9 @@ body.nb #thu-ngo>p,body.nb .dest p{font-weight:700}
 body.nb .letter textarea{font-family:var(--ui);font-weight:700}
 /* Chữ trong khung trắng: Bricolage Grotesque */
 html body .ticket,html body .mile .num{font-family:var(--body);font-weight:700}
+/* Chương 2 – Những con số: căn giữa khối, câu trích 1 dòng */
+.stats{margin-left:calc(50% - min(620px,47vw));margin-right:calc(50% - min(620px,47vw))}
+.stat b{font-family:var(--head)}
+.stat>span{font-family:var(--ui);font-weight:700}
+.quote-it{font-family:var(--ui);font-weight:700;font-style:italic}
+@media (min-width:861px){.quote-it{white-space:nowrap;max-width:none!important;font-size:clamp(16px,1.45vw,26px)!important}}
