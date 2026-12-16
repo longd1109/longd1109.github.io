@@ -313,3 +313,10 @@ html body .badge,html body .btn-notch{font-family:var(--body);font-weight:700}
 html{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar{width:0;height:0;display:none}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* Bản đồ ch1: icon nhỏ hơn, nằm gọn trong vùng (không đè viền trắng); kicker DT Phudu to hơn đoạn văn */
+.mk .star{font-size:clamp(14px,1.45vw,22px)}
+.mk .lbl{font-size:clamp(10px,.85vw,13px);margin-top:2px}
+.mk-ts .pin{width:11px;height:11px}
+.mk-ts .tag{bottom:24px}
+.mk-hy .lbl2{font-size:clamp(15px,1.6vw,24px)}
+html body .map-card .kicker{font-family:var(--head);font-weight:500;font-size:clamp(20px,1.75vw,28px);letter-spacing:.02em;line-height:1.15;margin:.25em 0 .6em}
