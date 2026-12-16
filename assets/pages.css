@@ -819,3 +819,11 @@ html body .carousel .nav{margin-top:26px}
 
 /* Trang chủ: "TINH HOA" không có dấu phía trên nên đẩy xuống để không chạm nhãn CHƯƠNG 3 */
 html body .ch b.ti img[src*="ch-tinhhoa"]{margin-top:.2em}
+
+/* Chương 3 cuộn ảnh: phần dưới ảnh tối và mờ nhẹ để chữ trắng rõ hơn; chữ thấp xuống một chút */
+html body .reel .card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;z-index:1;pointer-events:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-mask:linear-gradient(0deg,#000 0%,#000 35%,transparent 100%);mask:linear-gradient(0deg,#000 0%,#000 35%,transparent 100%)}
+html body .reel .card::after{z-index:1;background:linear-gradient(0deg,rgba(12,7,3,.86) 0%,rgba(12,7,3,.62) 22%,rgba(12,7,3,.28) 42%,rgba(12,7,3,0) 62%)}
+html body .reel .card .cc{bottom:5vh}
+@media (max-width:640px){html body .reel .card .cc{bottom:6vh}}
