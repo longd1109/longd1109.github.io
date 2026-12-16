@@ -703,10 +703,10 @@ html body .obj span{font-family:var(--ui);font-weight:700;text-transform:upperca
 }
 @media (max-width:860px){.h5-bb{top:auto;bottom:4vh;width:26vw;opacity:.9}.h5-blur{display:none}}
 /* Ch5 hero: chân ảnh mờ + chuyển dần sang đỏ để không lộ vệt cắt khi nối sang phần dưới */
-.h5-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34%;z-index:1;pointer-events:none;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  -webkit-mask:linear-gradient(180deg,transparent 0,#000 55%);mask:linear-gradient(180deg,transparent 0,#000 55%);
-  background:linear-gradient(180deg,rgba(126,29,30,0) 0,rgba(126,29,30,.55) 45%,rgba(126,29,30,.9) 75%,var(--red) 100%)}
+.h5-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22%;z-index:1;pointer-events:none;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 70%);mask:linear-gradient(180deg,transparent 0,#000 70%);
+  background:linear-gradient(180deg,rgba(126,29,30,0) 0,rgba(126,29,30,.25) 40%,rgba(126,29,30,.7) 78%,var(--red) 100%)}
 /* Ch5 trích dẫn theo Figma: ảnh rõ, chỉ mờ + đỏ dần ở mép dưới, chữ nằm dưới */
 .bigq{min-height:0;height:64vw;align-items:flex-end}
 .bigq .bg{background-size:104.9vw auto;background-position:-1.1vw 0;background-repeat:no-repeat}
