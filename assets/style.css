@@ -347,3 +347,9 @@ html body .card .face h4{font-weight:400;font-size:clamp(42px,4.2vw,60px);letter
   html body .dauan .row p{font-size:clamp(16px,1.44vw,23px);line-height:1.42;text-align:justify;margin:0}
   html body .dauan .row .photo{aspect-ratio:3/2}
 }
+/* Cỡ chữ thân bài thống nhất toàn site = đoạn "Dấu ấn" ở chương 1 */
+:root{--fs-body:clamp(16px,1.44vw,23px)}
+html body main .rows .row>p,html body main .row.flip>p,html body main .row.portrait>div>p,html body main .row>div>p,html body main .row.flip-img>p,
+html body main section.wrap>p,html body main .lead-p,html body main .what-text>p,html body main .tools-text>p,html body main .tl-body>p,html body main .fire-text>p,
+html body main .img-first .txt .card>p,html body main .nepnha>p,html body main .s-text>p,html body main .pair>div>p,html body main .sc-step>p,
+html body main .dest>p,html body main .two-col>div>p{font-size:var(--fs-body);line-height:1.45}
