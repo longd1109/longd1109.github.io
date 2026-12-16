@@ -143,7 +143,10 @@
     const start = { x: (vw - w0) / 2, y: (vh - h0) / 2, w: w0, h: h0 };
     const bw = mobile ? vw * .88 : Math.min(560, vw * .42);
     const bh = mobile ? Math.min(vh * .42, bw * 1.05) : Math.min(bw * 1.05, vh * .82);
-    const fin = mobile ? { x: vw * .06, y: vh * .06, w: bw, h: bh } : { x: vw * .07, y: (vh - bh) / 2, w: bw, h: bh };
+    // desktop: bản đồ + đoạn chữ thành một cụm căn giữa, khoảng cách vừa phải
+    const gap = Math.max(48, vw * .045), cw = Math.min(470, vw * .36), left = Math.max(vw * .05, (vw - bw - gap - cw) / 2);
+    const fin = mobile ? { x: vw * .06, y: vh * .06, w: bw, h: bh } : { x: left, y: (vh - bh) / 2, w: bw, h: bh };
+    const cardX = mobile ? null : left + bw + gap;
     const b = { x: lerp(start.x, fin.x, t1), y: lerp(start.y, fin.y, t1), w: lerp(start.w, fin.w, t1), h: lerp(start.h, fin.h, t1) };
     const s0 = Math.min(w0 * .94 / FULLW, h0 * .96 / FULLH);
     const s1 = fin.w / 100;
@@ -151,7 +154,7 @@
     S *= lerp(1, .35, tOut);
     const c = { x: lerp(FULLC.x, FOCUS.x, t1), y: lerp(FULLC.y, FOCUS.y, t1) };
     const dim = clamp(t1 * 1.4) * (1 - tOut);
-    return { b, S, c, t1, tOut, dim };
+    return { b, S, c, t1, tOut, dim, cardX, cw };
   }
   function frame() {
     const r = sec.getBoundingClientRect();
@@ -172,6 +175,8 @@
     });
     const cIn = clamp((p - .46) / .08), cOut = clamp((p - .72) / .07);
     const co = cIn * (1 - cOut);
+    if (m.cardX != null) { card.style.left = m.cardX + 'px'; card.style.right = 'auto'; card.style.width = m.cw + 'px'; }
+    else { card.style.left = card.style.right = card.style.width = ''; }
     card.style.opacity = co;
     card.style.pointerEvents = co > .5 ? 'auto' : 'none';
     card.style.translate = `${(1 - cIn) * 40}px ${cOut * -30}px`;
