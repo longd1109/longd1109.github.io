@@ -4,7 +4,7 @@
   const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 
   /* ---------- 1. Chân dung: mỗi lần cuộn hiện một nhân vật ---------- */
-  const cast = $('#cast'), people = $$('.person', cast), stepTxt = $('#castStep');
+  const cast = $('#cast'), people = $$('.person', cast);
   const NAMES = ['Bà cụ đeo khăn', 'Bà cụ tóc trắng', 'Ông cụ tóc trắng', 'Bác gái tóc đen'];
   let shown = -1;
   function castFrame() {
@@ -14,8 +14,6 @@
       people.forEach((el, i) => el.classList.toggle('on', i < n));
 
       shown = n;
-      stepTxt.textContent = n === 0 ? 'Cuộn để gặp từng người thợ' : n < 4 ? `${n} / 4` : '';
-      stepTxt.style.visibility = n < 4 ? '' : 'hidden';
     }
   }
 
