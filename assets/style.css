@@ -370,3 +370,5 @@ html body main .dest>p,html body main .two-col>div>p{font-size:var(--fs-body);li
 .tx7{right:calc(50% - 50vw);top:17.57vw;width:20.97vw;opacity:.52}
 .tx6{left:calc(50% - 50vw);bottom:-17.99vw;width:26.32vw;opacity:.52}
 @media (max-width:860px){.trapx{display:none}}
+/* Ch1: tiêu đề to trong thẻ dụng cụ: DT Phudu Medium */
+html body .card .face h4{font-weight:500}

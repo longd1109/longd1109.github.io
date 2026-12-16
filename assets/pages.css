@@ -892,3 +892,5 @@ html body .reel .card .cc{bottom:5vh}
 }
 /* Ch4 chân dung: đỉnh đầu 4 người ngang nhau (ảnh gốc lệch đầu: p1 149, p2 158, p3 1, p4 165 / 1125) */
 .person.p1{translate:0 .8%}.person.p3{translate:0 13.96%}.person.p4{translate:0 -.62%}
+/* Ch3: tiêu đề to trong khung cuộn: DT Phudu Medium */
+html body .reel .card h3{font-weight:500}
