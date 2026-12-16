@@ -14,7 +14,8 @@
       people.forEach((el, i) => el.classList.toggle('on', i < n));
 
       shown = n;
-      stepTxt.textContent = n === 0 ? 'Cuộn để gặp từng người thợ' : n < 4 ? `${n} / 4` : 'Những bàn tay giữ nghề làng Thủ Sỹ';
+      stepTxt.textContent = n === 0 ? 'Cuộn để gặp từng người thợ' : n < 4 ? `${n} / 4` : '';
+      stepTxt.style.visibility = n < 4 ? '' : 'hidden';
     }
   }
 
