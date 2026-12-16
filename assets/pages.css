@@ -797,3 +797,11 @@ html body .slider .s.cur{transform:none}
 html body .slider .s img{pointer-events:none;-webkit-user-drag:none}
 html body .slider{cursor:grab}
 html body .slider:active{cursor:grabbing}
+
+/* Chương 3 cuộn ảnh: tiêu đề vàng DT Phudu không đậm; đoạn chữ trắng chỉ nằm ở nửa trái ảnh */
+html body .reel .card h3{font-family:var(--head);font-weight:400;letter-spacing:.01em}
+@media (min-width:861px){
+  html body .reel .card .cc{right:auto;width:calc(50% - 4.2vw);max-width:none}
+  html body .reel .card h3{width:max-content;max-width:180%}
+  html body .reel .card p{max-width:100%;text-align:left}
+}
