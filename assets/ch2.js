@@ -109,7 +109,7 @@
   $('#toStory').addEventListener('click', () => go(cur));
 
   // ảnh hiện trước, chữ sau; chấm chỉ vị trí
-  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .35 });
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0, rootMargin: '0px 0px -15% 0px' });
   sts.forEach(s => sio.observe(s));
   let lastActive = -1;
   __scrollHooks.push(() => {
