@@ -769,3 +769,23 @@ html body .ch small{font-family:var(--body);font-weight:500;text-transform:upper
   html body .ch.rev .ph{order:0}
   html body .ch b.mid.ti img{width:100%;height:auto!important}
 }
+
+/* Chương 2–5: mọi hiệu ứng xuất hiện đều "mờ dần rồi hiện rõ" như chương 1 */
+body.nb .reveal,body.nb .from-l,body.nb .from-r,body.nb .pop,body.nb .img-first .pic,body.nb .img-first .txt,
+body.nb .stats .stat,body.nb .bond-text p,body.nb .story .st p,body.nb .carousel .it p{filter:blur(14px)}
+body.nb [data-words] .w{filter:blur(8px);transition:opacity .45s ease,filter .6s ease}
+body.nb .reveal{transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.2s ease}
+body.nb .from-l,body.nb .from-r{transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.2s ease}
+body.nb .pop{transition:opacity .7s ease,transform .8s cubic-bezier(.3,1.5,.5,1),filter 1s ease}
+body.nb .img-first .pic{transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
+body.nb .img-first .txt{transition:opacity .9s ease .55s,transform .9s ease .55s,filter 1.1s ease .55s}
+body.nb .stats .stat{transition:opacity .7s ease,transform .7s ease,filter .9s ease}
+body.nb .bond-text p{transition:opacity .9s,transform .9s,filter 1.1s}
+body.nb .story .st p{transition:opacity .9s ease .7s,transform .9s ease .7s,filter 1.1s ease .7s}
+body.nb .carousel .it p{transition:opacity .6s .3s,transform .6s .3s,filter .8s .3s}
+body.nb .reveal.in,body.nb .from-l.in,body.nb .from-r.in,body.nb .pop.in,body.nb .img-first.in .pic,body.nb .img-first.in .txt,
+body.nb .stats.in .stat,body.nb .bond-text p.on,body.nb .story .st.in p,body.nb .carousel .it.on p,body.nb [data-words].in .w{filter:none}
+/* tiêu đề chữ thật có hiệu ứng nét thô: giữ lại khi hết mờ */
+body.nb .glow:not(.timg).reveal,body.nb .glow:not(.timg).from-l,body.nb .glow:not(.timg).from-r{filter:blur(14px) url(#dd-rough)}
+body.nb .glow:not(.timg).reveal.in,body.nb .glow:not(.timg).from-l.in,body.nb .glow:not(.timg).from-r.in{filter:url(#dd-rough)}
+@media (prefers-reduced-motion:reduce){body.nb .reveal,body.nb .from-l,body.nb .from-r,body.nb .pop,body.nb .img-first .pic,body.nb .img-first .txt,body.nb .stats .stat,body.nb .bond-text p,body.nb .story .st p,body.nb .carousel .it p,body.nb [data-words] .w{filter:none!important}}
