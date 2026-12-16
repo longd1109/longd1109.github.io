@@ -33,6 +33,22 @@
 
   }
   addEventListener('resize', () => { hsIdx = -1; hsFrame(); });
+  // con lăn / touchpad: mỗi cú vuốt chỉ sang MỘT ảnh (không trôi 2–3 ảnh vì quán tính)
+  const hsGate = DD.wheelGate();
+  let hsLastGo = 0, hsWas = false, hsI = 0;
+  const hsOn = () => { const r = hs.getBoundingClientRect(); return r.top <= 2 && r.bottom >= innerHeight - 2; };
+  const hsY = i => hs.getBoundingClientRect().top + scrollY + i / (figs.length - 1) * (hs.offsetHeight - innerHeight);
+  hs.addEventListener('wheel', e => {
+    const now = performance.now(), dir = Math.sign(e.deltaY), fresh = hsGate(e), on = hsOn(), n = figs.length;
+    if (!on || !dir) { hsWas = on; return; }
+    if (!hsWas) { hsWas = true; hsI = Math.round(prog(hs) * (n - 1)); if (!fresh) hsLastGo = now; }
+    if ((dir < 0 && hsI === 0) || (dir > 0 && hsI === n - 1)) {
+      if (fresh && now - hsLastGo > 500) return;
+      e.preventDefault(); return;
+    }
+    e.preventDefault();
+    if (fresh && now - hsLastGo > 500) { hsI += dir; hsLastGo = now; scrollTo({ top: hsY(hsI), behavior: 'instant' }); }
+  }, { passive: false });
   $$('img', track).forEach(im => im.addEventListener('load', () => { hsIdx = -1; hsFrame(); }));
 
   /* ---------- 3. Sự gắn kết: nền mờ + tối dần, bà cụ vẫn rõ, một dòng chữ hiện lên ---------- */

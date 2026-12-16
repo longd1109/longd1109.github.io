@@ -38,7 +38,7 @@
   // khung đang "ghim" kín màn hình → cuộn/vuốt/phím sẽ lật từng khung một (như mẫu cinema reel)
   const engaged = () => { const r = reel.getBoundingClientRect(); return r.top <= 2 && r.bottom >= innerHeight - 2; };
   const jump = y => scrollTo({ top: y, behavior: 'instant' });
-  let index = 0, offset = 0, drag = null, lastGo = 0, lastWheel = 0, prevAbs = 0, wasEngaged = false;
+  let index = 0, offset = 0, drag = null, lastGo = 0, wasEngaged = false;
   // chuyển khung: vị trí trang nhảy tức thì (khung đang ghim nên mắt không thấy), còn hình trượt mượt bằng lerp
   function go(i) {
     index = clamp(i, 0, N - 1); lastGo = performance.now();
@@ -49,20 +49,18 @@
     else { index = clamp(i, 0, N - 1); scrollTo({ top: reelTop() + index * RH(), behavior: 'smooth' }); }
   }
   // con lăn chuột / trackpad: mỗi cử chỉ = một khung
+  const gate = DD.wheelGate();
   reel.addEventListener('wheel', e => {
-    const now = performance.now(), dir = Math.sign(e.deltaY), gap = now - lastWheel, ad = Math.abs(e.deltaY);
-    // cử chỉ mới = có khoảng nghỉ, hoặc lực cuộn tăng vọt (quán tính trackpad thì chỉ giảm dần)
-    const fresh = gap > 180 || ad > prevAbs * 1.6 + 3;
-    lastWheel = now; prevAbs = ad;
+    const now = performance.now(), dir = Math.sign(e.deltaY), fresh = gate(e);
     const on = engaged();
-    if (!on || !dir || Math.abs(e.deltaY) < 2) { wasEngaged = on; return; }
+    if (!on || !dir) { wasEngaged = on; return; }
     if (!wasEngaged) { wasEngaged = true; index = idxFromScroll(); if (!fresh) lastGo = now; }   // vừa cuộn vào: nuốt quán tính còn lại
-    if ((dir < 0 && index === 0) || (dir > 0 && index === N - 1)) {             // khung đầu/cuối: cho cuộn ra ngoài
-      if (now - lastGo > 380 && fresh) return;
+    if ((dir < 0 && index === 0) || (dir > 0 && index === N - 1)) {             // khung đầu/cuối: cú vuốt mới thì cho cuộn ra ngoài
+      if (fresh && now - lastGo > 500) return;
       e.preventDefault(); return;
     }
     e.preventDefault();
-    if (now - lastGo > 380 && fresh) go(index + dir);
+    if (fresh && now - lastGo > 500) go(index + dir);
   }, { passive: false });
   addEventListener('keydown', e => {
     const d = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key];

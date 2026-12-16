@@ -128,7 +128,24 @@
     const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
   }));
 
-  window.DD = { $, $$, clamp, ease, reduce };
+  // Cổng cử chỉ con lăn / touchpad: mỗi cú vuốt (kể cả đuôi quán tính dài của touchpad Mac) chỉ tính là MỘT lần.
+  // Trả về true khi sự kiện này mở đầu một cú vuốt mới.
+  function wheelGate() {
+    let last = 0, startAt = -1e9, hist = [];
+    return e => {
+      const now = performance.now(), ad = Math.abs(e.deltaY), gap = now - last; last = now;
+      let fresh = false;
+      if (gap > 300) { fresh = true; hist = []; }
+      else if (hist.length > 3 && now - startAt > 600) {
+        const avg = hist.reduce((a, b) => a + b, 0) / hist.length;
+        if (ad > avg * 2.5 && ad > 24) fresh = true;          // cú vuốt mới chen vào giữa đuôi quán tính
+      }
+      hist.push(ad); if (hist.length > 6) hist.shift();
+      if (fresh) startAt = now;
+      return fresh;
+    };
+  }
+  window.DD = { $, $$, clamp, ease, reduce, wheelGate };
 })();
 
 /* viền chữ tiêu đề hơi sần như thiết kế Figma */
