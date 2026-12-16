@@ -859,3 +859,15 @@ html body .reel .card .cc{bottom:5vh}
 .c3t14{right:calc(50% - 50vw);top:13.47vw;width:15.67vw;opacity:.52}
 .c3t15{left:0;top:-9.79vw;width:20.1vw;opacity:.52}
 .step>.trapx{position:absolute;z-index:0}
+
+/* Ch4 hình chìm theo Figma (đo ở 1440) */
+.h4-hero .trapx{z-index:1}
+.c4t16{left:0;bottom:-9.24vw;width:17.69vw}
+.c4t17{right:0;bottom:-5.83vw;width:23.76vw}
+.c4t18{right:calc(50% - 50vw);top:18.19vw;width:22.46vw}
+.c4t19{left:calc(50% - 50vw);top:22.85vw;width:20.43vw}
+.c4t20{right:calc(50% - 50vw);top:-8.33vw;width:17.56vw}
+.c4t22{right:calc(50% - 50vw);top:-24.51vw;width:18.02vw}
+.c4t21{left:calc(50% - 50vw);top:-16.18vw;width:14.95vw}
+.c4t24{right:calc(50% - 50vw);top:-19.72vw;width:14.88vw}
+.c4t23{left:calc(50% - 50vw);top:-6.74vw;width:20.82vw}
