@@ -894,3 +894,8 @@ html body .reel .card .cc{bottom:5vh}
 .person.p1{translate:0 .8%}.person.p3{translate:0 13.96%}.person.p4{translate:0 -.62%}
 /* Ch3: tiêu đề to trong khung cuộn: DT Phudu Medium */
 html body .reel .card h3{font-weight:500}
+/* Trang chủ – thẻ chương: ảnh tự mờ dần ra nền vàng (mask) thay cho lớp phủ, tránh vệt tối ở mép ảnh khi rê chuột / màn hình phóng 125–150% */
+.ch .ph::after,.ch.rev .ph::after{display:none}
+.ch .ph{-webkit-mask:linear-gradient(90deg,#000 35%,transparent 100%);mask:linear-gradient(90deg,#000 35%,transparent 100%)}
+.ch.rev .ph{-webkit-mask:linear-gradient(270deg,#000 35%,transparent 100%);mask:linear-gradient(270deg,#000 35%,transparent 100%)}
+@media (max-width:860px){.ch .ph,.ch.rev .ph{-webkit-mask:linear-gradient(180deg,#000 40%,transparent 100%);mask:linear-gradient(180deg,#000 40%,transparent 100%)}}
