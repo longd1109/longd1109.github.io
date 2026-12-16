@@ -328,3 +328,4 @@ html body .tl-head-sub{font-family:var(--ui);font-weight:700;text-transform:none
 html body .tl-item{text-transform:none}
 html body .tl-item b{text-transform:uppercase}
 html body .tl-item span,html body .tl-item small{font-family:var(--ui);font-weight:700;text-transform:none}
+html body .tl-title{font-family:var(--head);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.08}

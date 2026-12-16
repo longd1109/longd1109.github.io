@@ -66,7 +66,7 @@
   TL.forEach((t, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tl-item'; b.setAttribute('role', 'tab');
-    b.innerHTML = `<figure class="notch"><img src="assets/img/${t.img}.jpg" alt="" loading="lazy"></figure>
+    b.innerHTML = `<figure class="notch"><img src="assets/img/${t.img}.jpg?v=2" alt="" loading="lazy"></figure>
       <b>${t.era}</b>${t.small ? `<small>${t.small}</small>` : ''}<span>${t.short}</span>`;
     b.onclick = () => show(i);
     thumbs.appendChild(b);
@@ -92,7 +92,7 @@
     [...line.querySelectorAll('.tl-dot')].forEach((d, k) => d.classList.toggle('on', k === cur));
     placeDots();
     const apply = () => {
-      $('#tlImg').src = `assets/img/${t.img}.jpg`; $('#tlImg').alt = t.title;
+      $('#tlImg').src = `assets/img/${t.img}.jpg?v=2`; $('#tlImg').alt = t.title;
       $('#tlEra').textContent = t.era; $('#tlTitle').textContent = t.title; $('#tlText').textContent = t.text;
       $('#tlCount').textContent = `0${cur + 1}/0${TL.length}`;
       $('#tlPrev').disabled = cur === 0; $('#tlNext').disabled = cur === TL.length - 1;
