@@ -812,3 +812,7 @@ html body .obj .hand{width:30px;height:30px;right:-2px}
 
 /* Chương 5: dải ảnh quán cà phê không có chú thích; chừa khoảng cách cho nút điều hướng */
 html body .carousel .nav{margin-top:26px}
+
+/* Chương 3: trò chơi Thả đó bắt cá (trang con nhúng) */
+.game-embed{margin-top:clamp(24px,4vh,48px)}
+.game-embed iframe{display:block;width:100%;height:900px;border:0;background:transparent;color-scheme:normal}

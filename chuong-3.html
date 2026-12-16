@@ -7,8 +7,8 @@
   <meta name="description" content="Chương 3: Tinh hoa – nghề đan đó Thủ Sỹ. Bộ ảnh Nếp nhà, nếp nghề và bốn công đoạn từ thanh tre mộc đến chiếc đan đó.">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/DTPhudu-Bold.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/c3-hero.jpg">
-  <link rel="stylesheet" href="assets/style.css?v=202612161805">
-  <link rel="stylesheet" href="assets/pages.css?v=202612161805">
+  <link rel="stylesheet" href="assets/style.css?v=202612161816">
+  <link rel="stylesheet" href="assets/pages.css?v=202612161816">
 </head>
 <body class="nb">
 <div class="progress" id="progress"></div>
@@ -128,42 +128,7 @@
     <svg class="wire wire-side-l3" aria-hidden="true"><use href="#wire-do"/></svg>
     <h2 class="timg glow center" data-scrub="blur" aria-label="Thả đó bắt cá"><img src="assets/img/t/c3-thado.webp" alt="Thả đó bắt cá" width="1162" height="212" style="--w:6.14em" decoding="async"></h2>
     <p data-words>Trong <span class="hl">60</span> giây, hãy kéo chiếc đó sang trái, phải để đón cá tôm và tích lũy điểm số. Đạt từ <span class="hl">200</span> điểm trở lên mà chiếc đó vẫn nguyên vẹn, bạn sẽ chiến thắng! Cẩn thận né cá trắm lớn và túi nilon vì chúng sẽ khiến bạn mất điểm và hao hụt độ bền của đó. Khi mất hết 3 nấc độ bền, trò chơi kết thúc và bạn thua cuộc.</p>
-    <div class="gwrap reveal">
-      <div class="game" id="game">
-        <canvas id="gc"></canvas>
-        <div class="board" id="bStart"><div class="panel">
-          <p class="big">Thả đó bắt cá</p>
-          <p>Rê chuột, kéo ngón tay hoặc dùng phím ← → để di chuyển chiếc đó, đón cá tôm trôi theo dòng mương. Né cá trắm lớn và túi nilon kẻo bung nan!</p>
-          <button class="go" id="goBtn" type="button">Thả đó</button>
-        </div></div>
-        <div class="board hide" id="bEnd"><div class="panel">
-          <p class="big" id="endTitle"></p>
-          <p id="endText"></p>
-          <p class="best" id="endBest"></p>
-          <div class="chips" id="endChips"></div>
-          <button class="go" id="againBtn" type="button">Thả lại</button>
-          <p class="saying">“Làng Tất có nghiệp có nghề<br>Có nghiệp đan đó có nghề làm hom.”</p>
-        </div></div>
-      </div>
-      <aside class="gside" aria-label="Bảng thông tin trò chơi">
-        <div class="gstats">
-          <div><small>Thời gian</small><b id="gTime">60s</b><span class="bar"><i id="gTimeBar"></i></span></div>
-          <div><small>Điểm mục tiêu 200</small><b id="gScore">0</b><span class="bar green"><i id="gScoreBar"></i></span></div>
-        </div>
-        <small>Độ bền của đó</small>
-        <div class="glife" id="gLife"><i></i><i></i><i></i></div>
-        <div class="gbtns"><button type="button" id="gPause" disabled>Tạm dừng</button><button type="button" id="gRestart">Chơi lại</button></div>
-        <hr>
-        <p class="gh">Giỏ cá</p>
-        <ul class="gbasket" id="gBasket">
-          <li data-k="tep"><canvas></canvas><span>Tép đồng</span><b>×0</b></li>
-          <li data-k="diec"><canvas></canvas><span>Cá diếc</span><b>×0</b></li>
-          <li data-k="ro"><canvas></canvas><span>Cá rô đồng</span><b>×0</b></li>
-          <li data-k="tre"><canvas></canvas><span>Cá trê</span><b>×0</b></li>
-          <li data-k="tom"><canvas></canvas><span>Tôm càng</span><b>×0</b></li>
-        </ul>
-      </aside>
-    </div>
+    <div class="game-embed reveal"><iframe id="gameFrame" src="assets/game/thado.html?embed" title="Trò chơi Thả đó bắt cá" loading="lazy" scrolling="no"></iframe></div>
   </section>
 
   <footer class="foot">
@@ -173,7 +138,7 @@
   </footer>
 </main>
 
-<script src="assets/common.js?v=202612161805"></script>
-<script src="assets/ch3.js?v=202612161805"></script>
+<script src="assets/common.js?v=202612161816"></script>
+<script src="assets/ch3.js?v=202612161816"></script>
 </body>
 </html>
