@@ -308,3 +308,8 @@ html body .badge,html body .btn-notch{font-family:var(--body);font-weight:700}
 .fire-text p{font-size:clamp(15px,1.38vw,22px);line-height:1.5;text-align:justify}
 .fire-deco{width:20vw;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 24%,#000 52%);mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 24%,#000 52%);opacity:.9}
 }
+/* Đồng nhất Mac/Windows: ẩn thanh cuộn hệ thống (Windows chiếm 17px làm lệch bố cục 100vw) – đã có thanh tiến trình vàng phía trên;
+   làm mịn chữ trên Mac cho giống bản thiết kế */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar{width:0;height:0;display:none}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
