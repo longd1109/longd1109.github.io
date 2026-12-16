@@ -353,3 +353,8 @@ html body main .rows .row>p,html body main .row.flip>p,html body main .row.portr
 html body main section.wrap>p,html body main .lead-p,html body main .what-text>p,html body main .tools-text>p,html body main .tl-body>p,html body main .fire-text>p,
 html body main .img-first .txt .card>p,html body main .nepnha>p,html body main .s-text>p,html body main .pair>div>p,html body main .sc-step>p,
 html body main .dest>p,html body main .two-col>div>p{font-size:var(--fs-body);line-height:1.45}
+/* Ch1: chiếc đó lưới chìm (trap-left, xuất từ Figma) – nằm vắt qua mép trái giữa hero và bản đồ */
+.trap-left{position:absolute;z-index:2;pointer-events:none;left:-7.5vw;top:-11vw;width:49.2vw;height:auto;
+  transform:translate(-50%,-50%) rotate(-116.7deg);mix-blend-mode:overlay;opacity:.52}
+@media (min-width:861px){.wire-hero-l{display:none}}
+@media (max-width:860px){.trap-left{display:none}}
