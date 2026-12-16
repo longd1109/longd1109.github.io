@@ -339,3 +339,11 @@ html body .card .face h4{font-weight:400;font-size:clamp(42px,4.2vw,60px);letter
   html body .card .tab{background:linear-gradient(90deg,var(--gold) 0,var(--gold) calc(14px + var(--tl,120px) + 14px),rgba(255,240,163,0) calc(14px + var(--tl,120px) + 70px))}
   html body .card .tab b{font-size:26px}
 }
+
+/* Dấu ấn làng nghề (chương 1): bố cục chữ + ảnh theo Figma */
+@media (min-width:861px){
+  html body .dauan .title-pair{margin-bottom:clamp(40px,7.6vw,120px)}
+  html body .dauan .row{grid-template-columns:35.3vw 35.7vw;gap:5.8vw;justify-content:center;max-width:none;width:76.8vw;margin-left:50%;transform:translateX(-50%)}
+  html body .dauan .row p{font-size:clamp(16px,1.44vw,23px);line-height:1.42;text-align:justify;margin:0}
+  html body .dauan .row .photo{aspect-ratio:3/2}
+}
