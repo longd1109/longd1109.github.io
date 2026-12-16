@@ -805,3 +805,7 @@ html body .reel .card h3{font-family:var(--head);font-weight:400;letter-spacing:
   html body .reel .card h3{width:max-content;max-width:180%}
   html body .reel .card p{max-width:100%;text-align:left}
 }
+
+/* Chương 3 "Chạm vào từng mắt đan": con trỏ hình tam giác thay cho bàn tay */
+html body .obj{cursor:default}
+html body .obj .hand{width:30px;height:30px;right:-2px}
