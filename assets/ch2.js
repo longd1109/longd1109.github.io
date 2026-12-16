@@ -87,25 +87,67 @@
     story.appendChild(st);
     const s = document.createElement('div');
     s.className = 's'; s.innerHTML = `<img src="assets/img/${src}" alt="Ảnh ${i + 1}" loading="lazy">`;
-    s.addEventListener('click', () => { if (s.classList.contains('cur')) go(i); else { setCur(i); restart(); } });
     track.appendChild(s);
     const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Ảnh ' + (i + 1));
     d.addEventListener('click', () => go(i)); dots.appendChild(d);
   });
-  const sts = $$('.st', story), ss = $$('.s', track), ds = $$('button', dots);
+  const sts = $$('.st', story), ds = $$('button', dots);
   function go(i) { sts[i].scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  let cur = 0, timer = 0;
-  function setCur(i) {
-    cur = (i + ss.length) % ss.length;
-    ss.forEach((s, k) => s.classList.toggle('cur', k === cur));
-    const el = ss[cur], mid = slider.clientWidth / 2;
-    track.style.transform = `translateX(${mid - (el.offsetLeft + el.offsetWidth / 2)}px)`;
+
+  // Dải ảnh chạy liên tục từ phải sang trái; ảnh gần giữa phóng to dần
+  const N = STORY.length, base = $$('.s', track);
+  for (let r = 0; r < 2; r++) base.forEach(s => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+  const ss = $$('.s', track);
+  const drag = { on: false, x: 0, moved: false };
+  ss.forEach((s, k) => s.addEventListener('click', e => { if (drag.moved) { e.preventDefault(); return; } go(k % N); }));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let setW = 0, off = 0, speed = 0, cur = 0, lastT = 0, hovering = false, visible = false;
+  const SPEED = 55; // px mỗi giây
+  function measureSlider() { setW = ss[N].offsetLeft - ss[0].offsetLeft; }
+  function layoutSlider() {
+    if (!setW) measureSlider();
+    if (setW) { while (off <= -setW * 2) off += setW; while (off > -setW) off -= setW; }
+    track.style.transform = `translate3d(${off.toFixed(2)}px,0,0)`;
+    const mid = slider.clientWidth / 2, w = ss[0].offsetWidth, gap = setW / N - w;
+    let best = 1e9;
+    ss.forEach((s, k) => {
+      const c = s.offsetLeft + w / 2 + off, d = Math.abs(c - mid);
+      const f = Math.max(0, 1 - d / (w + gap)), e = f * f * (3 - 2 * f);
+      s.style.transform = `scale(${(.86 + .26 * e).toFixed(4)})`;
+      s.style.opacity = (.75 + .25 * e).toFixed(3);
+      s.style.zIndex = e > .5 ? 2 : 1;
+      s.style.boxShadow = e > .02 ? `0 20px 40px rgba(0,0,0,${(.45 * e).toFixed(3)})` : 'none';
+      s.classList.toggle('cur', e > .5);
+      if (d < best) { best = d; cur = k % N; }
+    });
   }
-  function restart() { clearInterval(timer); timer = setInterval(() => setCur(cur + 1), 3200); }
-  setCur(0); restart();
-  addEventListener('resize', () => setCur(cur));
-  slider.addEventListener('mouseenter', () => clearInterval(timer));
-  slider.addEventListener('mouseleave', restart);
+  function tick(t) {
+    const dt = lastT ? Math.min(.05, (t - lastT) / 1000) : 0; lastT = t;
+    const target = (hovering || drag.on || still) ? 0 : SPEED;
+    speed += (target - speed) * Math.min(1, dt * 4);
+    off -= speed * dt;
+    layoutSlider();
+    if (visible) requestAnimationFrame(tick); else lastT = 0;
+  }
+  new IntersectionObserver(es => es.forEach(e => {
+    const was = visible; visible = e.isIntersecting;
+    if (visible && !was) { lastT = 0; requestAnimationFrame(tick); }
+  })).observe(slider);
+  addEventListener('resize', () => { measureSlider(); layoutSlider(); });
+  addEventListener('load', () => { measureSlider(); layoutSlider(); });
+  measureSlider(); off = -setW; layoutSlider();
+  slider.addEventListener('mouseenter', () => { hovering = true; });
+  slider.addEventListener('mouseleave', () => { hovering = false; });
+  // kéo hoặc vuốt để xem nhanh
+  slider.addEventListener('pointerdown', e => { drag.on = true; drag.x = e.clientX; drag.moved = false; });
+  addEventListener('pointermove', e => {
+    if (!drag.on) return;
+    const dx = e.clientX - drag.x; drag.x = e.clientX;
+    off += dx; if (Math.abs(dx) > 2) drag.moved = true;
+    if (!visible) layoutSlider();
+  });
+  addEventListener('pointerup', () => { drag.on = false; setTimeout(() => { drag.moved = false; }, 0); });
+  addEventListener('pointercancel', () => { drag.on = false; });
   $('#toStory').addEventListener('click', () => go(cur));
 
   // ảnh hiện trước, chữ sau; chấm chỉ vị trí

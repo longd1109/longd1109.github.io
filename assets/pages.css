@@ -789,3 +789,11 @@ body.nb .stats.in .stat,body.nb .bond-text p.on,body.nb .story .st.in p,body.nb 
 body.nb .glow:not(.timg).reveal,body.nb .glow:not(.timg).from-l,body.nb .glow:not(.timg).from-r{filter:blur(14px) url(#dd-rough)}
 body.nb .glow:not(.timg).reveal.in,body.nb .glow:not(.timg).from-l.in,body.nb .glow:not(.timg).from-r.in{filter:url(#dd-rough)}
 @media (prefers-reduced-motion:reduce){body.nb .reveal,body.nb .from-l,body.nb .from-r,body.nb .pop,body.nb .img-first .pic,body.nb .img-first .txt,body.nb .stats .stat,body.nb .bond-text p,body.nb .story .st p,body.nb .carousel .it p,body.nb [data-words] .w{filter:none!important}}
+
+/* Chương 2: dải ảnh chạy liên tục (JS điều khiển vị trí và độ phóng) */
+html body .slider .track{transition:none}
+html body .slider .s{transition:none;will-change:transform,opacity;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html body .slider .s.cur{transform:none}
+html body .slider .s img{pointer-events:none;-webkit-user-drag:none}
+html body .slider{cursor:grab}
+html body .slider:active{cursor:grabbing}
