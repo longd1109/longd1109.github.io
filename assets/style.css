@@ -372,3 +372,5 @@ html body main .dest>p,html body main .two-col>div>p{font-size:var(--fs-body);li
 @media (max-width:860px){.trapx{display:none}}
 /* Ch1: tiêu đề to trong thẻ dụng cụ: DT Phudu Medium */
 html body .card .face h4{font-weight:500}
+/* Tránh 1 chữ lẻ ở dòng cuối (Chrome/Safari mới); nowidow.js lo phần còn lại */
+p,li,figcaption,blockquote,dd{text-wrap:pretty}
