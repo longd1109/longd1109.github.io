@@ -737,7 +737,7 @@ html body .bigq blockquote{width:65.6vw;font-size:clamp(15px,2.18vw,34px);line-h
 .letter{width:min(927px,88vw);margin:60px auto 0}
 html body .letter textarea{height:358px;min-height:0;resize:none;overflow-y:auto;border-radius:36px;padding:4px 42px 54px;
   font:700 22px/60px var(--ui);color:#3a1a14;box-shadow:0 18px 40px rgba(0,0,0,.18);
-  background:repeating-linear-gradient(180deg,transparent 0,transparent 58.5px,#3e3e3e 58.5px,#3e3e3e 60px) content-box local,url(../img/c5-paper.jpg) center/cover local #f6f5f3;
+  background:repeating-linear-gradient(180deg,transparent 0,transparent 58.5px,#3e3e3e 58.5px,#3e3e3e 60px) content-box local,url(img/c5-paper.jpg) center/cover local #f6f5f3;
   background-clip:content-box,border-box;background-origin:content-box,border-box}
 html body .letter textarea:focus{box-shadow:inset 0 0 0 2px var(--gold),0 18px 40px rgba(0,0,0,.25)}
 html body .send{background:none;padding:0;margin:51px auto 0;width:233px;line-height:0;box-shadow:none}
@@ -747,7 +747,7 @@ html body .send:hover{box-shadow:none;filter:drop-shadow(0 0 18px rgba(255,242,1
 .lt-bb.r{left:auto;right:calc(min(927px,88vw)/2 - 50vw - 1.2vw);transform:scaleX(-1)}
 .letter textarea,.letter .send{position:relative;z-index:1}
 @media (max-width:860px){html body .letter textarea{height:302px;border-radius:24px;padding:4px 20px 0;font-size:16px;line-height:48px;
-  background:repeating-linear-gradient(180deg,transparent 0,transparent 46.5px,#3e3e3e 46.5px,#3e3e3e 48px) content-box local,url(../img/c5-paper.jpg) center/cover local #f6f5f3;background-clip:content-box,border-box;background-origin:content-box,border-box}
+  background:repeating-linear-gradient(180deg,transparent 0,transparent 46.5px,#3e3e3e 46.5px,#3e3e3e 48px) content-box local,url(img/c5-paper.jpg) center/cover local #f6f5f3;background-clip:content-box,border-box;background-origin:content-box,border-box}
   html body .send{width:180px;margin-top:34px}.lt-bb{display:none}}
 html body .letter textarea{padding-top:11px;background-position:0 -7px,center}
 @media (max-width:860px){html body .letter textarea{padding-top:9px;background-position:0 -5px,center}}
@@ -872,3 +872,15 @@ html body .reel .card .cc{bottom:5vh}
 .c4t24{right:calc(50% - 50vw);top:-19.72vw;width:14.88vw}
 .c4t23{left:calc(50% - 50vw);top:-6.74vw;width:20.82vw}
 .marquee{position:relative;z-index:2}
+
+/* Ch5 hình chìm theo Figma (đo ở 1440) */
+.h5-bb{top:2.92vw;width:15.21vw;mix-blend-mode:overlay}
+.c5t25{right:0;top:21.18vw;width:22.85vw;z-index:0}
+.c5b104{right:calc(50% - 50vw);top:1.67vw;width:21.22vw}
+.c5b82{left:calc(50% - 50vw);top:39.93vw;width:16.71vw}
+.c5t27{right:calc(50% - 50vw);top:41.53vw;width:16.91vw;opacity:.52}
+.c5b106{left:calc(50% - 50vw);top:59.38vw;width:16.65vw}
+.c5t28{left:calc(50% - 50vw);top:-15.76vw;width:17.95vw}
+.lt-bb{top:-4.17vw;left:calc(min(927px,88vw)/2 - 50vw);width:14.56vw;mix-blend-mode:overlay;opacity:.31}
+.lt-bb.r{left:auto;right:calc(min(927px,88vw)/2 - 50vw);top:-3.82vw;width:14.23vw;transform:none}
+.letter{margin-left:calc((100% - min(927px,88vw))/2);margin-right:calc((100% - min(927px,88vw))/2)}
