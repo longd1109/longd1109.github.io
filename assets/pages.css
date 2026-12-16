@@ -284,7 +284,6 @@ body.locked{overflow:hidden}
 .marquee{overflow:hidden;margin:4vh 0;--gap:clamp(16px,2vw,30px)}
 .marquee .row{display:flex;gap:var(--gap);width:max-content;animation:mq 40s linear infinite}
 .marquee.rtl .row{animation-direction:reverse}
-.marquee:hover .row{animation-play-state:paused}
 .marquee img{height:clamp(150px,17vw,230px);width:auto;flex:0 0 auto}
 @keyframes mq{to{transform:translateX(calc(-50% - var(--gap)/2))}}
 .bond{position:relative;height:220vh}
@@ -834,4 +833,4 @@ html body .reel .card .cc{bottom:5vh}
 @media (max-width:640px){html body .reel .card .cc{bottom:6vh}}
 
 /* Chương 3 cuộn ảnh: đoạn chữ chiếm 3/5 chiều rộng khung ảnh */
-@media (min-width:861px){html body .reel .card .cc{width:calc(60% - 4.2vw)}}
+@media (min-width:861px){html body .reel .card .cc{width:calc(66.667% - 4.2vw)}}
