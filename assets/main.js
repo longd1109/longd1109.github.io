@@ -42,6 +42,15 @@
     c.addEventListener('focus', open);
     cards.appendChild(c);
   });
+  // dải vàng chỉ phủ vừa phần chữ tên thẻ: đo độ dài chữ theo hướng viết
+  const fitTabs = () => cards.querySelectorAll('.card .tab').forEach(t => {
+    const r = t.firstElementChild.getBoundingClientRect();
+    const vert = getComputedStyle(t.firstElementChild).writingMode.startsWith('vertical');
+    t.style.setProperty('--tl', Math.round(vert ? r.height : r.width) + 'px');
+  });
+  fitTabs();
+  if (document.fonts) document.fonts.ready.then(fitTabs);
+  addEventListener('resize', fitTabs);
 
   /* ---------- 2. Dòng thời gian ---------- */
   const TL = [
