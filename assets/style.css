@@ -360,7 +360,8 @@ html body main .dest>p,html body main .two-col>div>p{font-size:var(--fs-body);li
 @media (max-width:860px){.trap-left{display:none}}
 /* Ch1: 4 chiếc đó lưới chìm còn lại (xuất từ Figma, đã bị cắt sát mép khung) – đo theo khung 1440 */
 .has-trap{position:relative}
-.trapx{position:absolute;z-index:-1;pointer-events:none;height:auto;mix-blend-mode:overlay}
+.has-trap>:not(.trapx){position:relative;z-index:1}
+.trapx{position:absolute;z-index:0;pointer-events:none;height:auto;mix-blend-mode:overlay}
 .tx4{right:calc(50% - 50vw);top:-14.17vw;width:33.4vw}
 .tx3{left:calc(50% - 50vw);top:-17.85vw;width:22.78vw}
 .tx2{right:calc(50% - 50vw);bottom:-12.43vw;width:32.01vw}
