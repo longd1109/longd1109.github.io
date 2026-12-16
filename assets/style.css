@@ -366,4 +366,7 @@ html body main .dest>p,html body main .two-col>div>p{font-size:var(--fs-body);li
 .tx3{left:calc(50% - 50vw);top:-17.85vw;width:22.78vw}
 .tx2{right:calc(50% - 50vw);bottom:-12.43vw;width:32.01vw}
 .tx1{right:calc(50% - 50vw);top:-12.68vw;width:26.04vw}
+.tx5{left:-8.06vw;bottom:-3.68vw;width:30.76vw;transform:rotate(-2deg);opacity:.52}
+.tx7{right:calc(50% - 50vw);top:17.57vw;width:20.97vw;opacity:.52}
+.tx6{left:calc(50% - 50vw);bottom:-17.99vw;width:26.32vw;opacity:.52}
 @media (max-width:860px){.trapx{display:none}}
