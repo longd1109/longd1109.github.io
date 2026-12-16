@@ -884,3 +884,9 @@ html body .reel .card .cc{bottom:5vh}
 .lt-bb{top:-4.17vw;left:calc(min(927px,88vw)/2 - 50vw);width:14.56vw;mix-blend-mode:overlay;opacity:.31}
 .lt-bb.r{left:auto;right:calc(min(927px,88vw)/2 - 50vw);top:-3.82vw;width:14.23vw;transform:none}
 .letter{margin-left:calc((100% - min(927px,88vw))/2);margin-right:calc((100% - min(927px,88vw))/2)}
+/* Ch5 hero: ảnh nét cao, khớp khung Figma; giữ tỉ lệ khung 1440×900 ở mọi bề rộng màn hình */
+@media (min-width:861px){
+  .h5-hero{min-height:0;height:62.5vw;align-items:flex-start}
+  .h5-hero .bg{background-size:166.7vw auto;background-position:-64.44vw -28.06vw}
+  .h5-hero .in-t{margin:16.04vw 0 0}
+}
