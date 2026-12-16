@@ -1,5 +1,5 @@
 /* Nơm tre – dựng theo ảnh chụp mặt bên (đơn vị cm) */
-import { THREE, TAU, V3, lerp, mulberry32, R, rand, rr, GB, addTube, makeFiberTextures } from './core.js';
+import { THREE, TAU, V3, lerp, mulberry32, R, rand, rr, GB, addTube, makeFiberTextures } from './core.js?v=3';
 
 /* màu tuyến tính từ mã hex, chia cho độ sáng trung bình của vân để ra đúng màu nhìn thấy */
 const TEX_MEAN = 0.6;

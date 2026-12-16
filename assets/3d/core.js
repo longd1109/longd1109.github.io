@@ -232,5 +232,6 @@ export function run(M) {
     $('#loading').classList.add('done');
     window.__ready = true;
     requestAnimationFrame(frame);
+    if (embed && parent !== window) requestAnimationFrame(() => parent.postMessage({ dd3dReady: true }, location.origin));
   }, 40);
 }

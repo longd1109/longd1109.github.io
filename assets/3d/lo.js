@@ -1,5 +1,5 @@
 /* Lờ 2 hom – giỏ tre đan mắt cáo, hai đầu gập vào trong thành hom (đơn vị cm, y = 0 ở sàn) */
-import { THREE, TAU, V3, mulberry32, R, rand, rr, GB, addTube, makeFiberTextures } from './core.js';
+import { THREE, TAU, V3, mulberry32, R, rand, rr, GB, addTube, makeFiberTextures } from './core.js?v=3';
 
 const SQ3 = Math.sqrt(3), SQ3_2 = Math.sqrt(3) / 2;
 const par = k => (((k % 2) + 2) % 2) ? -1 : 1;          // (-1)^k

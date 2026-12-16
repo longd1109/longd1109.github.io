@@ -199,7 +199,21 @@
   /* ---------- 3. Chạm vào từng mắt đan: phóng to + xoay ---------- */
   const modal = $('#objModal'), img = $('#objImg'), frame = $('#obj3dFrame'), viewer = $('#viewer');
   let lastFocus = null;
-  frame.addEventListener('load', () => { if (frame.src && frame.src !== 'about:blank') viewer.classList.add('ready'); });
+  addEventListener('message', e => {
+    if (e.origin === location.origin && e.source === frame.contentWindow && e.data && e.data.dd3dReady && modal.classList.contains('open')) viewer.classList.add('ready');
+  });
+  // tải trước thư viện 3D khi người xem cuộn gần tới 3 vật, để bấm mở là hiện nhanh
+  let warmed = false;
+  const warm = () => {
+    if (warmed) return; warmed = true;
+    const T = 'https://cdn.jsdelivr.net/npm/three@0.160.0/';
+    [T + 'build/three.module.js', T + 'examples/jsm/controls/OrbitControls.js', T + 'examples/jsm/environments/RoomEnvironment.js',
+     'assets/3d/view.html', 'assets/3d/core.js?v=3', 'assets/3d/do.js?v=3', 'assets/3d/nom.js?v=3', 'assets/3d/lo.js?v=3']
+      .forEach(u => fetch(u, { mode: 'cors', credentials: 'omit' }).catch(() => {}));
+  };
+  const objsWrap = $('.obj') && $('.obj').parentElement;
+  if (objsWrap) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); (window.requestIdleCallback || setTimeout)(warm); } }, { rootMargin: '600px 0px' }).observe(objsWrap);
+  $$('.obj').forEach(b => { b.addEventListener('pointerenter', warm, { once: true }); b.addEventListener('focus', warm, { once: true }); });
   function openObj(b) {
     lastFocus = b;
     const url = 'assets/3d/view.html?m=' + b.dataset.model;

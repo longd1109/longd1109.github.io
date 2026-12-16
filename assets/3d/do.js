@@ -1,5 +1,5 @@
 /* Đó tre đan tay – dựng theo ảnh chụp mặt bên (đơn vị cm, y = 0 ở núm đáy) */
-import { THREE, TAU, V3, lerp, mulberry32, R, rand, rr, GB, addTube, makeFiberTextures } from './core.js';
+import { THREE, TAU, V3, lerp, mulberry32, R, rand, rr, GB, addTube, makeFiberTextures } from './core.js?v=3';
 
 const clamp01 = x => Math.max(0, Math.min(1, x));
 const smooth = (e0, e1, x) => { const t = clamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
