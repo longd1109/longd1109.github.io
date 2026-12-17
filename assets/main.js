@@ -153,7 +153,7 @@
     const bw = mobile ? vw * .88 : Math.min(560, vw * .42);
     const bh = mobile ? Math.min(vh * .42, bw * 1.05) : Math.min(bw * 1.05, vh * .82);
     // desktop: bản đồ + đoạn chữ thành một cụm căn giữa, khoảng cách vừa phải
-    const gap = Math.max(48, vw * .045), cw = Math.min(470, vw * .36), left = Math.max(vw * .05, (vw - bw - gap - cw) / 2);
+    const gap = Math.max(48, vw * .045), cw = Math.min(560, vw * .4), left = Math.max(vw * .05, (vw - bw - gap - cw) / 2);
     const fin = mobile ? { x: vw * .06, y: vh * .06, w: bw, h: bh } : { x: left, y: (vh - bh) / 2, w: bw, h: bh };
     const cardX = mobile ? null : left + bw + gap;
     const b = { x: lerp(start.x, fin.x, t1), y: lerp(start.y, fin.y, t1), w: lerp(start.w, fin.w, t1), h: lerp(start.h, fin.h, t1) };

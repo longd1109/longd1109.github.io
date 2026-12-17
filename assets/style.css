@@ -374,3 +374,9 @@ html body main .dest>p,html body main .two-col>div>p{font-size:var(--fs-body);li
 html body .card .face h4{font-weight:500}
 /* Tránh 1 chữ lẻ ở dòng cuối (Chrome/Safari mới); nowidow.js lo phần còn lại */
 p,li,figcaption,blockquote,dd{text-wrap:pretty}
+/* Ch1: chữ cạnh bản đồ to hơn, cân với bố cục */
+@media (min-width:861px){
+  html body .map-card p:not(.kicker){font-size:clamp(16px,1.35vw,22px);line-height:1.6}
+  html body .map-card .note{font-size:clamp(15px,1.22vw,20px);line-height:1.55;padding:clamp(14px,1.2vw,20px) clamp(18px,1.5vw,24px) clamp(14px,1.2vw,20px) clamp(26px,2vw,34px)}
+  html body .map-card .note::before{left:clamp(10px,.8vw,13px)}
+}
