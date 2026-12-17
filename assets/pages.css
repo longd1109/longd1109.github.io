@@ -912,3 +912,10 @@ html body .reel .card h3{font-weight:500}
 @media (max-width:860px){.hb4,.hb5,.hb8{display:none}.hb6{width:42vw}.hb7{width:50vw;top:30vw}}
 /* Ch2: khung "Nghệ nhân" cỡ chữ bằng dòng "Hơn 80 năm…" */
 html body .h2-hero .ticket{font-size:clamp(20px,2.2vw,34px);padding:.42em 1em}
+/* Ch2: "Cụ Lương Sơn Bạc" nổi hơn trên ảnh: lùi xuống + nền tối mờ + bóng chữ; ticket to hơn, lùi xuống */
+html body .banner-bac h2{margin-top:-1.1em}
+html body .banner-bac h2::before{content:"";position:absolute;left:-6%;right:-6%;top:-35%;bottom:-30%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(60,8,10,.62),rgba(60,8,10,.35) 55%,rgba(60,8,10,0))}
+html body .banner-bac h2 img{filter:drop-shadow(0 .03em .06em rgba(40,5,6,.85)) drop-shadow(0 0 .22em rgba(40,5,6,.55))}
+html body .banner-bac .center-row{margin-top:clamp(14px,1.8vw,30px)}
+html body .banner-bac .ticket{font-size:clamp(16px,1.75vw,28px);padding:.45em 1.15em}
+@media (max-width:860px){html body .banner-bac .ticket{font-size:min(14px,3.6vw);padding:.5em .9em;max-width:94vw}}
