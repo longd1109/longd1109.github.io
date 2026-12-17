@@ -1,9 +1,9 @@
 /* Tránh 1 chữ lẻ ở dòng cuối đoạn văn: nối 2 khoảng trắng cuối bằng dấu cách không ngắt,
    để dòng cuối luôn có ít nhất 3 tiếng (cỡ chữ mỗi máy khác nhau vẫn đẹp). */
 (() => {
-  const SEL = 'p, li, figcaption, blockquote, dd';
+  const SEL = 'p, li, figcaption, blockquote, dd, h3, h4, button, .ticket, .badge, .cap, cite';
   const fix = el => {
-    if (el.dataset.nw || (el.textContent || '').trim().split(/\s+/).length < 8) return;
+    if (el.dataset.nw || (el.textContent || '').trim().split(/\s+/).length < (el.matches('p, li, figcaption, blockquote, dd') ? 8 : 4)) return;
     el.dataset.nw = '1';
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
     while (w.nextNode()) nodes.push(w.currentNode);

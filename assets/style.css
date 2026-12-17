@@ -386,3 +386,5 @@ html body .glow.h3.h3-big{font-size:clamp(30px,3.3vw,52px);margin-bottom:.5em}
 html body .dauan .title-pair .badge.big{font-size:clamp(20px,2.5vw,38px);line-height:1.3;padding:.72em 1.15em}
 /* Ch1: chữ trong flashcard to hơn, SVN-Nexa Bold */
 html body.c1 .card .face p{font-family:var(--ui);font-weight:700;font-size:clamp(15px,1.2vw,19px);line-height:1.5}
+/* Tiêu đề, nút, nhãn ngắn: chia dòng cân, không để 1 chữ lẻ */
+h1,h2,h3,h4,button,.ticket,.badge,.cap,.tl-item,.tl-item *,cite,.chip,small{text-wrap:balance}
