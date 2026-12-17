@@ -960,3 +960,9 @@ html body .ch small.sm2 .rule2{flex:1;width:auto;min-width:30px;height:2px;margi
   html body .ch.rev small{font-size:clamp(14px,1.69vw,24.4px)}
 }
 @media (min-width:861px){html body .ch:not(.rev) small{line-height:1.35;top:.25em}}
+/* Trang chủ: chữ khung trắng bằng cỡ body text toàn site */
+@media (min-width:861px){
+  html body .home-note{width:min(520px,36vw);padding:clamp(20px,2vw,32px) clamp(22px,2.2vw,34px)}
+  html body .home-note p{font-size:var(--fs-body);line-height:1.5;text-align:justify}
+}
+@media (max-width:860px){html body .home-note{width:min(420px,86vw)}html body .home-note p{font-size:var(--fs-body);line-height:1.5}}
