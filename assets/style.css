@@ -380,3 +380,5 @@ p,li,figcaption,blockquote,dd{text-wrap:pretty}
   html body .map-card .note{font-size:clamp(15px,1.22vw,20px);line-height:1.55;padding:clamp(14px,1.2vw,20px) clamp(18px,1.5vw,24px) clamp(14px,1.2vw,20px) clamp(26px,2vw,34px)}
   html body .map-card .note::before{left:clamp(10px,.8vw,13px)}
 }
+/* Ch1: tiêu đề "Khi nghề phát triển mở rộng" to hơn, rõ là tiêu đề */
+html body .glow.h3.h3-big{font-size:clamp(30px,3.3vw,52px);margin-bottom:.5em}
