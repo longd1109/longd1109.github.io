@@ -919,3 +919,6 @@ html body .banner-bac h2 img{filter:drop-shadow(0 .03em .06em rgba(40,5,6,.85)) 
 html body .banner-bac .center-row{margin-top:clamp(14px,1.8vw,30px)}
 html body .banner-bac .ticket{font-size:clamp(16px,1.75vw,28px);padding:.45em 1.15em}
 @media (max-width:860px){html body .banner-bac .ticket{font-size:min(14px,3.6vw);padding:.5em .9em;max-width:94vw}}
+/* Ch2: slide cuối của story: chữ cùng cỡ và căn giữa như các slide trên */
+html body .story .st.last p{text-align:center;font-size:clamp(18px,2vw,32px);width:min(1120px,90vw);line-height:1.45}
+@media (min-width:861px){html body .story .st.last p{top:min(41.5vw,calc(100vh - 5.4em))}}
