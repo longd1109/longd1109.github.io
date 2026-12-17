@@ -382,3 +382,5 @@ p,li,figcaption,blockquote,dd{text-wrap:pretty}
 }
 /* Ch1: tiêu đề "Khi nghề phát triển mở rộng" to hơn, rõ là tiêu đề */
 html body .glow.h3.h3-big{font-size:clamp(30px,3.3vw,52px);margin-bottom:.5em}
+/* Ch1: khung "Dấu ấn một làng nghề…" cao tương xứng tiêu đề "Thủ Sỹ" */
+html body .dauan .title-pair .badge.big{font-size:clamp(20px,2.5vw,38px);line-height:1.3;padding:.72em 1.15em}
