@@ -343,7 +343,7 @@ function hit(m){
 }
 function step(now){
   if(state!=='play')return;
-  const dt=Math.min(.05,(now-last)/1000||0);last=now;T+=dt;left-=dt;
+  now=performance.now();const dt=Math.max(0,Math.min(.05,(now-last)/1000||0));last=now;T+=dt;left-=dt;
   if(left<=0){left=0;finish('time');return}
   spawnT-=dt;if(spawnT<=0){spawn();spawnT=.95-(DUR-left)/DUR*.45+Math.random()*.25}
   const dir=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);
