@@ -394,3 +394,7 @@ h1,h2,h3,h4,button,.ticket,.badge,.cap,.tl-item,.tl-item *,cite,.chip,small{text
 .video.playing{cursor:auto}
 .video.playing:hover img{transform:none}
 @media (max-width:860px){.video .play{left:auto;top:auto;right:12px;bottom:12px;margin:0;width:52px;height:52px}.video .play span{margin-left:20px;border-left-width:16px;border-top-width:10px;border-bottom-width:10px}}
+/* Ch1: nút play nằm đúng tâm khung video, tam giác cân giữa nút */
+.video .play{top:50%;display:grid;place-items:center;padding:0}
+.video .play span{margin:0 0 0 12%}
+@media (max-width:860px){.video .play{top:auto}}
