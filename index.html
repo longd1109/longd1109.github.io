@@ -6,20 +6,12 @@
   <title>Đan Đó Thủ Sỹ – Chuyện kể từ những mối đan</title>
   <meta name="description" content="Đan Đó Thủ Sỹ – chuyện kể từ những mối đan: hành trình 5 chương về làng nghề đan đó Thủ Sỹ, Hưng Yên.">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/DTPhudu-Bold.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=202612181341">
-  <link rel="stylesheet" href="assets/pages.css?v=202612181341">
-  <script>try{if(sessionStorage.getItem('dando-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
-  <style>.seen .intro{display:none}</style>
+  <link rel="stylesheet" href="assets/style.css?v=202612181353">
+  <link rel="stylesheet" href="assets/pages.css?v=202612181353">
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <button class="sound" id="soundBtn" type="button" aria-pressed="true" title="Bật/tắt âm thanh"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-
-<!-- Motion mở đầu: tự phát khi mở web -->
-<div class="intro" id="intro">
-  <video id="introVid" src="assets/video/intro.mp4" poster="assets/video/intro-poster.jpg" muted playsinline preload="auto"></video>
-  <button class="intro-skip" id="introSkip" type="button">Bỏ qua ›</button>
-</div>
 
 <main id="top" class="home-main">
   <header class="home-hero">
@@ -69,30 +61,11 @@
   </section>
 </main>
 
-<script src="assets/common.js?v=202612181341"></script>
+<script src="assets/common.js?v=202612181353"></script>
 <script>
-(() => {
-  const intro = document.getElementById('intro'), vid = document.getElementById('introVid'), skip = document.getElementById('introSkip');
-  const homeDo = document.getElementById('homeDo');
-  let seen = false; try { seen = !!sessionStorage.getItem('dando-intro'); } catch (e) {}
-  const finish = () => {
-    if (intro.classList.contains('done')) return;
-    intro.classList.add('done'); document.body.classList.remove('locked');
-    homeDo.classList.add('float');
-    [homeDo.querySelector('img'), ...document.querySelectorAll('.hero-in')].forEach(el => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; });
-    try { sessionStorage.setItem('dando-intro', '1'); } catch (e) {}
-    setTimeout(() => { vid.pause(); vid.removeAttribute('src'); vid.load(); }, 1000);
-  };
-  if (seen || location.hash) { intro.classList.add('done'); homeDo.classList.add('float'); return; }
-  document.body.classList.add('locked');
-  vid.addEventListener('ended', finish);
-  vid.addEventListener('error', finish);
-  skip.addEventListener('click', finish);
-  addEventListener('keydown', e => { if (e.key === 'Escape') finish(); });
-  const p = vid.play(); if (p && p.catch) p.catch(() => setTimeout(finish, 600));
-  setTimeout(finish, 12000); // an toàn nếu video không chạy
-})();
+// Trang chủ vào thẳng nội dung (không còn video mở đầu)
+document.getElementById('homeDo').classList.add('float');
 </script>
-<script src="assets/nowidow.js?v=202612181341" defer></script>
+<script src="assets/nowidow.js?v=202612181353" defer></script>
 </body>
 </html>
