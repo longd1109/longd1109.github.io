@@ -61,7 +61,8 @@
 
   /* ---------- 4. Thư ngỏ: gửi về email ---------- */
   const form = $('#letter'), btn = $('#sendBtn'), out = $('#sentMsg');
-  const TO = 'chiicaa2511@gmail.com';
+  // Web3Forms: thư được chuyển về hộp thư đã đăng ký với access key này.
+  const KEY = '194831fe-3ce1-443d-bd58-a8ce3eec1bc2';
   form.addEventListener('submit', e => {
     e.preventDefault();
     const fd = new FormData(form);
@@ -69,8 +70,8 @@
     if (!msg) { out.textContent = 'Bạn hãy viết đôi dòng trước khi gửi nhé.'; $('#msg').focus(); return; }
     if (fd.get('_honey')) return;
     btn.disabled = true; out.textContent = 'Đang gửi thư…';
-    const data = { message: msg, _subject: 'Thư ngỏ từ website Đan Đó Thủ Sỹ', _template: 'box', _captcha: 'false' };
-    fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+    const data = { access_key: KEY, subject: 'Thư ngỏ từ website Đan Đó Thủ Sỹ', from_name: 'Website Đan Đó Thủ Sỹ', message: msg };
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(r => r.json().then(j => ({ ok: r.ok, j })))
       .then(({ ok, j }) => {
         if (!ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
@@ -80,11 +81,8 @@
       })
       .catch(err => {
         // Không mở ứng dụng email; giữ nguyên nội dung để người viết bấm gửi lại.
-        const m = String(err && err.message || '');
-        console.warn('FormSubmit:', m);
-        out.textContent = /activat/i.test(m)
-          ? 'Hộp thư nhận đang chờ kích hoạt nên thư chưa gửi được. Bạn thử lại sau ít phút nhé, nội dung thư vẫn được giữ nguyên.'
-          : 'Thư chưa gửi được do kết nối. Bạn bấm Gửi thư lại giúp nhé, nội dung thư vẫn được giữ nguyên.';
+        console.warn('Web3Forms:', String(err && err.message || ''));
+        out.textContent = 'Thư chưa gửi được. Bạn bấm Gửi thư lại giúp nhé, nội dung thư vẫn được giữ nguyên.';
       })
       .finally(() => { btn.disabled = false; });
   });
