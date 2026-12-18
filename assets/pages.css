@@ -995,3 +995,5 @@ html body .h4-hero{overflow:visible;z-index:auto}
 .h4-hero .hclip{position:absolute;inset:0;overflow:hidden}
 html body .h4-hero .trapx{z-index:6}
 html body .h4-hero .in-t{z-index:7}
+/* Ch2 ảnh 8: không cắt đầu cụ */
+html body .story #anh-8 img{object-position:center 6%}
