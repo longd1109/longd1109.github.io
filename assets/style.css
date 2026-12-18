@@ -388,3 +388,9 @@ html body .dauan .title-pair .badge.big{font-size:clamp(20px,2.5vw,38px);line-he
 html body.c1 .card .face p{font-family:var(--ui);font-weight:700;font-size:clamp(15px,1.2vw,19px);line-height:1.5}
 /* Tiêu đề, nút, nhãn ngắn: chia dòng cân, không để 1 chữ lẻ */
 h1,h2,h3,h4,button,.ticket,.badge,.cap,.tl-item,.tl-item *,cite,.chip,small{text-wrap:balance}
+/* Ch1 phóng sự */
+.video.has-video{cursor:pointer}
+.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.video.playing{cursor:auto}
+.video.playing:hover img{transform:none}
+@media (max-width:860px){.video .play{left:auto;top:auto;right:12px;bottom:12px;margin:0;width:52px;height:52px}.video .play span{margin-left:20px;border-left-width:16px;border-top-width:10px;border-bottom-width:10px}}

@@ -119,15 +119,25 @@
 
   /* ---------- 3. Video phóng sự ---------- */
   const video = $('#video');
-  video.addEventListener('click', () => {
+  const playVideo = () => {
     const url = video.dataset.video;
-    if (url) {
+    if (video.classList.contains('playing')) return;
+    if (/\.mp4(\?|$)/.test(url)) {
+      video.classList.add('playing'); video.removeAttribute('role'); video.removeAttribute('tabindex');
+      const v = document.createElement('video');
+      Object.assign(v, { src: url, controls: true, playsInline: true, preload: 'auto', poster: 'assets/img/c1-thumb.jpg' });
+      v.setAttribute('playsinline', ''); v.title = 'Phóng sự Vẻ đẹp nghề thủ công đan đó làng Thủ Sỹ';
+      video.innerHTML = ''; video.appendChild(v); v.play().catch(() => {});
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) v.pause(); }).observe(video);
+    } else if (url) {
       video.innerHTML = `<iframe src="${url}${url.includes('?') ? '&' : '?'}autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Phóng sự Vẻ đẹp làng nghề thủ công"></iframe>`;
     } else {
       const s = $('.soon', video);
-      s.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 500 });
+      if (s) s.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 500 });
     }
-  });
+  };
+  video.addEventListener('click', playVideo);
+  video.addEventListener('keydown', e => { if (e.target === video && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); playVideo(); } });
 
   /* ---------- 4. Hiện dần khi cuộn ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
