@@ -398,3 +398,5 @@ h1,h2,h3,h4,button,.ticket,.badge,.cap,.tl-item,.tl-item *,cite,.chip,small{text
 .video .play{top:50%;display:grid;place-items:center;padding:0}
 .video .play span{margin:0 0 0 12%}
 @media (max-width:860px){.video .play{top:auto}}
+/* Ch1 điện thoại: nút play cũng nằm giữa thumbnail */
+@media (max-width:860px){.video .play{left:50%;top:50%;right:auto;bottom:auto;width:52px;height:52px;margin:-26px 0 0 -26px}}
