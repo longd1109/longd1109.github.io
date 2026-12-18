@@ -78,9 +78,13 @@
         out.textContent = 'Cảm ơn bạn! Lá thư đã được gửi đến những người giữ nghề.';
         [0, .1, .2].forEach((d, i) => Snd.tone([659, 784, 988][i], .35, 'triangle', .1, d));
       })
-      .catch(() => {
-        const href = `mailto:${TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(msg)}`;
-        out.innerHTML = `Chưa gửi được qua máy chủ. <a href="${href}">Bấm vào đây để gửi bằng ứng dụng email</a>.`;
+      .catch(err => {
+        // Không mở ứng dụng email; giữ nguyên nội dung để người viết bấm gửi lại.
+        const m = String(err && err.message || '');
+        console.warn('FormSubmit:', m);
+        out.textContent = /activat/i.test(m)
+          ? 'Hộp thư nhận đang chờ kích hoạt nên thư chưa gửi được. Bạn thử lại sau ít phút nhé, nội dung thư vẫn được giữ nguyên.'
+          : 'Thư chưa gửi được do kết nối. Bạn bấm Gửi thư lại giúp nhé, nội dung thư vẫn được giữ nguyên.';
       })
       .finally(() => { btn.disabled = false; });
   });
