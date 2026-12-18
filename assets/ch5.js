@@ -62,7 +62,7 @@
   /* ---------- 4. Thư ngỏ: gửi về email ---------- */
   const form = $('#letter'), btn = $('#sendBtn'), out = $('#sentMsg');
   // Web3Forms: thư được chuyển về hộp thư đã đăng ký với access key này.
-  const KEY = '194831fe-3ce1-443d-bd58-a8ce3eec1bc2';
+  const KEY = '194831fe-3ce1-443d-bd58-a8ce3ece1bc2';
   form.addEventListener('submit', e => {
     e.preventDefault();
     const fd = new FormData(form);
