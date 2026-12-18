@@ -997,3 +997,5 @@ html body .h4-hero .trapx{z-index:6}
 html body .h4-hero .in-t{z-index:7}
 /* Ch2 ảnh 8: không cắt đầu cụ */
 html body .story #anh-8 img{object-position:center 6%}
+/* Ch3: video do ch3.js căn theo chữ + ảnh bên cạnh */
+@media (min-width:861px){html body .step .short{aspect-ratio:auto;justify-self:end}html body .step.rev .short{justify-self:start}}

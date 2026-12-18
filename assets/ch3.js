@@ -194,6 +194,25 @@
     io.observe(box);
   });
 
+  /* Desktop: video cao đúng từ dòng chữ đầu tiên tới đáy ảnh bên cạnh (theo Figma) */
+  const steps = $$('.step');
+  const offIn = (el, anc) => { let y = 0; while (el && el !== anc) { y += el.offsetTop; el = el.offsetParent; } return y; };
+  function alignShorts() {
+    const desk = innerWidth > 860;
+    for (let k = 0; k < 3; k++) steps.forEach(st => {
+      const sh = $('.short', st), p0 = $('.s-text > p', st), imgs = $$('.s-text figure img', st);
+      if (!sh) return;
+      if (!desk || !p0 || !imgs.length) { sh.style.marginTop = sh.style.height = sh.style.width = ''; st.style.removeProperty('--vw'); return; }
+      const top = offIn(p0, st), bot = Math.max(...imgs.map(i => offIn(i, st) + i.offsetHeight)), h = Math.max(200, bot - top), w = h * 9 / 16;
+      sh.style.marginTop = top + 'px'; sh.style.height = h + 'px'; sh.style.width = w + 'px';
+      st.style.setProperty('--vw', w + 'px');
+    });
+  }
+  alignShorts();
+  addEventListener('load', alignShorts);
+  addEventListener('resize', alignShorts);
+  if (document.fonts) document.fonts.ready.then(alignShorts);
+
   /* ---------- 3. Chạm vào từng mắt đan: phóng to + xoay ---------- */
   const modal = $('#objModal'), img = $('#objImg'), frame = $('#obj3dFrame'), viewer = $('#viewer');
   let lastFocus = null;
