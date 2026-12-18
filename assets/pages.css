@@ -999,3 +999,8 @@ html body .h4-hero .in-t{z-index:7}
 html body .story #anh-8 img{object-position:center 6%}
 /* Ch3: video do ch3.js căn theo chữ + ảnh bên cạnh */
 @media (min-width:861px){html body .step .short{aspect-ratio:auto;justify-self:end}html body .step.rev .short{justify-self:start}}
+/* Ch3: gợi ý bật tiếng khi trình duyệt chưa cho phát có tiếng */
+.short .mute.hint{animation:mutePulse 1.6s ease-in-out infinite}
+.short .mute.hint::after{content:"Chạm để bật tiếng";position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--ui);font-size:12px;letter-spacing:.04em;padding:5px 10px;border-radius:20px;background:rgba(0,0,0,.6);color:var(--cream);pointer-events:none}
+@keyframes mutePulse{0%,100%{box-shadow:0 0 0 0 rgba(250,255,232,.55)}50%{box-shadow:0 0 0 8px rgba(250,255,232,0)}}
+@media (max-width:860px){.short .mute{right:auto;left:10px}.short .mute.hint::after{right:auto;left:calc(100% + 8px)}}

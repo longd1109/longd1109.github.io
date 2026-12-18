@@ -163,14 +163,41 @@
     }, 140);
   }, { passive: true });
 
-  /* ---------- 2. Video shorts: dừng 3 giây rồi tự phát ---------- */
+  /* ---------- 2. Video shorts: dừng 3 giây rồi tự phát, có tiếng ---------- */
+  // Trình duyệt chỉ cho phát có tiếng sau khi người xem đã chạm/bấm vào trang.
+  // Nếu chưa được phép: phát không tiếng trước, lần chạm đầu tiên sẽ bật tiếng.
+  let userMuted = false;            // người xem tự tắt tiếng video
+  const vids = [];                  // { vid, btn }
+  const wantSound = () => (!window.Snd || Snd.on) && !userMuted;
+  const setBtn = o => {
+    o.btn.textContent = o.vid.muted ? '🔇' : '🔊';
+    o.btn.setAttribute('aria-label', o.vid.muted ? 'Bật tiếng' : 'Tắt tiếng');
+    o.btn.classList.toggle('hint', o.vid.muted && wantSound());
+  };
+  const startWithSound = o => {
+    const v = o.vid;
+    v.muted = !wantSound();
+    const pr = v.play();
+    setBtn(o);
+    if (pr && pr.catch) pr.catch(() => { v.muted = true; setBtn(o); v.play().catch(() => { v.controls = true; }); });
+  };
+  // Lần chạm/bấm đầu tiên vào trang: bật tiếng cho video đang phát
+  const onGesture = e => {
+    if (e.target.closest && e.target.closest('.short .mute, #soundBtn')) return;
+    vids.forEach(o => { if (!o.vid.paused && o.vid.muted && wantSound()) { o.vid.muted = false; o.vid.play().catch(() => {}); setBtn(o); } });
+  };
+  ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, onGesture, { passive: true }));
+  // Nút loa chung của web: tắt/bật tiếng mọi video
+  const sb = $('#soundBtn');
+  if (sb) sb.addEventListener('click', () => vids.forEach(o => { if (!o.vid.paused) { o.vid.muted = !wantSound(); o.vid.play().catch(() => {}); } setBtn(o); }));
+
   $$('.short').forEach(box => {
     box.innerHTML = `<div class="wait"><div><div class="ring"></div><span class="cnt">3</span>Video sẽ tự phát</div></div>`;
-    let t = 0, n = 3, vid = null;
+    let t = 0, n = 3, vid = null, o = null;
     const hideWait = () => { const w = $('.wait', box); if (w) w.style.display = 'none'; };
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
-        if (vid) { vid.play().catch(() => { vid.controls = true; }); return; }
+        if (vid) { startWithSound(o); return; }
         n = 3; $('.cnt', box).textContent = n;
         clearInterval(t);
         t = setInterval(() => {
@@ -178,16 +205,22 @@
           clearInterval(t);
           vid = document.createElement('video');
           vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
-          vid.setAttribute('playsinline', ''); vid.setAttribute('muted', '');
+          vid.setAttribute('playsinline', '');
           vid.src = box.dataset.src;
           box.appendChild(vid);
           const m = document.createElement('button');
-          m.type = 'button'; m.className = 'mute'; m.textContent = '🔇'; m.setAttribute('aria-label', 'Bật tiếng');
-          m.addEventListener('click', () => { vid.muted = !vid.muted; m.textContent = vid.muted ? '🔇' : '🔊'; m.setAttribute('aria-label', vid.muted ? 'Bật tiếng' : 'Tắt tiếng'); });
+          m.type = 'button'; m.className = 'mute';
           box.appendChild(m);
+          o = { vid, btn: m }; vids.push(o);
+          m.addEventListener('click', () => {
+            vid.muted = !vid.muted;
+            userMuted = vid.muted;
+            if (!vid.muted) vid.play().catch(() => {});
+            vids.forEach(setBtn);
+          });
           vid.addEventListener('playing', hideWait, { once: true });
           vid.addEventListener('loadeddata', hideWait, { once: true });
-          vid.play().catch(() => { vid.controls = true; hideWait(); });
+          startWithSound(o);
         }, 1000);
       } else { clearInterval(t); if (vid) vid.pause(); }
     }, { threshold: .4 });
